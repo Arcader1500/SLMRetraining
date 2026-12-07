@@ -1,5 +1,124 @@
 # Current session handoff
 
+## Synthea Test Prediction — Saved `tabular_lightgbm` Inference Bundle, TreeSHAP & Audit
+
+Updated 7 December 2026. Extracted a reusable tabular feature/training pipeline, trained and saved the `synthea_full` `tabular_lightgbm` weights on Colab T4 GPU (`441.3s`), built a local inference CLI with TreeSHAP explanations, and audited `synthea_full` co-occurrence, calibration, and screening labels. See [TABULAR_LGBM_INFERENCE.md](test_prediction/TABULAR_LGBM_INFERENCE.md) for full usage and audit numbers.
+
+- **Reusable pipeline & saved weights ([tabular_lgb_pipeline.py](../test_prediction/tabular_lgb_pipeline.py), [train_baselines.py](../test_prediction/train_baselines.py)):**
+  - Moved preprocessing into `TabularFeaturePipeline` (`get_feature_names_out()`, train `p99` count caps, `log1p`, recency clipping, `StandardScaler`, `OneHotEncoder`, and 3 `CountVectorizer`s) and delegated `build_tabular_matrices` to it.
+  - Saved self-contained `synthea_full` bundle (gitignored under `prepared_test_prediction/synthea_full/tabular_lightgbm/`): `bundle.joblib` (`7.07 MB`) and `metadata.json`.
+  - Colab T4 GPU held-out `test` (`59,303` encounters): Enc. Micro-F1 `0.8320`, Enc. Micro PR-AUC `0.9162`, Patient-Wtd F1 `0.9033`, Patient-Wtd PR-AUC `0.9645`.
+- **Inference API & CLI ([infer_tabular_lgb.py](../test_prediction/infer_tabular_lgb.py)):**
+  - `load_lightgbm_bundle` + `predict_encounters` support `.parquet`, `.jsonl`, and `.json` inputs, safely default missing optional recency/history columns, attach held-out `test_pr_auc` from `metadata.json`, and compute exact LightGBM TreeSHAP (`pred_contrib=True`) drivers via `--explain`.
+- **Focused `synthea_full` audit:**
+  - Found 3 exact `Jaccard = 1.0` Synthea order-set clusters (`6`-label COVID acute panel `support=2,415`; `lab_ferritin`+`lab_troponin` `support=2,621`; `4`-label preventive/STI/TB/urine-culture bundle `support=945`) plus `exam_hearing` <-> `img_chest_ct` (`Jaccard = 0.981`).
+  - Confirmed the 5 weak `screen_*` labels occur `60%–75%` in `wellness` visits with empty `reason_desc`, driven by SDOH/employment findings rather than clinical reasons.
+  - Calibration on `test`: mean per-label Brier `0.00239`, micro ECE `0.00071` (well-calibrated at `[0.0, 0.1]` and `[0.8, 1.0]`, mildly under-confident in `[0.1, 0.7]`).
+- **Verification:** All 13 `test_prediction` unit tests (including [test_tabular_lgb_pipeline.py](../tests/test_tabular_lgb_pipeline.py)) and CLI `--explain` smoke check passed.
+- **Recommended next steps:** (1) temporal/chronological split evaluation using `encounters.parquet`'s `start` timestamp; (2) inspect the `exam_hearing` <-> `img_chest_ct` (`0.981`) mapping in [labels.py](../test_prediction/labels.py); (3) decide whether to filter/audit wellness SDOH survey labels before Phase 2.
+
+## Synthea Historical Test Prediction — Phase 1 Exploration & ML/NLP Baselines Complete
+
+Updated 26 November 2026. Added an isolated Phase 1 historical test-prediction track in [test_prediction/](../test_prediction/) and [docs/test_prediction/](test_prediction/) using [`george-essam-ai/synthea-healthcare-dataset`](https://huggingface.co/datasets/george-essam-ai/synthea-healthcare-dataset) (`14,686` patients, `436,333` encounters across 18 Parquet tables). Frozen `v4-5000` / `v4` / `v3` / `v2` clinical JSON extraction artifacts were not modified.
+
+- **Exploration, schema visual & spec:**
+  - [PHASE1_SPEC.md](test_prediction/PHASE1_SPEC.md), [synthea_dataset_visual.html](test_prediction/synthea_dataset_visual.html) (interactive 18-table ER diagram + field browser), [synthea_eda_summary.json](test_prediction/synthea_eda_summary.json), [candidate_labels_raw.json](test_prediction/candidate_labels_raw.json).
+  - Key EDA finding: ~90% of Synthea lab rows (CBC/CMP/BMP/acute panels) have `CATEGORY = NaN` rather than `CATEGORY = 'laboratory'`, while `laboratory` includes survey rows (`"What address do you live at?"`) and `procedures` mixes therapeutic interventions with diagnostic exams.
+- **Curated taxonomy & leakage-free `synthea_5000` dataset:**
+  - [labels.py](../test_prediction/labels.py) maps `observations`, diagnostic `procedures`, and `imaging_studies` into **40 curated test/exam labels** (`lab_*`, `img_*`, `exam_*`, `screen_*`).
+  - [prepare_dataset.py](../test_prediction/prepare_dataset.py) builds a patient-disjoint 5,000-patient subset (`seed=42`, `min_label_count=50`, **38 labels**; `train`: 3,500 patients / 99,631 encounters, `val`: 750 / 21,741, `test`: 750 / 23,460) using only demographics, encounter context, and prior history strictly before `encounters.START`.
+- **Inspection & fixes ([inspect_baselines.py](../test_prediction/inspect_baselines.py), [baseline_inspection_synthea_5000.json](test_prediction/baseline_inspection_synthea_5000.json)):**
+  - Fixed `age_years` datetime resolution (`pd.to_datetime(..., utc=True).dt.as_unit("ns")`), stabilized `prior_encounter_count` outliers (up to `2,005` in `test`) with `np.log1p`, and added patient-weighted metrics (`patient_weighted_micro_f1`, `patient_weighted_micro_pr_auc`) alongside encounter-micro metrics.
+- **Held-out test results (`synthea_5000`, 750 patients / 23,460 encounters, [baseline_results_synthea_5000.json](test_prediction/baseline_results_synthea_5000.json)):**
+  - `prevalence_global`: Enc. Micro-F1 `0.0000`, Patient-Wtd F1 `0.0000`, Enc. Micro PR-AUC `0.0400`, Patient-Wtd PR-AUC `0.0359`.
+  - `prevalence_by_encounter_class`: Enc. Micro-F1 `0.2110`, Patient-Wtd F1 `0.3071`, Enc. Micro PR-AUC `0.1174`, Patient-Wtd PR-AUC `0.1755`.
+  - `tabular_logreg`: Enc. Micro-F1 `0.5856`, Patient-Wtd F1 `0.7974`, Enc. Micro PR-AUC `0.7243`, Patient-Wtd PR-AUC **`0.8982`**, Macro PR-AUC **`0.7893`**.
+  - `tabular_lightgbm`: Enc. Micro-F1 **`0.6691`**, Patient-Wtd F1 **`0.8374`**, Enc. Micro PR-AUC `0.7015`, Patient-Wtd PR-AUC `0.8451`, Macro PR-AUC `0.7008`.
+  - `nlp_tfidf_logreg`: Enc. Micro-F1 `0.6554`, Patient-Wtd F1 `0.7808`, Enc. Micro PR-AUC **`0.7307`**, Patient-Wtd PR-AUC `0.8846`, Macro PR-AUC `0.7422`.
+- **Verification & dependencies:** [requirements-test-prediction.txt](../requirements-test-prediction.txt) installed in `.venv` (`scikit-learn==1.9.1`, `lightgbm==4.7.0`, `scipy==1.18.1`); all 9 unit tests in `tests/test_synthea_eda.py`, `tests/test_synthea_labels.py`, `tests/test_prepare_dataset.py`, `tests/test_train_baselines.py`, and `tests/test_inspect_baselines.py` passed.
+- **Recommended next steps:** Add explicit age-bucket tokens to `clinical_text` / scale to 10k patients or hybrid Tabular+TF-IDF if continuing Phase 1; or advance to **Phase 2** (clinical guidelines + expert-reviewed examples producing recommended tests, clinical justifications, and not-indicated tests with reasons).
+
+## Synthea Test Prediction — recency features + full data: `tabular_lightgbm` PR-AUC `0.7015 → 0.9167`
+
+Updated 27 November 2026. Improved the best baseline in five ways and re-ran on all `14,664` usable patients. **`tabular_lightgbm` is still the best model on every metric; the blend and hybrid variants did not beat it.** Held-out `test` = `2,201` patients / `59,303` encounters.
+
+- **What changed ([prepare_dataset.py](../test_prediction/prepare_dataset.py), [train_baselines.py](../test_prediction/train_baselines.py)):**
+  - **Time-aware features (the real gap).** The old build deduped prior tests into a bag of labels, so "lipid panel 3 days ago" and "3 years ago" were identical. Added per-label `days_since_<label>` and `n_prior_<label>` (`38 × 2`), plus `days_since_last_encounter`, `n_prior_test_events`, `n_prior_distinct_tests` (`81` numeric columns total). `clinical_text` now carries an age band (`(70-79)`) and per-test recency (`lab_bmp (12d ago)`).
+  - **LightGBM per-label early stopping** on validation PR-AUC (`0.05` LR, `400` trees max, `50`-round patience) — mean `131` trees used. The old run fixed `120` trees with no validation signal.
+  - **Long-tail clipping:** counts clipped at the train p99 before `log1p` (`test` prior-visit p99 is `1,770` vs `606` in `val`).
+  - **Two new models:** `hybrid_logreg` (tabular + TF-IDF) and `blend_prob_avg` (equal-weight probability average of all four trained models).
+  - **Three threshold protocols scored side by side** (global val-tuned / per-label F1 / micro-F1 coordinate ascent) plus per-label test metrics written into every result file.
+- **Full-data test results** ([baseline_results_synthea_full.json](test_prediction/baseline_results_synthea_full.json)):
+
+  | model | Enc. Micro-F1 | Patient-Wtd F1 | Enc. Micro PR-AUC | Patient-Wtd PR-AUC | Macro PR-AUC |
+  | --- | --- | --- | --- | --- | --- |
+  | **`tabular_lightgbm`** | **0.8326** | **0.9032** | **0.9167** | **0.9648** | **0.8721** |
+  | `blend_prob_avg` | 0.8176 | 0.8909 | 0.9127 | 0.9608 | 0.8777 |
+  | `hybrid_logreg` | 0.7905 | 0.8788 | 0.8958 | 0.9561 | 0.8604 |
+  | `tabular_logreg` | 0.7705 | 0.8599 | 0.8695 | 0.9353 | 0.8506 |
+  | `nlp_tfidf_logreg` | 0.7450 | 0.8267 | 0.8397 | 0.9014 | 0.7773 |
+  | `prevalence_by_encounter_class` | 0.2373 | 0.3244 | 0.1326 | 0.1924 | 0.0809 |
+  | `prevalence_global` | 0.0000 | 0.0000 | 0.0336 | 0.0327 | 0.0102 |
+
+  Against the frozen `synthea_5000` baseline (`0.6691 / 0.8374 / 0.7015 / 0.8451 / 0.7008`) that is **Micro PR-AUC `+0.215`** and Micro-F1 `+0.164`.
+- **Attribution (two clean steps, same code):**
+  - `synthea_5000` old → `synthea_5000` new (**features + early stopping only**, identical patients/splits, [baseline_results_synthea_5000_feat.json](test_prediction/baseline_results_synthea_5000_feat.json)): F1 `0.6691 → 0.7184` (`+0.049`), PR-AUC `0.7015 → 0.8348` (`+0.133`).
+  - `synthea_5000` new → `synthea_full` (**data scale only**): F1 `0.7184 → 0.8326` (`+0.114`), PR-AUC `0.8348 → 0.9167` (`+0.082`).
+- **Per-label movement (5,000 patients, same splits):** the biggest gains are the labels that were structurally starved — the cervical/STI/TB/urine-culture screening group `pr_auc 0.145 → 0.865` (`f1 0.319 → 0.829`), `lab_throat_culture` `0.329 → 0.837`, `img_bone_density` `0.060 → 0.421`, `lab_pregnancy_test` `0.648 → 0.967`, `lab_lipid_panel` `0.517 → 0.743`. The acute panel (`lab_d_dimer`, `lab_inflammatory`, `lab_ldh`, `lab_procalcitonin`, identical support `129`) is at `0.9994` PR-AUC. On full data **21 of 38 labels are at PR-AUC ≥ 0.90**.
+- **What still fails:** the Synthea survey-based screens. `screen_social_safety` `f1 0.011` / `pr_auc 0.209` (predicts `7` of `346`), `screen_anxiety` `0.453` / `0.385`, `screen_substance_use` `0.544` / `0.535`, `screen_fall_risk` `0.576` / `0.506`, `screen_depression` `0.716` / `0.781`. These look like a label-recording artifact (wellness-visit survey rows) rather than a modelling gap — worth auditing before trying to model them.
+- **Negative results worth keeping:** the blend does not beat LightGBM alone (`0.9127` vs `0.9167` PR-AUC), `hybrid_logreg` does not beat `tabular_lightgbm`, and threshold protocol is worth `≤ 0.003` F1 (global `0.8369`, micro coordinate ascent `0.8326`, per-label `0.8277`) — so the gain is features + data, not tuning.
+- **Ops notes:** full run `1,592 s` on a 12-core CPU (`618` feature columns); results are written after every model so an interrupted run keeps finished rows; `f1_score` per candidate threshold was the earlier bottleneck, now replaced by incremental TP/FP/FN counts. New leakage test asserts `days_since_<label> == -1` on the encounter that ordered the test and `365.99` on the next one; all `11` tests across the six `test_prediction` modules pass.
+- **Recommended next steps:** (1) predict only `has_target` encounters or model `P(any test)` first — `87%` of encounters have no order and currently just add negatives; (2) audit the survey-screen labels; (3) try `tabular_lightgbm` with the `TF-IDF` block (hybrid trees were skipped as slow/usually worse — unverified); (4) only then consider an SLM/fine-tuned model against this `0.9167 / 0.8326` bar.
+
+## Synthea Test Prediction — interactive overview page + one-encounter output demo
+
+Updated 3 December 2026. Added a self-contained explainer for the test-prediction track at
+[synthea_test_prediction_overview.html](test_prediction/synthea_test_prediction_overview.html) (same visual language as
+[SLM_Clinical_Extraction_Overview.html](SLM_Clinical_Extraction_Overview.html)). It walks the goal, the exact input, the
+three encodings, the output contract, one held-out encounter across all eight models, and the results — with a one-line
+metric glossary as the footnote. No training or evaluation ran; all aggregate numbers are read from the existing result files.
+
+- **Page structure:** goal + 4 KPI cards (`0.034 → 0.917` micro PR-AUC, `0.669 → 0.833` micro-F1, `0.845 → 0.965` patient-weighted PR-AUC, `21/38` labels at ≥0.90) → the verbatim `clinical_text` for one encounter plus the structured fields behind it → three encoding lanes (81 numeric → 575 sparse columns at 5k / 618 at full; 1–2 gram TF-IDF; 100-token SLM prompt with the 38 answer slots) → 38 labels in 4 families and the vector→threshold→order-set contract → 8 model tabs → results ladder, dumbbells, both result tables, failure modes, glossary.
+- **Example chosen by a fixed rule** (first test encounter by id with 4–5 orders, 8–60 prior visits, non-empty visit reason): `0aa9277e-45a3-4326-897c-4b36a4d59cf1`, a `57.1y` F ambulatory **follow-up for hyperlipidaemia**, 24 prior visits, **no prior tests on the chart**, answer key `lab_bmp, lab_cbc, lab_hba1c, lab_hepatic_panel, lab_lipid_panel`. Because there is no prior-test history, the answer has to come from age + the diabetes/hyperlipidaemia conditions + the reason — the honest hard case for the recency features.
+- **Genuine per-encounter outputs** ([example_predictions_synthea_5000.json](test_prediction/example_predictions_synthea_5000.json), produced by [export_example_predictions.py](../test_prediction/export_example_predictions.py), which fits nothing):
+  - `prevalence_global` → **0** predictions (max score 0.0612 vs the 0.10 cut-off); `prevalence_by_encounter_class` → **0** (ambulatory prevalences all below 0.10).
+  - `slm_zeroshot_lfm25_230m` → **7** predictions, **0 correct** (`exam_colonoscopy`, `img_bone_density`, `img_chest_xray`, `img_fetal_ultrasound`, `img_mammography`, `lab_pregnancy_test`, `lab_tb_screening`). `lab_bmp` lands at `0.2497` against the `0.25` cut-off; HbA1c, hepatic and lipid are never predicted. Concrete demonstration of the zero-shot failure mode, at the cost of one CPU forward pass.
+- **Gap found while building it:** `run_baselines` scores in memory and exits, so **no per-encounter probability vector is ever persisted** — only aggregates and per-label metrics. The page therefore shows the trained models' held-out per-label behaviour on this encounter's five tests plus a 38-cell F1 heat grid, and says so in a caveat strip rather than inventing a single-row prediction. Fixing this is a small change (dump the val/test probability matrices to `.npz` next to the results JSON) or a ~10-minute refit at 5k; neither was run.
+- **Verification:** page is self-contained (124 KB, data embedded), renders with **0 console errors** at 964 px and wide widths, 8 tabs / 8 panels / 38 label chips / 38-cell grids, and the metric notes match the recorded artifacts.
+
+## Synthea Test Prediction — zero-shot SLM baseline (`LFM2.5-230M-Base`) complete
+
+Updated 26 November 2026. Ran the base SLM through the same ground truth and metric code as the Phase 1 baselines on a Colab NVIDIA L4, so the numbers below are directly comparable. **Result: the 230M base model has no usable zero-shot test-prediction ability** (it scores below a constant prevalence prior on ranking), which is the baseline the fine-tuning runs need to beat.
+
+- **Protocol ([eval_slm_test_prediction.py](../test_prediction/eval_slm_test_prediction.py)):** `LiquidAI/LFM2.5-230M-Base` @ `9d2be5519834` (`bfloat16`, `transformers 5.24.1`, `torch 2.14.1`). One forward pass per encounter: the leakage-free `clinical_text` + one `<n>. <test>:` line per one of the 38 curated labels (human-readable names), and `P(' yes')` vs `P(' no')` is read from the logits at each answer slot. Threshold tuned on `val` exactly like the ML baselines; `evaluate_predictions` / `tune_threshold` / `compute_per_label_metrics` imported from `train_baselines` / `inspect_baselines`, not re-implemented. `45,201` encounters (21,741 val + 23,460 test) scored in `471 s`.
+- **Held-out test results** ([slm_results_synthea_5000.json](test_prediction/slm_results_synthea_5000.json), tuned `threshold=0.25`):
+
+  | model | Enc. Micro-F1 | Patient-Wtd F1 | Enc. Micro PR-AUC | Patient-Wtd PR-AUC | Macro PR-AUC |
+  | --- | --- | --- | --- | --- | --- |
+  | `slm_zeroshot` (LFM2.5-230M-Base) | `0.0230` | `0.0212` | `0.0122` | `0.0119` | `0.0196` |
+  | `prevalence_global` | `0.0000` | `0.0000` | `0.0400` | `0.0359` | `0.0105` |
+  | `prevalence_by_encounter_class` | `0.2110` | `0.3071` | `0.1174` | `0.1755` | `0.0693` |
+  | `tabular_logreg` | `0.5856` | `0.7974` | `0.7243` | `0.8982` | `0.7893` |
+  | `tabular_lightgbm` | `0.6691` | `0.8374` | `0.7015` | `0.8451` | `0.7008` |
+  | `nlp_tfidf_logreg` | `0.6554` | `0.7808` | `0.7307` | `0.8846` | `0.7422` |
+
+  Val (`0.0256 / 0.0247 / 0.0127 / 0.0125 / 0.0185`) tracks test within `0.004` on every metric, so this is not a threshold-overfit artifact.
+- **Error shape:** the probe is over-broadcasting, not conservative — at the tuned threshold it turns on labels no patient had, e.g. `img_bone_density` on `10,708`/`23,460` encounters (support `20`), `img_chest_xray` `14,850` (support `213`), `lab_tb_screening` `12,722` (support `38`), while never predicting `lab_hba1c`, `lab_lipid_panel`, `lab_hepatic_panel`, `screen_depression` or `lab_urinalysis` at all. PR-AUC below the constant-prior `0.0400` means the yes/no ranking is anti-correlated with actual ordering, i.e. the model has no label-frequency or task prior to exploit zero-shot.
+- **Ops notes:** `batch_size=64` OOMs on the L4 (the LFM2 conv fallback path allocates multi-GB buffers); `16` runs at 87% GPU utilization and ~20 GB VRAM. `causal-conv1d` was not installed, so the slower reference conv kernel was used.
+- **Verification:** `tests/test_slm_test_prediction.py` (offline, stub tokenizer) checks that every manifest label has a description and that each slot index lands on the filler token immediately after that label's colon — the failure mode that would silently invalidate every score. Both tests pass.
+- **Recommended next steps:** (1) same protocol on `LiquidAI/LFM2.5-230M` (instruct) to separate "too small / wrong training objective" from "wrong probe"; (2) few-shot in-context prompting with 2–3 labelled encounters before investing in fine-tuning; (3) fine-tune on the `train` split (`99,631` encounters) and compare against `tabular_logreg` / `nlp_tfidf_logreg` rather than the zero-shot row.
+
+## V4-5000 surgical RPO post-training (Rounds 1 & 2) complete — keep SFT baseline, pivot to Full FT / constrained decoding
+
+Updated 25 November 2026. Ran two rounds of hard-negative RPO (`DPO + SFT`) from `v4-5000` SFT (`checkpoint-1875`) on a Colab NVIDIA L4 (`2,000` pairs: `1,300` minimal-edit programmatic swaps + `700` `vLLM` on-policy hard negatives from `V4-5000` train). Both rounds failed the deterministic 100-case stop/go gate, so `gemini-4-hydrogen` was skipped and `v4-5000` SFT (`checkpoint-1875`) remains the best checkpoint. See [V4_5000_RPO_RUN.md](experiments/V4_5000_RPO_RUN.md) for full details.
+
+- **Round 1 (`results_v4_5000/rpo_v4_5000`, `loss_weights=[1.0, 0.75]`, `125` steps, `763 s`):**
+  - Cut over-broadcasting (`Broadcast >= 2` instances `53 → 32`, `-40%`) and raised raw JSON (`98 → 99/100`) and soft recall (`57.38% → 58.44%`), but shifted length upward (`500.16 → 565.12` tokens, `+419` extra array values) and suppressed `treatments.reaction to treatment` (`205 → 107`), dropping strict F1 (`40.17% → 37.47%`) and soft F1 (`55.27% → 53.29%`).
+- **Round 2 (`results_v4_5000/rpo_v4_5000_r2`, `loss_weights=[1.0, 0.15]`, `ld_alpha=0.2`, length-filtered `<= 15%` on-policy, rebalanced `reaction to treatment`, `125` steps, `750.7 s`):**
+  - Fixed preference separation (`rewards/rejected = -1.488`, `rewards/accuracies = 0.8125`) and kept `Broadcast >= 2` down (`37`), but lowering the SFT anchor to `0.15` weakened schema validity (`97 → 93/100`) while length still rose (`581.79` tokens) and strict/soft F1 fell (`35.61%` / `51.33%`).
+- **New scripts & artifacts:** [generate_rpo_programmatic.py](../scripts/generate_rpo_programmatic.py), [colab_generate_onpolicy.py](../scripts/colab_generate_onpolicy.py), [filter_and_train_rpo.py](../scripts/filter_and_train_rpo.py), [prepared_clinical_dataset/rpo_v4_5000/](../prepared_clinical_dataset/rpo_v4_5000/), [rpo_v4_5000](../results_v4_5000/rpo_v4_5000/eval_100/aggregate.json), [rpo_v4_5000_r2](../results_v4_5000/rpo_v4_5000_r2/eval_100/aggregate.json).
+- **Recommended next steps:** Run **Full Fine-Tuning (`270M` all weights)** on `V4-5000` (`0d520299c998a045`) + constrained JSON decoding (`xgrammar` / `llguidance`) + intra-string n-gram repeat stopper, or step up to a `0.6B–1B` base model.
+
 ## V4-1325 and V4-5000 runs, evaluations, and local CLI complete
 
 Updated 24 November 2026. Both regenerated-label FP32 LoRA runs (`v4-1325` and `v4-5000`), their 100-case `gen_rp=1.00_fb1.08` generations, and `gemini-4-hydrogen` (`source_grounded_v2`) 400-measurement evaluations are complete and committed. See [V4_5000_RUN.md](experiments/V4_5000_RUN.md) for the full breakdown.
@@ -83,6 +202,7 @@ The [earlier continuation brief](data/TRAINING_LABEL_AUDIT_HANDOFF.md) is histor
 
 | Topic | Starting point |
 | --- | --- |
+| Test-prediction visual overview | [38-label order prediction overview](test_prediction/synthea_test_prediction_overview.html) |
 | Experiment, schema and generation | [V3 protocol](experiments/REDUCED_SCHEMA_1325_RUN.md) |
 | Run history | [Run catalog](experiments/RUN_CATALOG.md) |
 | Full source-rubric results | [100-case evaluation](evaluation/REMAINING_VALIDATION_EVALUATION.md) |
