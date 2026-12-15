@@ -18,6 +18,7 @@ from sklearn.preprocessing import MultiLabelBinarizer, OneHotEncoder, StandardSc
 
 CAT_COLS = ("gender", "encounter_class", "encounter_desc", "reason_desc")
 LIST_COLS = ("prior_conditions", "prior_medications", "prior_tests")
+FEATURE_SETS = ("full", "no_prior_tests", "condition_only")
 
 
 def _join_tokens(series: pd.Series) -> list[str]:
@@ -31,8 +32,17 @@ def _pipe_tok(s: str) -> list[str]:
     return [tok.strip() for tok in s.split("|") if tok.strip()]
 
 
-def numeric_columns(df: pd.DataFrame) -> list[str]:
-    """Numeric feature columns, including the optional recency/count block."""
+def numeric_columns(df: pd.DataFrame, feature_set: str = "full") -> list[str]:
+    """Numeric feature columns for the requested feature_set."""
+    if feature_set not in FEATURE_SETS:
+        raise ValueError(f"Unknown feature_set {feature_set!r}; expected one of {FEATURE_SETS}")
+    if feature_set == "condition_only":
+        return ["age_years"]
+    if feature_set == "no_prior_tests":
+        cols = ["age_years", "prior_encounter_count"]
+        if "days_since_last_encounter" in df.columns:
+            cols.append("days_since_last_encounter")
+        return cols
     count_cols = ["prior_encounter_count"] + [
         c for c in df.columns if c.startswith("n_prior_")
     ]
@@ -40,11 +50,22 @@ def numeric_columns(df: pd.DataFrame) -> list[str]:
     return ["age_years"] + count_cols + recency_cols
 
 
+def list_columns(feature_set: str = "full") -> tuple[str, ...]:
+    """List-valued history columns for the requested feature_set."""
+    if feature_set not in FEATURE_SETS:
+        raise ValueError(f"Unknown feature_set {feature_set!r}; expected one of {FEATURE_SETS}")
+    if feature_set == "full":
+        return LIST_COLS
+    return ("prior_conditions", "prior_medications")
+
+
 @dataclass
 class TabularFeaturePipeline:
     """Leakage-free tabular preprocessor matching Phase 1 baseline matrices."""
 
+    feature_set: str = "full"
     num_cols: list[str] = field(default_factory=list)
+    list_cols: tuple[str, ...] = field(default_factory=lambda: LIST_COLS)
     n_count_cols: int = 0
     count_caps: list[float] = field(default_factory=list)
     scaler: StandardScaler = field(default_factory=StandardScaler)
@@ -71,7 +92,8 @@ class TabularFeaturePipeline:
 
     def fit(self, df: pd.DataFrame) -> TabularFeaturePipeline:
         """Fit scalers, caps, encoders, and bag-of-history vectorizers on train."""
-        self.num_cols = numeric_columns(df)
+        self.num_cols = numeric_columns(df, feature_set=self.feature_set)
+        self.list_cols = list_columns(feature_set=self.feature_set)
         self.n_count_cols = sum(
             1 for c in self.num_cols if c == "prior_encounter_count" or c.startswith("n_prior_")
         )
@@ -79,7 +101,7 @@ class TabularFeaturePipeline:
         self.scaler.fit(train_num)
         self.ohe.fit(df[list(CAT_COLS)].fillna(""))
         self.list_vectorizers = {}
-        for col in LIST_COLS:
+        for col in self.list_cols:
             vec = CountVectorizer(
                 tokenizer=_pipe_tok, token_pattern=None, binary=True, min_df=5
             )
@@ -92,9 +114,10 @@ class TabularFeaturePipeline:
         num = self._prepare_numeric(df, fit=False)
         x_num = sparse.csr_matrix(self.scaler.transform(num).astype(np.float32))
         x_cat = self.ohe.transform(df[list(CAT_COLS)].fillna(""))
+        list_cols = getattr(self, "list_cols", LIST_COLS)
         x_lists = [
             self.list_vectorizers[col].transform(_join_tokens(df[col]))
-            for col in LIST_COLS
+            for col in list_cols
         ]
         return sparse.hstack([x_num, x_cat, *x_lists], format="csr")
 
@@ -105,7 +128,8 @@ class TabularFeaturePipeline:
         """Return ordered feature names matching the columns of transform()."""
         names = list(self.num_cols)
         names.extend(str(n) for n in self.ohe.get_feature_names_out(list(CAT_COLS)))
-        for col in LIST_COLS:
+        list_cols = getattr(self, "list_cols", LIST_COLS)
+        for col in list_cols:
             vec = self.list_vectorizers[col]
             names.extend(f"{col}:{tok}" for tok in vec.get_feature_names_out())
         return names
@@ -134,8 +158,13 @@ def train_and_save_lightgbm(
     device: str = "auto",
     n_estimators: int = 400,
     early_stopping_rounds: int = 50,
+    feature_set: str = "full",
+    only_has_target: bool = False,
 ) -> dict[str, Any]:
     """Train tabular LightGBM on a prepared dataset and save a self-contained bundle."""
+    if feature_set not in FEATURE_SETS:
+        raise ValueError(f"Unknown feature_set {feature_set!r}; expected one of {FEATURE_SETS}")
+
     from test_prediction.train_baselines import (
         compute_per_label_metrics,
         evaluate_predictions,
@@ -152,6 +181,9 @@ def train_and_save_lightgbm(
     manifest = json.loads((dataset_dir / "manifest.json").read_text(encoding="utf-8"))
     labels: list[str] = manifest["label_vocabulary"]
     df = pd.read_parquet(dataset_dir / "encounters.parquet")
+    if only_has_target:
+        mask = df["has_target"].astype(bool) if "has_target" in df.columns else df["target_labels"].map(len) > 0
+        df = df[mask].reset_index(drop=True)
 
     train_df = df[df["split"] == "train"].reset_index(drop=True)
     val_df = df[df["split"] == "val"].reset_index(drop=True)
@@ -162,8 +194,8 @@ def train_and_save_lightgbm(
     Y_val = mlb.transform(val_df["target_labels"])
     Y_test = mlb.transform(test_df["target_labels"])
 
-    _log("fitting tabular feature pipeline")
-    pipeline = TabularFeaturePipeline()
+    _log(f"fitting tabular feature pipeline (feature_set={feature_set}, only_has_target={only_has_target})")
+    pipeline = TabularFeaturePipeline(feature_set=feature_set)
     X_train = pipeline.fit_transform(train_df)
     X_val = pipeline.transform(val_df)
     X_test = pipeline.transform(test_df)
@@ -203,6 +235,8 @@ def train_and_save_lightgbm(
         "thresholds": thresholds,
         "best_iterations": best_iters,
         "feature_version": manifest.get("feature_version", "v2_recency"),
+        "feature_set": feature_set,
+        "only_has_target": only_has_target,
     }
     bundle_path = output_dir / "bundle.joblib"
     joblib.dump(bundle, bundle_path, compress=3)
@@ -211,6 +245,8 @@ def train_and_save_lightgbm(
         "model_name": "tabular_lightgbm",
         "dataset_dir": str(dataset_dir),
         "feature_version": manifest.get("feature_version", "v2_recency"),
+        "feature_set": feature_set,
+        "only_has_target": only_has_target,
         "num_labels": len(labels),
         "num_features": int(X_train.shape[1]),
         "lgb_device": lgb_device,
@@ -253,9 +289,24 @@ def main() -> None:
         choices=("auto", "gpu", "cpu"),
         default="auto",
     )
+    parser.add_argument(
+        "--feature-set",
+        choices=FEATURE_SETS,
+        default="full",
+        help="Feature subset: full, no_prior_tests, or condition_only.",
+    )
+    parser.add_argument(
+        "--only-has-target",
+        action="store_true",
+        help="Filter train/val/test to encounters with at least one ordered test.",
+    )
     args = parser.parse_args()
     meta = train_and_save_lightgbm(
-        args.dataset_dir, args.output_dir, device=args.device
+        args.dataset_dir,
+        args.output_dir,
+        device=args.device,
+        feature_set=args.feature_set,
+        only_has_target=args.only_has_target,
     )
     print(json.dumps({"val": meta["val"], "test": meta["test"]}, indent=2))
 

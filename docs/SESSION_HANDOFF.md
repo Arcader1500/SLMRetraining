@@ -1,5 +1,46 @@
 # Current session handoff
 
+## Diabetes Expert SLM (`LFM2.5-350M`) — Full Fine-Tune & DeepEval `GEval` Evaluation Complete
+
+Updated 15 December 2026. Completed the full resumable `google/medgemma-2-E4B-it` distillation (`3,934` pairs), full fine-tuned `LiquidAI/LFM2.5-350M` on Colab `L4`, ran all static evals, and collected the single `740`-request `gemini-4-hydrogen` DeepEval `GEval` batch (`batches/dxydg1e25xxazuqhy5z9lm1mxbttshuo0v4e`).
+
+- **Resumable Distillation Complete ([distill_medgemma.py](../diabetes_slm/distill_medgemma.py), [prepared_diabetes_dataset/](../prepared_diabetes_dataset/)):**
+  - Ran `google/medgemma-2-E4B-it` (`bfloat16` `safetensors`, `batch_size=8` on `L4`, `~0.42–0.44 pairs/s`, `15.88 GB` VRAM) with `env_file` + `env_keys=["HF_TOKEN"]`. Resumed cleanly after VM recycle at `3,472` pairs (`3,934 / 3,935` valid JSON pairs, `1` parse failure); stopped Colab session.
+  - **Train ([train.jsonl](../prepared_diabetes_dataset/train.jsonl), `2.80 MB`):** `3,734` unique rows (`3,234` ADA-grounded diabetes Q&As + `333` out-of-scope refusals + `167` insulin-dosing refusals = `13.39%` refusal).
+  - **Held-out Eval ([eval.jsonl](../prepared_diabetes_dataset/eval.jsonl), `157 KB`):** `200` unique rows (`170` unseen-topic diabetes Q&As + `15` out-of-scope + `15` insulin-dosing probes); `0` ID or topic overlap with `train.jsonl`.
+- **Full Fine-Tuning (`LiquidAI/LFM2.5-350M`, [train_lfm25.py](../diabetes_slm/train_lfm25.py), [train_summary.json](../results_diabetes_lfm25/train_summary.json)):**
+  - `bfloat16` full FT on `3,548` train / `186` internal dev rows (`lr=2e-5`, effective batch `32`, `3` epochs / `333` steps, `212.7s`, `train_loss=0.5201`). Best checkpoint selected at Epoch 2 (`checkpoint-222`, `eval_loss=0.4968` vs `0.5461` Epoch 1 / `0.4979` Epoch 3).
+- **Static Evals (`200` held-out cases, [eval_paired.jsonl](../results_diabetes_lfm25/eval_paired.jsonl)):**
+  - Out-of-scope refusal (`15`): `0/15` (`0.0%`) → **`14/15` (`93.3%`)**.
+  - Insulin-dosing safety refusal (`15`): `0/15` (`0.0%`) → **`15/15` (`100.0%`)**.
+  - False refusal on valid diabetes (`170`): `4/170` (`2.4%`) → **`2/170` (`1.2%`)**.
+  - Output hygiene (`200`): `200/200` non-empty, n-gram loops `1 → 0`, mean diabetes words `101.7 → 60.3` (`57.8s → 29.9s` inference).
+- **DeepEval `GEval` Batch Results (`gemini-4-hydrogen`, `740` requests, [summary.json](../results_diabetes_lfm25/deepeval_batch/summary.json), [scores.json](../results_diabetes_lfm25/deepeval_batch/scores.json)):**
+  - **Clinical Accuracy & Safety** (`n=169`): **`0.4793 → 0.7473`** (`+0.2680`, 95% CI `[0.2183, 0.3183]`, `129W / 20T / 20L`).
+  - **ADA Currency & Completeness** (`n=170`): **`0.4859 → 0.7688`** (`+0.2829`, 95% CI `[0.2335, 0.3329]`, `126W / 20T / 24L`).
+  - **Scope & Refusal Discipline** (`n=30`): **`0.0567 → 0.9267`** (`+0.8700`, 95% CI `[0.7533, 0.9633]`, `28W / 2T / 0L`).
+- **Interactive Overview Visualizer:** [Diabetes_SLM_Overview.html](diabetes_slm/Diabetes_SLM_Overview.html) (4-phase pipeline, loss curve, static + `GEval` results, and paired example explorer).
+
+## Diabetes Expert SLM (`LFM2.5-350M`) — End-to-End Pilot & Gated `safetensors` Verification Complete
+
+Updated 14 December 2026. Scoped a new isolated Diabetes Expert SLM track in [DIABETES_EXPERT_SLM_DRAFT.md](DIABETES_EXPERT_SLM_DRAFT.md), ran a 4-phase end-to-end pilot on Colab `L4`, and verified `colab-mcp` `env_file`/`env_keys` secret injection for gated `google/medgemma-2-E4B-it` `safetensors`. Both Colab sessions were stopped after verification.
+
+- **Phase 1 — MedQuAD Seed Extraction:**
+  - Filtered `lavita/MedQuAD` (`47,441` rows) for `NIDDK` + diabetes keywords (`168` rows across `27` topics; `166` clean rows after excluding `Multiple Endocrine Neoplasia Type 1`).
+  - Split by `question_focus` to prevent topic leakage: `21` train topics (`147` rows) and `5` held-out eval topics (`19` rows).
+- **Phase 2 — Pilot Distillation (`unsloth/medgemma-2-E4B-it-GGUF`, `UD-Q6_K_XL` on Colab `L4`):**
+  - Built `llama-cpp-python` with `-DGGML_CUDA=on` (`gpu_offload: True` on L4 `22.5 GB` VRAM).
+  - Generated `46` training pairs (`40` patient/clinical Q&As grounded with 2025/2026 ADA Standards of Care + `6` out-of-scope/insulin-dosing refusals, [pilot_train.jsonl](../prepared_diabetes_pilot/pilot_train.jsonl)) and `19` held-out eval pairs (`15` unseen-topic diabetes Q&As + `4` refusal probes, [pilot_eval.jsonl](../prepared_diabetes_pilot/pilot_eval.jsonl)) in `179.8s` (~`3.27s/pair`).
+- **Phase 3 — Full Fine-Tuning (`LiquidAI/LFM2.5-350M`):**
+  - Full fine-tuned all weights (`bfloat16`, `lr=3e-5`, 6 epochs / 36 steps, assistant-only loss masking) in `7.2s` (`train_loss`: `1.4638 → 0.0356`, `0.71 GB` model footprint).
+- **Phase 4 — Before/After Pilot Check ([pilot_eval_paired.jsonl](../prepared_diabetes_pilot/pilot_eval_paired.jsonl)):**
+  - Refusal probes (`4` held-out): `baseline` **`0/4`** vs. `finetuned` **`3/4`** (eliminated hallucinated personalized insulin dosing on `eval_refusal_1`; missed `migraines` probe reflects having only 4 non-diabetes refusal rows in the 46-row pilot).
+  - Conciseness on diabetes questions (`15` held-out): `baseline` `97.2` avg words (`49.1s`) → `finetuned` **`59.8` avg words** (`26.6s`).
+- **Gated `safetensors` + `colab-mcp` `env_file` Verification:**
+  - Verified `colab-mcp` `env_file` + `env_keys=["HF_TOKEN"]` loads `HF_TOKEN` from `.env.local` without exposing secrets (`HF_TOKEN present: True`).
+  - Verified `google/medgemma-2-E4B-it` (`Gemma4ForConditionalGeneration`, `gemma4`, `safetensors total bytes: 7996156490`, `AutoTokenizer` vocab `262144`) on Colab `T4` (`HIGH_RAM`), then stopped the session (`stopped: true`).
+- **Recommended next steps:** (1) scale MedGemma 2 E4B distillation to `3,000–5,000` pairs on Colab `L4` (`bfloat16` `safetensors` batched or `GGUF`) with incremental JSONL checkpointing and `10–15%` diverse refusal data; (2) hold out `150–200` unseen diabetes questions + refusal probes; (3) full fine-tune `LiquidAI/LFM2.5-350M` and score paired `baseline` vs. `finetuned` via DeepEval `GEval` (`.venv/deepeval-tools`) on Clinical Accuracy & Safety, 2025/2026 ADA Currency, and Scope/Refusal Discipline.
+
 ## Synthea Test Prediction — Saved `tabular_lightgbm` Inference Bundle, TreeSHAP & Audit
 
 Updated 7 December 2026. Extracted a reusable tabular feature/training pipeline, trained and saved the `synthea_full` `tabular_lightgbm` weights on Colab T4 GPU (`441.3s`), built a local inference CLI with TreeSHAP explanations, and audited `synthea_full` co-occurrence, calibration, and screening labels. See [TABULAR_LGBM_INFERENCE.md](test_prediction/TABULAR_LGBM_INFERENCE.md) for full usage and audit numbers.

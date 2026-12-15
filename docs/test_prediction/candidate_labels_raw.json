@@ -1,0 +1,3393 @@
+{
+  "observations_count": 452,
+  "procedures_unique_desc": 196,
+  "imaging_pairs_count": 14,
+  "observations": [
+    {
+      "DESCRIPTION": "Diastolic Blood Pressure",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 61095
+    },
+    {
+      "DESCRIPTION": "Systolic Blood Pressure",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 61095
+    },
+    {
+      "DESCRIPTION": "Heart rate",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 58884
+    },
+    {
+      "DESCRIPTION": "Respiratory rate",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 58884
+    },
+    {
+      "DESCRIPTION": "Body Weight",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 58884
+    },
+    {
+      "DESCRIPTION": "Oxygen saturation in Arterial blood",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 43056
+    },
+    {
+      "DESCRIPTION": "Pain severity - 0-10 verbal numeric rating [Score] - Reported",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 37221
+    },
+    {
+      "DESCRIPTION": "Body temperature",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 36438
+    },
+    {
+      "DESCRIPTION": "Hemoglobin [Mass/volume] in Blood",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28726
+    },
+    {
+      "DESCRIPTION": "MCHC [Mass/volume] by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28714
+    },
+    {
+      "DESCRIPTION": "Platelets [#/volume] in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28714
+    },
+    {
+      "DESCRIPTION": "MCH [Entitic mass] by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28714
+    },
+    {
+      "DESCRIPTION": "MCV [Entitic volume] by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28714
+    },
+    {
+      "DESCRIPTION": "Leukocytes [#/volume] in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28507
+    },
+    {
+      "DESCRIPTION": "Erythrocytes [#/volume] in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28507
+    },
+    {
+      "DESCRIPTION": "Hematocrit [Volume Fraction] of Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28507
+    },
+    {
+      "DESCRIPTION": "Glomerular filtration rate/1.73 sq M.predicted",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28120
+    },
+    {
+      "DESCRIPTION": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28074
+    },
+    {
+      "DESCRIPTION": "Protein [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28074
+    },
+    {
+      "DESCRIPTION": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28074
+    },
+    {
+      "DESCRIPTION": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28074
+    },
+    {
+      "DESCRIPTION": "Albumin [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28074
+    },
+    {
+      "DESCRIPTION": "Bilirubin.total [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 28074
+    },
+    {
+      "DESCRIPTION": "Tobacco smoking status NHIS",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 27201
+    },
+    {
+      "DESCRIPTION": "Body Height",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 27201
+    },
+    {
+      "DESCRIPTION": "Body Mass Index",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 24971
+    },
+    {
+      "DESCRIPTION": "QOLS",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 24617
+    },
+    {
+      "DESCRIPTION": "DALY",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 24617
+    },
+    {
+      "DESCRIPTION": "QALY",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 24617
+    },
+    {
+      "DESCRIPTION": "Basophils/100 leukocytes in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Monocytes/100 leukocytes in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Calcium [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Basophils [#/volume] in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Urea nitrogen [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Glucose [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Erythrocyte distribution width [Ratio] by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Sodium [Moles/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Chloride [Moles/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Carbon dioxide  total [Moles/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Potassium [Moles/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Monocytes [#/volume] in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Creatinine [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Lymphocytes/100 leukocytes in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Lymphocytes [#/volume] in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Neutrophils/100 leukocytes in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Neutrophils [#/volume] in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Eosinophils [#/volume] in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Eosinophils/100 leukocytes in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22577
+    },
+    {
+      "DESCRIPTION": "Sodium",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 17418
+    },
+    {
+      "DESCRIPTION": "Carbon Dioxide",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 17418
+    },
+    {
+      "DESCRIPTION": "Glucose",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 17418
+    },
+    {
+      "DESCRIPTION": "Creatinine",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 17418
+    },
+    {
+      "DESCRIPTION": "Chloride",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 17418
+    },
+    {
+      "DESCRIPTION": "Urea Nitrogen",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 17418
+    },
+    {
+      "DESCRIPTION": "Potassium",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 17418
+    },
+    {
+      "DESCRIPTION": "Calcium",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 17418
+    },
+    {
+      "DESCRIPTION": "Pain severity - 0-10 verbal numeric rating [Score] - Reported",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 14537
+    },
+    {
+      "DESCRIPTION": "Systolic Blood Pressure",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 14467
+    },
+    {
+      "DESCRIPTION": "Diastolic Blood Pressure",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 14450
+    },
+    {
+      "DESCRIPTION": "Body Weight",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 13275
+    },
+    {
+      "DESCRIPTION": "Respiratory rate",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 13014
+    },
+    {
+      "DESCRIPTION": "Heart rate",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 13014
+    },
+    {
+      "DESCRIPTION": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12809
+    },
+    {
+      "DESCRIPTION": "INR in Platelet poor plasma by Coagulation assay",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12809
+    },
+    {
+      "DESCRIPTION": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12809
+    },
+    {
+      "DESCRIPTION": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12809
+    },
+    {
+      "DESCRIPTION": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12809
+    },
+    {
+      "DESCRIPTION": "Prothrombin time (PT)",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12809
+    },
+    {
+      "DESCRIPTION": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12809
+    },
+    {
+      "DESCRIPTION": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate reaction",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12809
+    },
+    {
+      "DESCRIPTION": "Ferritin [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12752
+    },
+    {
+      "DESCRIPTION": "Body Height",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 12699
+    },
+    {
+      "DESCRIPTION": "Tobacco smoking status NHIS",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 12666
+    },
+    {
+      "DESCRIPTION": "Low Density Lipoprotein Cholesterol",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12374
+    },
+    {
+      "DESCRIPTION": "High Density Lipoprotein Cholesterol",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12374
+    },
+    {
+      "DESCRIPTION": "Total Cholesterol",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12374
+    },
+    {
+      "DESCRIPTION": "Triglycerides",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12374
+    },
+    {
+      "DESCRIPTION": "SARS-CoV-2 RNA Pnl Resp NAA+probe",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 12150
+    },
+    {
+      "DESCRIPTION": "Body Mass Index",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 11571
+    },
+    {
+      "DESCRIPTION": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 10989
+    },
+    {
+      "DESCRIPTION": "Oxygen [Partial pressure] in Arterial blood",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 10668
+    },
+    {
+      "DESCRIPTION": "pH of Arterial blood",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 10668
+    },
+    {
+      "DESCRIPTION": "Carbon dioxide [Partial pressure] in Arterial blood",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 10668
+    },
+    {
+      "DESCRIPTION": "Bicarbonate [Moles/volume] in Arterial blood",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 10668
+    },
+    {
+      "DESCRIPTION": "Oxygen/Inspired gas setting [Volume Fraction] Ventilator",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 10668
+    },
+    {
+      "DESCRIPTION": "QALY",
+      "CATEGORY": "",
+      "TYPE": "numeric",
+      "count": 10554
+    },
+    {
+      "DESCRIPTION": "QOLS",
+      "CATEGORY": "",
+      "TYPE": "numeric",
+      "count": 10554
+    },
+    {
+      "DESCRIPTION": "DALY",
+      "CATEGORY": "",
+      "TYPE": "numeric",
+      "count": 10554
+    },
+    {
+      "DESCRIPTION": "What is the highest level of school that you have finished?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "What address do you live at?",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "Are you Hispanic or Latino?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "At any point in the past 2 years  has season or migrant farm work been your or your family's main source of income?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "What is your current work situation?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "Has lack of transportation kept you from medical appointments  meetings  work  or from getting things needed for daily living?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "Do you feel physically and emotionally safe where you currently live?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "Are you a refugee?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "Stress is when someone feels tense  nervous  anxious or can't sleep at night because their mind is troubled. How stressed are you?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "Are you worried about losing your housing?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "What is your housing situation today?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "What is your main insurance?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "What language are you most comfortable speaking?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "How many family members  including yourself  do you currently live with?",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "How often do you see or talk to people that you care about and feel close to (For example: talking to friends on the phone  visiting friends or family  going to church or club meetings)?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "In the past year  have you been afraid of your partner or ex-partner?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "Which race(s) are you?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "Have you been discharged from the armed forces of the United States?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "In the past year  have you spent more than 2 nights in a row in a jail  prison  detention center  or juvenile correctional facility?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "During the past year  what was the total combined income for you and the family members you live with? This information will help us determine if you are eligible for any benefits.",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "In the past year  have you or any family members you live with been unable to get any of the following when it was really needed?",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 8886
+    },
+    {
+      "DESCRIPTION": "Weight difference [Mass difference] --pre dialysis - post dialysis",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 7690
+    },
+    {
+      "DESCRIPTION": "Patient Health Questionnaire 2 item (PHQ-2) total score [Reported]",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 6940
+    },
+    {
+      "DESCRIPTION": "Urea Nitrogen",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 6439
+    },
+    {
+      "DESCRIPTION": "Chloride",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 6439
+    },
+    {
+      "DESCRIPTION": "Sodium",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 6439
+    },
+    {
+      "DESCRIPTION": "Creatinine",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 6439
+    },
+    {
+      "DESCRIPTION": "Glucose",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 6439
+    },
+    {
+      "DESCRIPTION": "Calcium",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 6439
+    },
+    {
+      "DESCRIPTION": "Potassium",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 6439
+    },
+    {
+      "DESCRIPTION": "Carbon Dioxide",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 6439
+    },
+    {
+      "DESCRIPTION": "Platelet mean volume [Entitic volume] in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 6137
+    },
+    {
+      "DESCRIPTION": "Platelet distribution width [Entitic volume] in Blood by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 6137
+    },
+    {
+      "DESCRIPTION": "Erythrocyte distribution width [Entitic volume] by Automated count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 5930
+    },
+    {
+      "DESCRIPTION": "Globulin [Mass/volume] in Serum by calculation",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 5497
+    },
+    {
+      "DESCRIPTION": "Estimated Glomerular Filtration Rate",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 5483
+    },
+    {
+      "DESCRIPTION": "Microalbumin Creatinine Ratio",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 5483
+    },
+    {
+      "DESCRIPTION": "Body mass index (BMI) [Percentile] Per age and gender",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 5434
+    },
+    {
+      "DESCRIPTION": "Total Cholesterol",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 5398
+    },
+    {
+      "DESCRIPTION": "Triglycerides",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 5398
+    },
+    {
+      "DESCRIPTION": "Low Density Lipoprotein Cholesterol",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 5398
+    },
+    {
+      "DESCRIPTION": "High Density Lipoprotein Cholesterol",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 5398
+    },
+    {
+      "DESCRIPTION": "Parainfluenza virus 1 RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 5202
+    },
+    {
+      "DESCRIPTION": "Rhinovirus RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 5202
+    },
+    {
+      "DESCRIPTION": "Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 5202
+    },
+    {
+      "DESCRIPTION": "Influenza virus B RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 5202
+    },
+    {
+      "DESCRIPTION": "Influenza virus A RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 5202
+    },
+    {
+      "DESCRIPTION": "Human metapneumovirus RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 5202
+    },
+    {
+      "DESCRIPTION": "Parainfluenza virus 3 RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 5202
+    },
+    {
+      "DESCRIPTION": "Parainfluenza virus 2 RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 5202
+    },
+    {
+      "DESCRIPTION": "Adenovirus A+B+C+D+E DNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 5202
+    },
+    {
+      "DESCRIPTION": "Generalized anxiety disorder 7 item (GAD-7) total score [Reported.PHQ]",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 4954
+    },
+    {
+      "DESCRIPTION": "Hemoglobin A1c/Hemoglobin.total in Blood",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4780
+    },
+    {
+      "DESCRIPTION": "Influenza virus B Ag [Presence] in Nasopharynx by Rapid immunoassay",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 3904
+    },
+    {
+      "DESCRIPTION": "Influenza virus A Ag [Presence] in Nasopharynx by Rapid immunoassay",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 3904
+    },
+    {
+      "DESCRIPTION": "Weight-for-length Per age and sex",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3239
+    },
+    {
+      "DESCRIPTION": "Head Occipital-frontal circumference",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3239
+    },
+    {
+      "DESCRIPTION": "Hemoglobin [Mass/volume] in Blood",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 3173
+    },
+    {
+      "DESCRIPTION": "MCV [Entitic volume] by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 3162
+    },
+    {
+      "DESCRIPTION": "Platelets [#/volume] in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 3162
+    },
+    {
+      "DESCRIPTION": "MCHC [Mass/volume] by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 3162
+    },
+    {
+      "DESCRIPTION": "MCH [Entitic mass] by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 3162
+    },
+    {
+      "DESCRIPTION": "Hematocrit [Volume Fraction] of Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 3064
+    },
+    {
+      "DESCRIPTION": "Erythrocytes [#/volume] in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 3064
+    },
+    {
+      "DESCRIPTION": "Leukocytes [#/volume] in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 3064
+    },
+    {
+      "DESCRIPTION": "Body mass index (BMI) [Percentile] Per age and gender",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 2973
+    },
+    {
+      "DESCRIPTION": "Total score [AUDIT-C]",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 2765
+    },
+    {
+      "DESCRIPTION": "Total score [DAST-10]",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 2748
+    },
+    {
+      "DESCRIPTION": "Platelet distribution width [Entitic volume] in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 2682
+    },
+    {
+      "DESCRIPTION": "Platelet mean volume [Entitic volume] in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 2682
+    },
+    {
+      "DESCRIPTION": "Total score [HARK]",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 2680
+    },
+    {
+      "DESCRIPTION": "Erythrocyte distribution width [Entitic volume] by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 2584
+    },
+    {
+      "DESCRIPTION": "Glomerular filtration rate/1.73 sq M.predicted",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 2253
+    },
+    {
+      "DESCRIPTION": "Protein [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 2239
+    },
+    {
+      "DESCRIPTION": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 2239
+    },
+    {
+      "DESCRIPTION": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 2239
+    },
+    {
+      "DESCRIPTION": "Bilirubin.total [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 2239
+    },
+    {
+      "DESCRIPTION": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 2239
+    },
+    {
+      "DESCRIPTION": "Albumin [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 2239
+    },
+    {
+      "DESCRIPTION": "Appearance of Urine",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "pH of Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Hemoglobin [Presence] in Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Nitrite [Presence] in Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Protein [Mass/volume] in Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Odor of Urine",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Bilirubin.total [Mass/volume] in Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Bilirubin.total [Presence] in Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Glucose [Mass/volume] in Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Specific gravity of Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Protein [Presence] in Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Clarity of Urine",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Color of Urine",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Glucose [Presence] in Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Ketones [Mass/volume] in Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Ketones [Presence] in Urine by Test strip",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 2134
+    },
+    {
+      "DESCRIPTION": "Estimated Glomerular Filtration Rate",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 2080
+    },
+    {
+      "DESCRIPTION": "Microalbumin Creatinine Ratio",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 2080
+    },
+    {
+      "DESCRIPTION": "Fall risk level [Morse Fall Scale]",
+      "CATEGORY": "survey",
+      "TYPE": "text",
+      "count": 1844
+    },
+    {
+      "DESCRIPTION": "Fall risk total [Morse Fall Scale]",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 1844
+    },
+    {
+      "DESCRIPTION": "Cause of Death [US Standard Certificate of Death]",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 1786
+    },
+    {
+      "DESCRIPTION": "Globulin [Mass/volume] in Serum by calculation",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 1759
+    },
+    {
+      "DESCRIPTION": "Head Occipital-frontal circumference",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 1652
+    },
+    {
+      "DESCRIPTION": "Weight-for-length Per age and sex",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 1652
+    },
+    {
+      "DESCRIPTION": "Body temperature",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 1220
+    },
+    {
+      "DESCRIPTION": "Left ventricular Ejection fraction",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 1194
+    },
+    {
+      "DESCRIPTION": "Pain severity - Reported",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 1110
+    },
+    {
+      "DESCRIPTION": "Weight difference [Mass difference] --pre dialysis - post dialysis",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 1079
+    },
+    {
+      "DESCRIPTION": "FEV1/FVC",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 805
+    },
+    {
+      "DESCRIPTION": "Patient Health Questionnaire-9: Modified for Teens total score [Reported.PHQ.Teen]",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 787
+    },
+    {
+      "DESCRIPTION": "Oxygen saturation in Arterial blood",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 626
+    },
+    {
+      "DESCRIPTION": "What number best describes your pain on average in the past week?",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 527
+    },
+    {
+      "DESCRIPTION": "What number best describes how  during the past week  pain has interfered with your general activity?",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 527
+    },
+    {
+      "DESCRIPTION": "What number best describes how  during the past week  pain has interfered with your enjoyment of life?",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 527
+    },
+    {
+      "DESCRIPTION": "pH of Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Ketones [Mass/volume] in Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Nitrite [Presence] in Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Hemoglobin [Presence] in Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Color of Urine",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Odor of Urine",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Leukocyte esterase [Presence] in Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Ketones [Presence] in Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Protein [Presence] in Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Protein [Mass/volume] in Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Specific gravity of Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Bilirubin.total [Presence] in Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Bilirubin.total [Mass/volume] in Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Glucose [Mass/volume] in Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Glucose [Presence] in Urine by Test strip",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Clarity of Urine",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Appearance of Urine",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 513
+    },
+    {
+      "DESCRIPTION": "Carbon dioxide  total [Moles/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 480
+    },
+    {
+      "DESCRIPTION": "Glucose [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 480
+    },
+    {
+      "DESCRIPTION": "Sodium [Moles/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 480
+    },
+    {
+      "DESCRIPTION": "Urea nitrogen [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 480
+    },
+    {
+      "DESCRIPTION": "Chloride [Moles/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 480
+    },
+    {
+      "DESCRIPTION": "Potassium [Moles/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 480
+    },
+    {
+      "DESCRIPTION": "Calcium [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 480
+    },
+    {
+      "DESCRIPTION": "Erythrocyte distribution width [Ratio] by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 480
+    },
+    {
+      "DESCRIPTION": "Creatinine [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 480
+    },
+    {
+      "DESCRIPTION": "Patient Health Questionnaire 9 item (PHQ-9) total score [Reported]",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 437
+    },
+    {
+      "DESCRIPTION": "Troponin I.cardiac [Mass/volume] in Serum or Plasma by High sensitivity method",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 370
+    },
+    {
+      "DESCRIPTION": "Ferritin [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 368
+    },
+    {
+      "DESCRIPTION": "NT-proBNP",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 329
+    },
+    {
+      "DESCRIPTION": "Drugs of abuse 5 panel - Urine by Screen method",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 322
+    },
+    {
+      "DESCRIPTION": "Total score [MMSE]",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 295
+    },
+    {
+      "DESCRIPTION": "FEV1/FVC",
+      "CATEGORY": "procedure",
+      "TYPE": "numeric",
+      "count": 288
+    },
+    {
+      "DESCRIPTION": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 279
+    },
+    {
+      "DESCRIPTION": "Physical findings of Prostate",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 279
+    },
+    {
+      "DESCRIPTION": "Neutrophils/100 leukocytes in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 252
+    },
+    {
+      "DESCRIPTION": "Basophils/100 leukocytes in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 252
+    },
+    {
+      "DESCRIPTION": "Basophils [#/volume] in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 252
+    },
+    {
+      "DESCRIPTION": "Monocytes [#/volume] in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 252
+    },
+    {
+      "DESCRIPTION": "Neutrophils [#/volume] in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 252
+    },
+    {
+      "DESCRIPTION": "Lymphocytes/100 leukocytes in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 252
+    },
+    {
+      "DESCRIPTION": "Monocytes/100 leukocytes in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 252
+    },
+    {
+      "DESCRIPTION": "Eosinophils/100 leukocytes in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 252
+    },
+    {
+      "DESCRIPTION": "Eosinophils [#/volume] in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 252
+    },
+    {
+      "DESCRIPTION": "Lymphocytes [#/volume] in Blood by Automated count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 252
+    },
+    {
+      "DESCRIPTION": "Magnesium [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 228
+    },
+    {
+      "DESCRIPTION": "Iron [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 228
+    },
+    {
+      "DESCRIPTION": "Iron saturation [Mass Fraction] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 228
+    },
+    {
+      "DESCRIPTION": "Iron binding capacity [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 228
+    },
+    {
+      "DESCRIPTION": "NT-proBNP",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 228
+    },
+    {
+      "DESCRIPTION": "Symptom",
+      "CATEGORY": "exam",
+      "TYPE": "text",
+      "count": 228
+    },
+    {
+      "DESCRIPTION": "DXA [T-score] Bone density",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 219
+    },
+    {
+      "DESCRIPTION": "Hematocrit [Volume Fraction] of Blood",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 219
+    },
+    {
+      "DESCRIPTION": "Left ventricular Ejection fraction",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 219
+    },
+    {
+      "DESCRIPTION": "WBC Auto (Bld) [#/Vol]",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 207
+    },
+    {
+      "DESCRIPTION": "RBC Auto (Bld) [#/Vol]",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 207
+    },
+    {
+      "DESCRIPTION": "RDW - Erythrocyte distribution width Auto (RBC) [Entitic vol]",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 207
+    },
+    {
+      "DESCRIPTION": "Latex IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Wheat IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "White oak IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Soybean IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Shrimp IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Cat dander IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Cladosporium herbarum IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Walnut IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Honey bee IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Peanut IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Cow milk IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Common Ragweed IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Codfish IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Egg white IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "American house dust mite IgE Ab in Serum",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 158
+    },
+    {
+      "DESCRIPTION": "Cause of Death [US Standard Certificate of Death]",
+      "CATEGORY": "exam",
+      "TYPE": "text",
+      "count": 157
+    },
+    {
+      "DESCRIPTION": "Lactate dehydrogenase [Enzymatic activity/volume] in Serum or Plasma by Lactate to pyruvate reaction",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 142
+    },
+    {
+      "DESCRIPTION": "INR in Platelet poor plasma by Coagulation assay",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 142
+    },
+    {
+      "DESCRIPTION": "Polyp size greatest dimension by CAP cancer protocols",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 142
+    },
+    {
+      "DESCRIPTION": "Fibrin D-dimer FEU [Mass/volume] in Platelet poor plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 142
+    },
+    {
+      "DESCRIPTION": "Prothrombin time (PT)",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 142
+    },
+    {
+      "DESCRIPTION": "Response to cancer treatment",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 142
+    },
+    {
+      "DESCRIPTION": "C reactive protein [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 142
+    },
+    {
+      "DESCRIPTION": "Creatine kinase [Enzymatic activity/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 142
+    },
+    {
+      "DESCRIPTION": "Hemoglobin.gastrointestinal [Presence] in Stool by Immunologic method",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 142
+    },
+    {
+      "DESCRIPTION": "Procalcitonin [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 142
+    },
+    {
+      "DESCRIPTION": "SARS-CoV-2 RNA Pnl Resp NAA+probe",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 132
+    },
+    {
+      "DESCRIPTION": "Total score [MMSE]",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 131
+    },
+    {
+      "DESCRIPTION": "Abuse Status [OMAHA]",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 129
+    },
+    {
+      "DESCRIPTION": "HIV status",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 129
+    },
+    {
+      "DESCRIPTION": "Are you covered by health insurance or some other kind of health care plan [PhenX]",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 129
+    },
+    {
+      "DESCRIPTION": "Housing status",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 129
+    },
+    {
+      "DESCRIPTION": "Sexual orientation",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 129
+    },
+    {
+      "DESCRIPTION": "History of Hospitalizations+Outpatient visits",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 129
+    },
+    {
+      "DESCRIPTION": "Hematocrit [Volume Fraction] of Blood",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 109
+    },
+    {
+      "DESCRIPTION": "Interleukin 6 [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 105
+    },
+    {
+      "DESCRIPTION": "RBC Auto (Bld) [#/Vol]",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 98
+    },
+    {
+      "DESCRIPTION": "WBC Auto (Bld) [#/Vol]",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 98
+    },
+    {
+      "DESCRIPTION": "RDW - Erythrocyte distribution width Auto (RBC) [Entitic vol]",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 98
+    },
+    {
+      "DESCRIPTION": "Physical findings of Prostate",
+      "CATEGORY": "exam",
+      "TYPE": "text",
+      "count": 95
+    },
+    {
+      "DESCRIPTION": "Prostate specific Ag [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 95
+    },
+    {
+      "DESCRIPTION": "DXA [T-score] Bone density",
+      "CATEGORY": "procedure",
+      "TYPE": "numeric",
+      "count": 88
+    },
+    {
+      "DESCRIPTION": "Oxygen [Partial pressure] in Arterial blood",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 88
+    },
+    {
+      "DESCRIPTION": "Carbon dioxide [Partial pressure] in Arterial blood",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 88
+    },
+    {
+      "DESCRIPTION": "Oxygen/Inspired gas setting [Volume Fraction] Ventilator",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 88
+    },
+    {
+      "DESCRIPTION": "Bicarbonate [Moles/volume] in Arterial blood",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 88
+    },
+    {
+      "DESCRIPTION": "pH of Arterial blood",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 88
+    },
+    {
+      "DESCRIPTION": "Soybean IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Wheat IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Common Ragweed IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Shrimp IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Egg white IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Walnut IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Cladosporium herbarum IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Cat dander IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "White oak IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Codfish IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "American house dust mite IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Honey bee IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Peanut IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Cow milk IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Latex IgE Ab in Serum",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 79
+    },
+    {
+      "DESCRIPTION": "Hemoglobin.gastrointestinal [Presence] in Stool by Immunologic method",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 69
+    },
+    {
+      "DESCRIPTION": "Polyp size greatest dimension by CAP cancer protocols",
+      "CATEGORY": "procedure",
+      "TYPE": "numeric",
+      "count": 69
+    },
+    {
+      "DESCRIPTION": "Abuse Status [OMAHA]",
+      "CATEGORY": "social-history",
+      "TYPE": "text",
+      "count": 63
+    },
+    {
+      "DESCRIPTION": "Housing status",
+      "CATEGORY": "social-history",
+      "TYPE": "text",
+      "count": 63
+    },
+    {
+      "DESCRIPTION": "Are you covered by health insurance or some other kind of health care plan [PhenX]",
+      "CATEGORY": "social-history",
+      "TYPE": "text",
+      "count": 63
+    },
+    {
+      "DESCRIPTION": "HIV status",
+      "CATEGORY": "social-history",
+      "TYPE": "text",
+      "count": 63
+    },
+    {
+      "DESCRIPTION": "History of Hospitalizations+Outpatient visits",
+      "CATEGORY": "social-history",
+      "TYPE": "numeric",
+      "count": 63
+    },
+    {
+      "DESCRIPTION": "Sexual orientation",
+      "CATEGORY": "social-history",
+      "TYPE": "text",
+      "count": 63
+    },
+    {
+      "DESCRIPTION": "Rhinovirus RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 61
+    },
+    {
+      "DESCRIPTION": "Parainfluenza virus 3 RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 61
+    },
+    {
+      "DESCRIPTION": "Respiratory syncytial virus RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 61
+    },
+    {
+      "DESCRIPTION": "Parainfluenza virus 1 RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 61
+    },
+    {
+      "DESCRIPTION": "Parainfluenza virus 2 RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 61
+    },
+    {
+      "DESCRIPTION": "Influenza virus A RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 61
+    },
+    {
+      "DESCRIPTION": "Influenza virus B RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 61
+    },
+    {
+      "DESCRIPTION": "Human metapneumovirus RNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 61
+    },
+    {
+      "DESCRIPTION": "Adenovirus A+B+C+D+E DNA [Presence] in Respiratory specimen by NAA with probe detection",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 61
+    },
+    {
+      "DESCRIPTION": "Mental health Outpatient Note",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 61
+    },
+    {
+      "DESCRIPTION": "US Guidance for biopsy of Prostate",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 59
+    },
+    {
+      "DESCRIPTION": "Ferritin [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 57
+    },
+    {
+      "DESCRIPTION": "Stage group.clinical Cancer",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 42
+    },
+    {
+      "DESCRIPTION": "Objective assessment of cardiovascular disease NYHA",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 38
+    },
+    {
+      "DESCRIPTION": "Functional capacity NYHA",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 38
+    },
+    {
+      "DESCRIPTION": "Influenza virus A Ag [Presence] in Nasopharynx by Rapid immunoassay",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 35
+    },
+    {
+      "DESCRIPTION": "Influenza virus B Ag [Presence] in Nasopharynx by Rapid immunoassay",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 35
+    },
+    {
+      "DESCRIPTION": "Treatment status Cancer",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 27
+    },
+    {
+      "DESCRIPTION": "Response to cancer treatment",
+      "CATEGORY": "therapy",
+      "TYPE": "text",
+      "count": 27
+    },
+    {
+      "DESCRIPTION": "Lactate [Mass/volume] in Blood",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 26
+    },
+    {
+      "DESCRIPTION": "HER2 [Presence] in Breast cancer specimen by Immune stain",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 22
+    },
+    {
+      "DESCRIPTION": "Primary tumor.clinical [Class] Cancer",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 22
+    },
+    {
+      "DESCRIPTION": "Regional lymph nodes.clinical [Class] Cancer",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 22
+    },
+    {
+      "DESCRIPTION": "Size.maximum dimension in Tumor",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 22
+    },
+    {
+      "DESCRIPTION": "Progesterone receptor Ag [Presence] in Breast cancer specimen by Immune stain",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 22
+    },
+    {
+      "DESCRIPTION": "Estrogen receptor Ag [Presence] in Breast cancer specimen by Immune stain",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 22
+    },
+    {
+      "DESCRIPTION": "HER2 [Presence] in Breast cancer specimen by FISH",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 22
+    },
+    {
+      "DESCRIPTION": "Distant metastases.clinical [Class] Cancer",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 22
+    },
+    {
+      "DESCRIPTION": "Site of distant metastasis in Breast tumor",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 20
+    },
+    {
+      "DESCRIPTION": "Diastolic Blood Pressure",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 17
+    },
+    {
+      "DESCRIPTION": "Mean blood pressure",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 15
+    },
+    {
+      "DESCRIPTION": "Capillary refill [Time] of Nail bed",
+      "CATEGORY": "vital-signs",
+      "TYPE": "text",
+      "count": 15
+    },
+    {
+      "DESCRIPTION": "Gram positive blood culture panel by Probe in Positive blood culture",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 15
+    },
+    {
+      "DESCRIPTION": "Oxygen Saturation",
+      "CATEGORY": "vital-signs",
+      "TYPE": "numeric",
+      "count": 15
+    },
+    {
+      "DESCRIPTION": "US Guidance for biopsy of Prostate",
+      "CATEGORY": "procedure",
+      "TYPE": "text",
+      "count": 15
+    },
+    {
+      "DESCRIPTION": "Stage group.clinical Cancer",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 14
+    },
+    {
+      "DESCRIPTION": "Thyroxine (T4) free [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 14
+    },
+    {
+      "DESCRIPTION": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 14
+    },
+    {
+      "DESCRIPTION": "Lymph nodes with isolated tumor cells [#] in Cancer specimen by Light microscopy",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 12
+    },
+    {
+      "DESCRIPTION": "Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 11
+    },
+    {
+      "DESCRIPTION": "Percentage area affected by eczema Trunk",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 11
+    },
+    {
+      "DESCRIPTION": "Percentage area affected by eczema Lower extremitiy - bilateral",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 11
+    },
+    {
+      "DESCRIPTION": "Percentage area affected by eczema Head and Neck",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 11
+    },
+    {
+      "DESCRIPTION": "Percentage area affected by eczema Upper extremitiy - bilateral",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 11
+    },
+    {
+      "DESCRIPTION": "Mental health Telehealth Note",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 10
+    },
+    {
+      "DESCRIPTION": "A great deal of time is spent in activities necessary to obtain the opioid  use the opioid  or recover from its effects",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Estrogen receptor Ag [Presence] in Breast cancer specimen by Immune stain",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Craving or a strong desire to use opioids",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Continued opioid use despite having persistent or recurrent social or interpersonal problems caused or exacerbated by the effects of opioids",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Important social  occupational  or recreational activities are given up or reduced because of opioid use",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "HER2 [Presence] in Breast cancer specimen by Immune stain",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Recurrent opioid use resulting in a failure to fulfill major role obligations at work  school  or home",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Progesterone receptor Ag [Presence] in Breast cancer specimen by Immune stain",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Primary tumor.clinical [Class] Cancer",
+      "CATEGORY": "imaging",
+      "TYPE": "text",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Regional lymph nodes.clinical [Class] Cancer",
+      "CATEGORY": "imaging",
+      "TYPE": "text",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "There is a persistent desire or unsuccessful efforts to cut down or control opioid use",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Continued use despite knowledge of having a persistent or recurrent physical or psychological problem that is likely to have been caused or exacerbated by opioids.",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Opioids are often taken in larger amounts or over a longer period than was intended",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Distant metastases.clinical [Class] Cancer",
+      "CATEGORY": "imaging",
+      "TYPE": "text",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Treatment status Cancer",
+      "CATEGORY": "procedure",
+      "TYPE": "text",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Withdrawal * as manifested by either of the following: a) Characteristic opioid withdrawal syndrome b) Same (or a closely related) substance is taken to relieve or avoid withdrawal symptoms",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "HER2 [Presence] in Breast cancer specimen by FISH",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Site of distant metastasis in Breast tumor",
+      "CATEGORY": "imaging",
+      "TYPE": "text",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Size.maximum dimension in Tumor",
+      "CATEGORY": "imaging",
+      "TYPE": "numeric",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Tolerance as defined by either of the following: a) Need for markedly increased amounts of opioids to achieve intoxication or desired effect b) Markedly diminished effect with continued use of the same amount of opioid",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Recurrent opioid use in situations in which it is physically hazardous",
+      "CATEGORY": "survey",
+      "TYPE": "numeric",
+      "count": 7
+    },
+    {
+      "DESCRIPTION": "Percentage area affected by eczema Trunk",
+      "CATEGORY": "exam",
+      "TYPE": "numeric",
+      "count": 6
+    },
+    {
+      "DESCRIPTION": "Estrogen+Progesterone receptor Ag [Presence] in Tissue by Immune stain",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 6
+    },
+    {
+      "DESCRIPTION": "Percentage area affected by eczema Lower extremitiy - bilateral",
+      "CATEGORY": "exam",
+      "TYPE": "numeric",
+      "count": 6
+    },
+    {
+      "DESCRIPTION": "Lymph nodes with micrometastases [#] in Cancer specimen by Light microscopy",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 6
+    },
+    {
+      "DESCRIPTION": "Percentage area affected by eczema Head and Neck",
+      "CATEGORY": "exam",
+      "TYPE": "numeric",
+      "count": 6
+    },
+    {
+      "DESCRIPTION": "Percentage area affected by eczema Upper extremitiy - bilateral",
+      "CATEGORY": "exam",
+      "TYPE": "numeric",
+      "count": 6
+    },
+    {
+      "DESCRIPTION": "RBC Distribution Width",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "ALT (Elevated)",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "Total Bilirubin (Elevated)",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "AST (Elevated)",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "Protein",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "Albumin",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "Alkaline Phosphatase",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "Lymph nodes with macrometastases [#] in Cancer specimen by Light microscopy",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "Hemoglobin",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "Hematocrit",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "MCV",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "Globulin",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "Anion Gap",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "Physical findings of Abdomen by Palpation",
+      "CATEGORY": "exam",
+      "TYPE": "text",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "Platelet Count",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "White Blood Cell (Elevated)",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "Red Blood Cell",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 4
+    },
+    {
+      "DESCRIPTION": "ALT (Elevated)",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "AST (Elevated)",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "White Blood Cell (Elevated)",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "RBC Distribution Width",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Globulin",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Red Blood Cell",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Platelet Count",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Physical findings of Abdomen by Palpation",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Protein",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Total Bilirubin (Elevated)",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Anion Gap",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Lymph nodes with isolated tumor cells [#] in Cancer specimen by Light microscopy",
+      "CATEGORY": "imaging",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Hematocrit",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Hemoglobin",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "MCV",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Albumin",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Alkaline Phosphatase",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 3
+    },
+    {
+      "DESCRIPTION": "Lymph nodes with micrometastases [#] in Cancer specimen by Light microscopy",
+      "CATEGORY": "imaging",
+      "TYPE": "numeric",
+      "count": 2
+    },
+    {
+      "DESCRIPTION": "Lymph nodes with macrometastases [#] in Cancer specimen by Light microscopy",
+      "CATEGORY": "imaging",
+      "TYPE": "numeric",
+      "count": 2
+    },
+    {
+      "DESCRIPTION": "Ferritin [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 2
+    },
+    {
+      "DESCRIPTION": "Tumor marker Cancer",
+      "CATEGORY": "laboratory",
+      "TYPE": "text",
+      "count": 2
+    },
+    {
+      "DESCRIPTION": "Tumor marker Cancer",
+      "CATEGORY": "NaN",
+      "TYPE": "text",
+      "count": 2
+    },
+    {
+      "DESCRIPTION": "PROMIS-10 Global Mental Health (GMH) score",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 2
+    },
+    {
+      "DESCRIPTION": "PROMIS-10 Global Physical Health (GPH) score",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 2
+    },
+    {
+      "DESCRIPTION": "VR-12 Role physical (RP) score - oblique method",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 1
+    },
+    {
+      "DESCRIPTION": "VR-12 Role emotion (RE) score - oblique method",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 1
+    },
+    {
+      "DESCRIPTION": "VR-12 Mental health (MH) score - oblique method",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 1
+    },
+    {
+      "DESCRIPTION": "VR-12 Physical functioning (PF) score - oblique method",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 1
+    },
+    {
+      "DESCRIPTION": "VR-12 Vitality (VT) score - oblique method",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 1
+    },
+    {
+      "DESCRIPTION": "VR-12 Social functioning (SF) score - oblique method",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 1
+    },
+    {
+      "DESCRIPTION": "Thyroxine (T4) free [Mass/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 1
+    },
+    {
+      "DESCRIPTION": "Thyrotropin [Units/volume] in Serum or Plasma",
+      "CATEGORY": "laboratory",
+      "TYPE": "numeric",
+      "count": 1
+    },
+    {
+      "DESCRIPTION": "VR-12 General health (GH) score - oblique method",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 1
+    },
+    {
+      "DESCRIPTION": "VR-12 Bodily pain (BP) score - oblique method",
+      "CATEGORY": "NaN",
+      "TYPE": "numeric",
+      "count": 1
+    }
+  ],
+  "procedures_top_120": [
+    {
+      "CODE": "371908008",
+      "DESCRIPTION": "Oxygen administration by mask (procedure)",
+      "count": 21045
+    },
+    {
+      "CODE": "431182000",
+      "DESCRIPTION": "Placing subject in prone position (procedure)",
+      "count": 20521
+    },
+    {
+      "CODE": "430193006",
+      "DESCRIPTION": "Medication Reconciliation (procedure)",
+      "count": 18378
+    },
+    {
+      "CODE": "261352009",
+      "DESCRIPTION": "Face mask (physical object)",
+      "count": 9202
+    },
+    {
+      "CODE": "710824005",
+      "DESCRIPTION": "Assessment of health and social care needs (procedure)",
+      "count": 8901
+    },
+    {
+      "CODE": "265764009",
+      "DESCRIPTION": "Renal dialysis (procedure)",
+      "count": 8783
+    },
+    {
+      "CODE": "225158009",
+      "DESCRIPTION": "Auscultation of the fetal heart",
+      "count": 7987
+    },
+    {
+      "CODE": "274804006",
+      "DESCRIPTION": "Evaluation of uterine fundal height",
+      "count": 7987
+    },
+    {
+      "CODE": "171207006",
+      "DESCRIPTION": "Depression screening (procedure)",
+      "count": 7727
+    },
+    {
+      "CODE": "454711000124102",
+      "DESCRIPTION": "Depression screening using Patient Health Questionnaire Two-Item score (procedure)",
+      "count": 6940
+    },
+    {
+      "CODE": "428211000124100",
+      "DESCRIPTION": "Assessment of substance use (procedure)",
+      "count": 6199
+    },
+    {
+      "CODE": "180256009",
+      "DESCRIPTION": "Subcutaneous immunotherapy",
+      "count": 5276
+    },
+    {
+      "CODE": "710841007",
+      "DESCRIPTION": "Assessment of anxiety (procedure)",
+      "count": 4954
+    },
+    {
+      "CODE": "76601001",
+      "DESCRIPTION": "Intramuscular injection",
+      "count": 4268
+    },
+    {
+      "CODE": "180325003",
+      "DESCRIPTION": "Electrical cardioversion",
+      "count": 3361
+    },
+    {
+      "CODE": "703423002",
+      "DESCRIPTION": "Combined chemotherapy and radiation therapy (procedure)",
+      "count": 3343
+    },
+    {
+      "CODE": "399208008",
+      "DESCRIPTION": "Plain chest X-ray (procedure)",
+      "count": 3127
+    },
+    {
+      "CODE": "763302001",
+      "DESCRIPTION": "Assessment using Alcohol Use Disorders Identification Test - Consumption (procedure)",
+      "count": 2765
+    },
+    {
+      "CODE": "713106006",
+      "DESCRIPTION": "Screening for drug abuse (procedure)",
+      "count": 2748
+    },
+    {
+      "CODE": "866148006",
+      "DESCRIPTION": "Screening for domestic abuse (procedure)",
+      "count": 2680
+    },
+    {
+      "CODE": "26763009",
+      "DESCRIPTION": "Controlled ventilation procedure and therapy  initiation and management (procedure)",
+      "count": 2046
+    },
+    {
+      "CODE": "762993000",
+      "DESCRIPTION": "Assessment using Morse Fall Scale (procedure)",
+      "count": 1844
+    },
+    {
+      "CODE": "104091002",
+      "DESCRIPTION": "Hemoglobin / Hematocrit / Platelet count",
+      "count": 1809
+    },
+    {
+      "CODE": "73761001",
+      "DESCRIPTION": "Colonoscopy",
+      "count": 1758
+    },
+    {
+      "CODE": "398171003",
+      "DESCRIPTION": "Hearing examination (procedure)",
+      "count": 1650
+    },
+    {
+      "CODE": "16335031000119103",
+      "DESCRIPTION": "High resolution computed tomography of chest without contrast (procedure)",
+      "count": 1650
+    },
+    {
+      "CODE": "252160004",
+      "DESCRIPTION": "Standard pregnancy test",
+      "count": 1439
+    },
+    {
+      "CODE": "169230002",
+      "DESCRIPTION": "Ultrasound scan for fetal viability",
+      "count": 1439
+    },
+    {
+      "CODE": "171207006",
+      "DESCRIPTION": "Depression screening",
+      "count": 1408
+    },
+    {
+      "CODE": "715252007",
+      "DESCRIPTION": "Depression screening using Patient Health Questionnaire Nine Item score (procedure)",
+      "count": 1224
+    },
+    {
+      "CODE": "127783003",
+      "DESCRIPTION": "Spirometry (procedure)",
+      "count": 1093
+    },
+    {
+      "CODE": "117015009",
+      "DESCRIPTION": "Throat culture (procedure)",
+      "count": 991
+    },
+    {
+      "CODE": "169690007",
+      "DESCRIPTION": "Rubella screening",
+      "count": 945
+    },
+    {
+      "CODE": "167271000",
+      "DESCRIPTION": "Urine protein test",
+      "count": 945
+    },
+    {
+      "CODE": "117010004",
+      "DESCRIPTION": "Urine culture",
+      "count": 945
+    },
+    {
+      "CODE": "165829005",
+      "DESCRIPTION": "Gonorrhea infection test",
+      "count": 945
+    },
+    {
+      "CODE": "28163009",
+      "DESCRIPTION": "Skin test for tuberculosis",
+      "count": 945
+    },
+    {
+      "CODE": "90226004",
+      "DESCRIPTION": "Cytopathology procedure  preparation of smear  genital source",
+      "count": 945
+    },
+    {
+      "CODE": "44608003",
+      "DESCRIPTION": "Blood typing  RH typing",
+      "count": 945
+    },
+    {
+      "CODE": "47758006",
+      "DESCRIPTION": "Hepatitis B Surface Antigen Measurement",
+      "count": 945
+    },
+    {
+      "CODE": "269828009",
+      "DESCRIPTION": "Syphilis infection test",
+      "count": 945
+    },
+    {
+      "CODE": "395123002",
+      "DESCRIPTION": "Urine screening test for diabetes",
+      "count": 945
+    },
+    {
+      "CODE": "310861008",
+      "DESCRIPTION": "Chlamydia antigen test",
+      "count": 945
+    },
+    {
+      "CODE": "31676001",
+      "DESCRIPTION": "Human immunodeficiency virus antigen test",
+      "count": 945
+    },
+    {
+      "CODE": "5880005",
+      "DESCRIPTION": "Physical examination of mother",
+      "count": 945
+    },
+    {
+      "CODE": "104326007",
+      "DESCRIPTION": "Measurement of Varicella-zoster virus antibody",
+      "count": 945
+    },
+    {
+      "CODE": "104375008",
+      "DESCRIPTION": "Hepatitis C antibody test",
+      "count": 945
+    },
+    {
+      "CODE": "443529005",
+      "DESCRIPTION": "Screening for chromosomal aneuploidy in prenatal amniotic fluid",
+      "count": 928
+    },
+    {
+      "CODE": "18286008",
+      "DESCRIPTION": "Catheter ablation of tissue of heart",
+      "count": 915
+    },
+    {
+      "CODE": "229064008",
+      "DESCRIPTION": "Movement therapy (regime/therapy)",
+      "count": 910
+    },
+    {
+      "CODE": "302497006",
+      "DESCRIPTION": "Hemodialysis (procedure)",
+      "count": 910
+    },
+    {
+      "CODE": "275833003",
+      "DESCRIPTION": "Alpha-fetoprotein test",
+      "count": 879
+    },
+    {
+      "CODE": "271442007",
+      "DESCRIPTION": "Fetal anatomy study",
+      "count": 879
+    },
+    {
+      "CODE": "5880005",
+      "DESCRIPTION": "Physical examination following birth",
+      "count": 878
+    },
+    {
+      "CODE": "23426006",
+      "DESCRIPTION": "Measurement of respiratory function (procedure)",
+      "count": 871
+    },
+    {
+      "CODE": "268556000",
+      "DESCRIPTION": "Urine screening for glucose",
+      "count": 864
+    },
+    {
+      "CODE": "399014008",
+      "DESCRIPTION": "Vaccination for diphtheria  pertussis  and tetanus",
+      "count": 864
+    },
+    {
+      "CODE": "40701008",
+      "DESCRIPTION": "Echocardiography (procedure)",
+      "count": 826
+    },
+    {
+      "CODE": "228557008",
+      "DESCRIPTION": "Cognitive and behavioral therapy",
+      "count": 826
+    },
+    {
+      "CODE": "118001005",
+      "DESCRIPTION": "Streptococcus pneumoniae group B antigen test",
+      "count": 821
+    },
+    {
+      "CODE": "66348005",
+      "DESCRIPTION": "Childbirth",
+      "count": 713
+    },
+    {
+      "CODE": "399208008",
+      "DESCRIPTION": "Plain chest X-ray",
+      "count": 705
+    },
+    {
+      "CODE": "868187001",
+      "DESCRIPTION": "Assessment using Car  Relax  Alone  Forget  Friends  Trouble Screening Test (procedure)",
+      "count": 686
+    },
+    {
+      "CODE": "433236007",
+      "DESCRIPTION": "Transthoracic echocardiography",
+      "count": 679
+    },
+    {
+      "CODE": "434158009",
+      "DESCRIPTION": "Transthoracic three dimensional ultrasonography of heart (procedure)",
+      "count": 597
+    },
+    {
+      "CODE": "15081005",
+      "DESCRIPTION": "Pulmonary rehabilitation (regime/therapy)",
+      "count": 564
+    },
+    {
+      "CODE": "288086009",
+      "DESCRIPTION": "Suture open wound",
+      "count": 552
+    },
+    {
+      "CODE": "386516004",
+      "DESCRIPTION": "Anticipatory guidance (procedure)",
+      "count": 533
+    },
+    {
+      "CODE": "71651007",
+      "DESCRIPTION": "Mammography (procedure)",
+      "count": 513
+    },
+    {
+      "CODE": "65200003",
+      "DESCRIPTION": "Insertion of intrauterine contraceptive device",
+      "count": 447
+    },
+    {
+      "CODE": "274474001",
+      "DESCRIPTION": "Bone immobilization",
+      "count": 423
+    },
+    {
+      "CODE": "33195004",
+      "DESCRIPTION": "Teleradiotherapy procedure (procedure)",
+      "count": 418
+    },
+    {
+      "CODE": "169553002",
+      "DESCRIPTION": "Insertion of subcutaneous contraceptive",
+      "count": 412
+    },
+    {
+      "CODE": "312681000",
+      "DESCRIPTION": "Bone density scan (procedure)",
+      "count": 400
+    },
+    {
+      "CODE": "35025007",
+      "DESCRIPTION": "Manual pelvic examination (procedure)",
+      "count": 375
+    },
+    {
+      "CODE": "90226004",
+      "DESCRIPTION": "Cytopathology procedure  preparation of smear  genital source (procedure)",
+      "count": 375
+    },
+    {
+      "CODE": "410006001",
+      "DESCRIPTION": "Digital examination of rectum",
+      "count": 374
+    },
+    {
+      "CODE": "269911007",
+      "DESCRIPTION": "Sputum examination (procedure)",
+      "count": 372
+    },
+    {
+      "CODE": "162676008",
+      "DESCRIPTION": "Brief general examination (procedure)",
+      "count": 305
+    },
+    {
+      "CODE": "14768001",
+      "DESCRIPTION": "Peripheral blood smear interpretation",
+      "count": 305
+    },
+    {
+      "CODE": "415300000",
+      "DESCRIPTION": "Review of systems (procedure)",
+      "count": 305
+    },
+    {
+      "CODE": "415070008",
+      "DESCRIPTION": "Percutaneous coronary intervention",
+      "count": 294
+    },
+    {
+      "CODE": "51116004",
+      "DESCRIPTION": "RhD passive immunization",
+      "count": 294
+    },
+    {
+      "CODE": "232717009",
+      "DESCRIPTION": "Coronary artery bypass grafting",
+      "count": 294
+    },
+    {
+      "CODE": "301807007",
+      "DESCRIPTION": "Removal of subcutaneous contraceptive",
+      "count": 293
+    },
+    {
+      "CODE": "112798008",
+      "DESCRIPTION": "Insertion of endotracheal tube (procedure)",
+      "count": 289
+    },
+    {
+      "CODE": "5880005",
+      "DESCRIPTION": "Physical exam following abortion",
+      "count": 276
+    },
+    {
+      "CODE": "714812005",
+      "DESCRIPTION": "Induced termination of pregnancy",
+      "count": 276
+    },
+    {
+      "CODE": "386394001",
+      "DESCRIPTION": "Pregnancy termination care",
+      "count": 276
+    },
+    {
+      "CODE": "10383002",
+      "DESCRIPTION": "Counseling for termination of pregnancy",
+      "count": 276
+    },
+    {
+      "CODE": "367336001",
+      "DESCRIPTION": "Chemotherapy (procedure)",
+      "count": 268
+    },
+    {
+      "CODE": "274031008",
+      "DESCRIPTION": "Rectal polypectomy",
+      "count": 267
+    },
+    {
+      "CODE": "5880005",
+      "DESCRIPTION": "Physical examination",
+      "count": 254
+    },
+    {
+      "CODE": "68254000",
+      "DESCRIPTION": "Removal of intrauterine device",
+      "count": 246
+    },
+    {
+      "CODE": "395142003",
+      "DESCRIPTION": "Allergy screening test",
+      "count": 237
+    },
+    {
+      "CODE": "433112001",
+      "DESCRIPTION": "Percutaneous mechanical thrombectomy of portal vein using fluoroscopic guidance",
+      "count": 226
+    },
+    {
+      "CODE": "46706006",
+      "DESCRIPTION": "Replacement of contraceptive intrauterine device",
+      "count": 222
+    },
+    {
+      "CODE": "85548006",
+      "DESCRIPTION": "Episiotomy",
+      "count": 217
+    },
+    {
+      "CODE": "104435004",
+      "DESCRIPTION": "Screening for occult blood in feces (procedure)",
+      "count": 211
+    },
+    {
+      "CODE": "65546002",
+      "DESCRIPTION": "Extraction of wisdom tooth",
+      "count": 210
+    },
+    {
+      "CODE": "228557008",
+      "DESCRIPTION": "Cognitive and behavioral therapy (regime/therapy)",
+      "count": 200
+    },
+    {
+      "CODE": "311791003",
+      "DESCRIPTION": "Information gathering (procedure)",
+      "count": 192
+    },
+    {
+      "CODE": "18946005",
+      "DESCRIPTION": "Epidural anesthesia",
+      "count": 178
+    },
+    {
+      "CODE": "370995009",
+      "DESCRIPTION": "Health risks education (procedure)",
+      "count": 153
+    },
+    {
+      "CODE": "305428000",
+      "DESCRIPTION": "Admission to orthopedic department",
+      "count": 150
+    },
+    {
+      "CODE": "1225002",
+      "DESCRIPTION": "Upper arm X-ray",
+      "count": 147
+    },
+    {
+      "CODE": "31208007",
+      "DESCRIPTION": "Medical induction of labor",
+      "count": 135
+    },
+    {
+      "CODE": "54550000",
+      "DESCRIPTION": "Seizure Count Cerebral Cortex Electroencephalogram (EEG)",
+      "count": 135
+    },
+    {
+      "CODE": "29303009",
+      "DESCRIPTION": "Electrocardiographic procedure",
+      "count": 129
+    },
+    {
+      "CODE": "11466000",
+      "DESCRIPTION": "Cesarean section",
+      "count": 122
+    },
+    {
+      "CODE": "60027007",
+      "DESCRIPTION": "X-ray or wrist",
+      "count": 118
+    },
+    {
+      "CODE": "168594001",
+      "DESCRIPTION": "Clavicle X-ray",
+      "count": 112
+    },
+    {
+      "CODE": "169673001",
+      "DESCRIPTION": "Antenatal RhD antibody screening",
+      "count": 110
+    },
+    {
+      "CODE": "384700001",
+      "DESCRIPTION": "Injection of tetanus antitoxin",
+      "count": 107
+    },
+    {
+      "CODE": "19490002",
+      "DESCRIPTION": "Ankle X-ray",
+      "count": 104
+    },
+    {
+      "CODE": "447365002",
+      "DESCRIPTION": "Insertion of biventricular implantable cardioverter defibrillator",
+      "count": 87
+    },
+    {
+      "CODE": "237001001",
+      "DESCRIPTION": "Augmentation of labor",
+      "count": 84
+    },
+    {
+      "CODE": "287664005",
+      "DESCRIPTION": "Bilateral tubal ligation",
+      "count": 84
+    },
+    {
+      "CODE": "423475008",
+      "DESCRIPTION": "Heart failure education (procedure)",
+      "count": 75
+    },
+    {
+      "CODE": "65575008",
+      "DESCRIPTION": "Biopsy of prostate",
+      "count": 74
+    }
+  ],
+  "imaging_pairs": [
+    {
+      "MODALITY_DESCRIPTION": "Computed Tomography",
+      "BODYSITE_DESCRIPTION": "Thoracic structure (body structure)",
+      "count": 152399
+    },
+    {
+      "MODALITY_DESCRIPTION": "Ultrasound",
+      "BODYSITE_DESCRIPTION": "thoracic",
+      "count": 999
+    },
+    {
+      "MODALITY_DESCRIPTION": "Computed Radiography",
+      "BODYSITE_DESCRIPTION": "Thoracic structure (body structure)",
+      "count": 828
+    },
+    {
+      "MODALITY_DESCRIPTION": "Digital Radiography",
+      "BODYSITE_DESCRIPTION": "Thoracic structure",
+      "count": 795
+    },
+    {
+      "MODALITY_DESCRIPTION": "Ultrasound",
+      "BODYSITE_DESCRIPTION": "Thoracic",
+      "count": 767
+    },
+    {
+      "MODALITY_DESCRIPTION": "Ultrasound",
+      "BODYSITE_DESCRIPTION": "Heart structure (body structure)",
+      "count": 221
+    },
+    {
+      "MODALITY_DESCRIPTION": "Digital Radiography",
+      "BODYSITE_DESCRIPTION": "Arm",
+      "count": 216
+    },
+    {
+      "MODALITY_DESCRIPTION": "Digital Radiography",
+      "BODYSITE_DESCRIPTION": "Clavicle",
+      "count": 198
+    },
+    {
+      "MODALITY_DESCRIPTION": "Digital Radiography",
+      "BODYSITE_DESCRIPTION": "Wrist",
+      "count": 176
+    },
+    {
+      "MODALITY_DESCRIPTION": "Digital Radiography",
+      "BODYSITE_DESCRIPTION": "Ankle",
+      "count": 157
+    },
+    {
+      "MODALITY_DESCRIPTION": "Digital Radiography",
+      "BODYSITE_DESCRIPTION": "Knee",
+      "count": 98
+    },
+    {
+      "MODALITY_DESCRIPTION": "Digital Radiography",
+      "BODYSITE_DESCRIPTION": "Chest",
+      "count": 74
+    },
+    {
+      "MODALITY_DESCRIPTION": "Digital Radiography",
+      "BODYSITE_DESCRIPTION": "Pelvis",
+      "count": 54
+    },
+    {
+      "MODALITY_DESCRIPTION": "Ultrasound",
+      "BODYSITE_DESCRIPTION": "Structure of right upper quadrant of abdomen",
+      "count": 14
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+[
+  {
+    "case_id": "validation:1722",
+    "parse_valid": false,
+    "issues": [
+      "Expecting ',' delimiter: line 1 column 532 (char 531)"
+    ]
+  }
+]

@@ -133,6 +133,58 @@ class TestTabularLgbPipeline(unittest.TestCase):
             with self.assertRaises(IndexError):
                 run_single_encounter(bundle, test_df, index=99)
 
+    def test_feature_set_ablations_and_only_has_target(self) -> None:
+        df = pd.DataFrame(_synthetic_encounters("train", 30))
+        df["days_since_last_encounter"] = [10.0 if i % 2 == 0 else -1.0 for i in range(30)]
+
+        p_no_tests = TabularFeaturePipeline(feature_set="no_prior_tests")
+        X_no_tests = p_no_tests.fit_transform(df)
+        names_no_tests = p_no_tests.get_feature_names_out()
+        self.assertEqual(X_no_tests.shape[1], len(names_no_tests))
+        self.assertIn("prior_encounter_count", names_no_tests)
+        self.assertIn("days_since_last_encounter", names_no_tests)
+        self.assertTrue(any(n.startswith("prior_conditions:") for n in names_no_tests))
+        self.assertFalse(any(n.startswith("n_prior_") for n in names_no_tests))
+        self.assertFalse(any(n.startswith("days_since_lab_") for n in names_no_tests))
+        self.assertFalse(any(n.startswith("prior_tests:") for n in names_no_tests))
+
+        p_cond = TabularFeaturePipeline(feature_set="condition_only")
+        X_cond = p_cond.fit_transform(df)
+        names_cond = p_cond.get_feature_names_out()
+        self.assertEqual(X_cond.shape[1], len(names_cond))
+        self.assertIn("age_years", names_cond)
+        self.assertNotIn("prior_encounter_count", names_cond)
+        self.assertNotIn("days_since_last_encounter", names_cond)
+        self.assertTrue(any(n.startswith("prior_conditions:") for n in names_cond))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            dataset_dir = root / "dataset"
+            bundle_dir = root / "bundle"
+            dataset_dir.mkdir()
+            (dataset_dir / "manifest.json").write_text(
+                json.dumps({"label_vocabulary": ["lab_bmp", "lab_cbc"], "feature_version": "v2_recency"}),
+                encoding="utf-8",
+            )
+            rows = (
+                _synthetic_encounters("train", 60)
+                + _synthetic_encounters("val", 20)
+                + _synthetic_encounters("test", 20)
+            )
+            pd.DataFrame(rows).to_parquet(dataset_dir / "encounters.parquet", index=False)
+            meta = train_and_save_lightgbm(
+                dataset_dir,
+                bundle_dir,
+                device="cpu",
+                n_estimators=20,
+                early_stopping_rounds=5,
+                feature_set="condition_only",
+                only_has_target=True,
+            )
+            self.assertEqual(meta["feature_set"], "condition_only")
+            self.assertTrue(meta["only_has_target"])
+            self.assertEqual(meta["splits"], {"train": 30, "val": 10, "test": 10})
+
 
 if __name__ == "__main__":
     unittest.main()

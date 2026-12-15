@@ -1101,38 +1101,38 @@
 
     <!-- SECTION 1: OVERVIEW -->
     <section id="overview" class="doc-section">
-      <h1>Teaching a Tiny AI Model to Structure Clinical Notes</h1>
+      <h1>Teaching Tiny AI Models to Structure Clinical Notes</h1>
       <p class="lead">
-        We fine-tuned <strong>Gemma 3 270M</strong>—a compact language model—to turn free-text clinical notes into clean, 10-section medical records, verified by format checks and independent AI judges.
+        We fine-tuned compact sub-300M language models (<strong>Gemma 3 270M</strong> and <strong>LFM2.5 230M</strong>) to turn free-text clinical notes into clean, 10-section medical records, verified by format checks and independent AI judges.
       </p>
 
       <div class="meta-row">
-        <span class="meta-chip">Gemma 3 270M</span>
+        <span class="meta-chip">LFM2.5 230M (Best) · Gemma 3 270M</span>
         <span class="meta-chip">100 Held-Out Evaluation Notes</span>
         <span class="meta-chip">GPT-6 Luna &amp; Gemini 4 Hydrogen Judges</span>
-        <span class="meta-chip">24 Nov 2026</span>
+        <span class="meta-chip">25 Nov 2026</span>
       </div>
 
       <div class="kpi-grid tabular">
         <div class="kpi-card">
-          <div class="kpi-label">Valid Format</div>
-          <div class="kpi-value">0% <span class="arrow">→</span> 97%</div>
-          <div class="kpi-sub">98/100 JSON valid &amp; 97/100 strict 30-key schema valid on V4-5000.</div>
+          <div class="kpi-label">Valid Format (Best)</div>
+          <div class="kpi-value">0% <span class="arrow">→</span> 99%</div>
+          <div class="kpi-sub">99/100 JSON &amp; 30-key schema valid on LFM2.5-230M (up from 97/100 on Gemma 270M).</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Fact Match (Soft F1)</div>
-          <div class="kpi-value">4.1% <span class="arrow">→</span> 55.3%</div>
-          <div class="kpi-sub">55.27% Soft F1 &amp; 40.17% Strict F1 on V4-5000 (1,636 exact matches · 3.1× V3).</div>
+          <div class="kpi-value">1.7% <span class="arrow">→</span> 64.2%</div>
+          <div class="kpi-sub">64.24% Soft F1 &amp; 47.59% Strict F1 (1,858 matches · +8.97 pp over Gemma 270M).</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Accuracy (Fidelity)</div>
-          <div class="kpi-value">32.3% <span class="arrow">→</span> 61.9%</div>
-          <div class="kpi-sub">+29.6% gain (95% CI [+25.9%, +33.1%]); 93/100 cases beat the untrained model.</div>
+          <div class="kpi-value">36.7% <span class="arrow">→</span> 72.1%</div>
+          <div class="kpi-sub">+35.4% vs base [+31.9%, +38.5%] · +10.2% over Gemma 270M (61.9%).</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Completeness (Coverage)</div>
-          <div class="kpi-value">35.7% <span class="arrow">→</span> 62.5%</div>
-          <div class="kpi-sub">+26.8% gain (95% CI [+23.5%, +29.8%]); 95/100 cases capture more source facts.</div>
+          <div class="kpi-value">33.2% <span class="arrow">→</span> 71.6%</div>
+          <div class="kpi-sub">+38.4% vs base [+35.9%, +40.8%] · +9.1% over Gemma 270M (62.5%).</div>
         </div>
       </div>
 
@@ -1145,7 +1145,7 @@
     <section id="runs" class="doc-section">
       <h2>How the Project Evolved</h2>
       <p class="section-intro">
-        Six controlled iterations moved the model from unusable raw text to reliable, source-grounded clinical extraction.
+        Eight controlled iterations moved compact SLMs from unusable raw text to reliable, source-grounded clinical extraction.
       </p>
 
       <div class="timeline">
@@ -1190,6 +1190,20 @@
             <span class="run-badge badge-teal">5,000 notes · 100 frozen dev</span>
           </div>
           <p>Scaled the exact V4 clean-label pipeline to 5,000 notes (1,325 V4 + 3,675 regenerated V2 notes). Achieved <strong>97/100</strong> strict schema validity, <strong>40.17%</strong> Strict F1 / <strong>55.27%</strong> Soft F1 (<strong>1,636</strong> exact matches), and <strong>61.9%</strong> fidelity (<strong>+29.6%</strong>) / <strong>62.5%</strong> coverage (<strong>+26.8%</strong>).</p>
+        </div>
+        <div class="timeline-item phase-terra">
+          <div class="timeline-header">
+            <h3>7. Hard-Negative RPO Post-Training (V4 · 5,000)</h3>
+            <span class="run-badge badge-ochre">2,000 pairs · Rounds 1 &amp; 2</span>
+          </div>
+          <p>Tested two rounds of DPO+SFT preference optimization on Gemma 3 270M (1,300 programmatic swaps + 700 on-policy negatives). Cut over-broadcasting by 40% (53 → 32) and reached 99/100 raw JSON in Round 1, but lengthened outputs and dropped Strict F1 (<strong>40.17% → 37.47%</strong> R1 / <strong>35.61%</strong> R2). Failed the deterministic gate, so LLM evaluation was skipped.</p>
+        </div>
+        <div class="timeline-item">
+          <div class="timeline-header">
+            <h3>8. Architecture Step-Up: LFM2.5-230M (V4 · 5,000 · Current Best)</h3>
+            <span class="run-badge badge-teal">5,000 notes · 100 frozen dev</span>
+          </div>
+          <p>Fine-tuned <code>LiquidAI/LFM2.5-230M</code> (hybrid conv/attention) on the exact V4-5000 dataset (L4, FP32 LoRA r=16, 1,875 steps, eval loss <strong>0.2286</strong>). Achieved <strong>99/100</strong> strict schema validity, <strong>47.59%</strong> Strict F1 / <strong>64.24%</strong> Soft F1 (<strong>1,858</strong> exact matches, 0 fallbacks), and <strong>72.1%</strong> fidelity / <strong>71.6%</strong> coverage under Gemini 4 Hydrogen.</p>
         </div>
       </div>
     </section>
@@ -1262,6 +1276,7 @@
           <button type="button" class="tab-btn" role="tab" id="case-tab-1325-v4" data-tone="teal" aria-selected="false" aria-controls="case-panel-1325-v4">Fine-Tuned · 1,325 (V4 Clean)</button>
           <button type="button" class="tab-btn" role="tab" id="case-tab-5000" data-tone="terra" aria-selected="false" aria-controls="case-panel-5000">Fine-Tuned · 5,000 (Full)</button>
           <button type="button" class="tab-btn" role="tab" id="case-tab-5000-v4" data-tone="teal" aria-selected="true" aria-controls="case-panel-5000-v4">Fine-Tuned · 5,000 (V4 Clean)</button>
+          <button type="button" class="tab-btn" role="tab" id="case-tab-ref-v4-5000" aria-selected="false" aria-controls="case-panel-ref-v4-5000">Reference · V4 5,000 (Gemini 3.8 Flash)</button>
         </div>
 
         <!-- Tab 1: Baseline -->
@@ -1420,6 +1435,34 @@
             <div class="record-item"><div class="record-key">Discharge</div>Empty (<code>{}</code> — matches V4 reference)</div>
           </div>
         </div>
+
+        <!-- Tab 7: Reference V4 5,000 (Gemini 3.8 Flash) -->
+        <div id="case-panel-ref-v4-5000" role="tabpanel" aria-labelledby="case-tab-ref-v4-5000" hidden>
+          <div class="case-summary-strip">
+            <ul class="comparison-card-list" style="flex:1 1 320px;">
+              <li>Clean 30-key ground-truth reference for <code>validation:474</code> regenerated by <strong>Gemini 3.8 Flash</strong> (V4 5,000 dataset).</li>
+              <li>Populates 8 of 10 top-level sections with <code>admission: []</code> and <code>discharge: {}</code>, including all 3 surgeries, radiographs, MRI, and supportive measures.</li>
+              <li>Minor label quirk: two symptom names carry <code>"no hip pain"</code> / <code>"no pain"</code> phrasing despite accurate <code>details</code> (<code>"no apparent precipitating event; worsened over the following 12 weeks"</code>).</li>
+            </ul>
+            <div class="case-badges tabular">
+              <span class="run-badge badge-slate">Ground Truth Target</span>
+              <span class="run-badge badge-slate">30-Key Schema · 35 Facts</span>
+              <span class="run-badge badge-teal">Gemini 3.8 Flash</span>
+            </div>
+          </div>
+          <div class="record-grid">
+            <div class="record-item"><div class="record-key">Visit Motivation</div>left hip pain</div>
+            <div class="record-item"><div class="record-key">Admission</div>Empty (<code>[]</code>)</div>
+            <div class="record-item"><div class="record-key">Patient Information</div>Age: 34 year old · Sex: woman</div>
+            <div class="record-item"><div class="record-key">Patient Medical History</div><code>physiological context</code>: gravida 1, para 0; mild Multiple Sclerosis from which she was asymptomatic; did not smoke or drink alcohol; no history of corticosteroid, anticonvulsant or anticoagulant use and was not on any other medication</div>
+            <div class="record-item"><div class="record-key">Surgeries (3 entries)</div>1) caesarean delivery (at full term · delivery of a healthy baby) · 2) closed reduction and internal fixation (following delivery · of the left hip using two hole 135 degree dynamic hip screw; tip of the implant implanted close to the subchondral plate) · 3) internal fixation (following delivery · right hip internally fixed in situ using two hole 135 degree dynamic hip screw)</div>
+            <div class="record-item"><div class="record-key">Symptoms (5 entries)</div>1) no hip pain (left hip · two week history at 22 weeks of pregnancy · no apparent precipitating event; worsened over the following 12 weeks) · 2) no pain (contra lateral hip · Over the following 12 weeks · no history of a traumatic event) · 3) limitation of motion (hips) · 4) unable to weight bear (By 36 weeks of pregnancy) · 5) wheelchair bound (By 36 weeks of pregnancy)</div>
+            <div class="record-item"><div class="record-key">Medical Examinations (1 entry)</div>Clinical examination: unremarkable</div>
+            <div class="record-item"><div class="record-key">Diagnosis Tests (2 entries)</div>1) plain radiographs: displaced intracapsular femoral neck fracture on the left and a valgus impacted right intracapsular femoral neck fracture on the right; considerable osteopaenia · 2) MRI: revealed these fractures, with reduced signal on T1 and increased signal on T2 in the femoral necks in keeping with TOP</div>
+            <div class="record-item"><div class="record-key">Treatments (1 entry)</div>supportive measures (at 22 weeks of pregnancy)</div>
+            <div class="record-item"><div class="record-key">Discharge</div>Empty (<code>{}</code>)</div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1445,6 +1488,17 @@
             <span class="dumbbell-scale-hint">Scale 0–50%</span>
           </div>
           <div class="dumbbell-list">
+            <div class="dumbbell-row">
+              <div class="dumbbell-meta">
+                <span class="dumbbell-label is-best">LFM2.5-230M · V4-5,000 <small>(rp=1.00_fb1.08)</small></span>
+                <span class="dumbbell-nums">0.73% → <strong>47.59%</strong> <span class="delta-pill">+46.86</span></span>
+              </div>
+              <div class="dumbbell-track" aria-label="LFM2.5-230M V4 5000 Strict F1: 0.73% to 47.59%">
+                <div class="dumbbell-range" style="left: 1.5%; width: 93.7%;"></div>
+                <div class="dumbbell-dot-base" style="left: 1.5%;"></div>
+                <div class="dumbbell-dot-ft" style="left: 95.2%;"></div>
+              </div>
+            </div>
             <div class="dumbbell-row">
               <div class="dumbbell-meta">
                 <span class="dumbbell-label is-best">V4 Clean · 5,000 <small>(rp=1.00_fb1.08)</small></span>
@@ -1518,29 +1572,40 @@
         <div class="card">
           <div class="dumbbell-card-head">
             <h3>Soft Fact Match (F1)</h3>
-            <span class="dumbbell-scale-hint">Scale 0–60%</span>
+            <span class="dumbbell-scale-hint">Scale 0–70%</span>
           </div>
           <div class="dumbbell-list">
             <div class="dumbbell-row">
               <div class="dumbbell-meta">
-                <span class="dumbbell-label is-best">V4 Clean · 5,000 <small>(rp=1.00_fb1.08)</small></span>
-                <span class="dumbbell-nums">4.10% → <strong>55.27%</strong> <span class="delta-pill">+51.17</span></span>
+                <span class="dumbbell-label is-best">LFM2.5-230M · V4-5,000</span>
+                <span class="dumbbell-nums">1.68% → <strong>64.24%</strong> <span class="delta-pill">+62.56</span></span>
               </div>
-              <div class="dumbbell-track" aria-label="V4 Clean 5000 rp 1.00 fb 1.08 Soft F1: 4.10% to 55.27%">
-                <div class="dumbbell-range" style="left: 6.8%; width: 85.3%;"></div>
-                <div class="dumbbell-dot-base" style="left: 6.8%;"></div>
-                <div class="dumbbell-dot-ft" style="left: 92.1%;"></div>
+              <div class="dumbbell-track" aria-label="LFM2.5-230M V4 5000 Soft F1: 1.68% to 64.24%">
+                <div class="dumbbell-range" style="left: 2.4%; width: 89.4%;"></div>
+                <div class="dumbbell-dot-base" style="left: 2.4%;"></div>
+                <div class="dumbbell-dot-ft" style="left: 91.8%;"></div>
               </div>
             </div>
             <div class="dumbbell-row">
               <div class="dumbbell-meta">
-                <span class="dumbbell-label">V4 Clean · 1,325 <small>(rp=1.00_fb1.08)</small></span>
+                <span class="dumbbell-label is-best">Gemma 270M · V4-5,000</span>
+                <span class="dumbbell-nums">4.10% → <strong>55.27%</strong> <span class="delta-pill">+51.17</span></span>
+              </div>
+              <div class="dumbbell-track" aria-label="V4 Clean 5000 rp 1.00 fb 1.08 Soft F1: 4.10% to 55.27%">
+                <div class="dumbbell-range" style="left: 5.9%; width: 73.1%;"></div>
+                <div class="dumbbell-dot-base" style="left: 5.9%;"></div>
+                <div class="dumbbell-dot-ft" style="left: 79.0%;"></div>
+              </div>
+            </div>
+            <div class="dumbbell-row">
+              <div class="dumbbell-meta">
+                <span class="dumbbell-label">V4 Clean · 1,325 <small>(rp=1.00)</small></span>
                 <span class="dumbbell-nums">4.10% → <strong>42.03%</strong> <span class="delta-pill">+37.93</span></span>
               </div>
               <div class="dumbbell-track" aria-label="V4 Clean rp 1.00 fb 1.08 Soft F1: 4.10% to 42.03%">
-                <div class="dumbbell-range" style="left: 6.8%; width: 63.2%;"></div>
-                <div class="dumbbell-dot-base" style="left: 6.8%;"></div>
-                <div class="dumbbell-dot-ft" style="left: 70.1%;"></div>
+                <div class="dumbbell-range" style="left: 5.9%; width: 54.2%;"></div>
+                <div class="dumbbell-dot-base" style="left: 5.9%;"></div>
+                <div class="dumbbell-dot-ft" style="left: 60.0%;"></div>
               </div>
             </div>
             <div class="dumbbell-row">
@@ -1549,20 +1614,20 @@
                 <span class="dumbbell-nums">4.10% → <strong>41.17%</strong> <span class="delta-pill">+37.07</span></span>
               </div>
               <div class="dumbbell-track" aria-label="V4 Clean rp 1.08 Soft F1: 4.10% to 41.17%">
-                <div class="dumbbell-range" style="left: 6.8%; width: 61.8%;"></div>
-                <div class="dumbbell-dot-base" style="left: 6.8%;"></div>
-                <div class="dumbbell-dot-ft" style="left: 68.6%;"></div>
+                <div class="dumbbell-range" style="left: 5.9%; width: 53.0%;"></div>
+                <div class="dumbbell-dot-base" style="left: 5.9%;"></div>
+                <div class="dumbbell-dot-ft" style="left: 58.8%;"></div>
               </div>
             </div>
             <div class="dumbbell-row">
               <div class="dumbbell-meta">
-                <span class="dumbbell-label">V3 · 1,325 <small>(on V4 ref)</small></span>
+                <span class="dumbbell-label">V3 · 1,325 <small>(V4 ref)</small></span>
                 <span class="dumbbell-nums">4.10% → <strong>30.16%</strong> <span class="delta-pill slate">+26.06</span></span>
               </div>
               <div class="dumbbell-track" aria-label="V3 on V4 ref Soft F1: 4.10% to 30.16%">
-                <div class="dumbbell-range slate" style="left: 6.8%; width: 43.4%;"></div>
-                <div class="dumbbell-dot-base" style="left: 6.8%;"></div>
-                <div class="dumbbell-dot-ft slate" style="left: 50.3%;"></div>
+                <div class="dumbbell-range slate" style="left: 5.9%; width: 37.2%;"></div>
+                <div class="dumbbell-dot-base" style="left: 5.9%;"></div>
+                <div class="dumbbell-dot-ft slate" style="left: 43.1%;"></div>
               </div>
             </div>
             <div class="dumbbell-row">
@@ -1571,9 +1636,9 @@
                 <span class="dumbbell-nums">5.17% → <strong>41.44%</strong> <span class="delta-pill slate">+36.27</span></span>
               </div>
               <div class="dumbbell-track" aria-label="V3 on own ref Soft F1: 5.17% to 41.44%">
-                <div class="dumbbell-range slate" style="left: 8.6%; width: 60.5%;"></div>
-                <div class="dumbbell-dot-base" style="left: 8.6%;"></div>
-                <div class="dumbbell-dot-ft slate" style="left: 69.1%;"></div>
+                <div class="dumbbell-range slate" style="left: 7.4%; width: 51.8%;"></div>
+                <div class="dumbbell-dot-base" style="left: 7.4%;"></div>
+                <div class="dumbbell-dot-ft slate" style="left: 59.2%;"></div>
               </div>
             </div>
             <div class="dumbbell-row">
@@ -1582,9 +1647,9 @@
                 <span class="dumbbell-nums">1.47% → <strong>40.67%</strong> <span class="delta-pill terra">+39.20</span></span>
               </div>
               <div class="dumbbell-track" aria-label="Full 5000 Soft F1: 1.47% to 40.67%">
-                <div class="dumbbell-range terra" style="left: 2.5%; width: 65.3%;"></div>
-                <div class="dumbbell-dot-base" style="left: 2.5%;"></div>
-                <div class="dumbbell-dot-ft terra" style="left: 67.8%;"></div>
+                <div class="dumbbell-range terra" style="left: 2.1%; width: 56.0%;"></div>
+                <div class="dumbbell-dot-base" style="left: 2.1%;"></div>
+                <div class="dumbbell-dot-ft terra" style="left: 58.1%;"></div>
               </div>
             </div>
           </div>
@@ -1597,6 +1662,17 @@
             <span class="dumbbell-scale-hint">AI Judge · 0–100%</span>
           </div>
           <div class="dumbbell-list">
+            <div class="dumbbell-row">
+              <div class="dumbbell-meta">
+                <span class="dumbbell-label is-best">LFM2.5-230M · V4-5,000 <small>(rp=1.00_fb1.08 · Hydrogen)</small></span>
+                <span class="dumbbell-nums">36.7% → <strong>72.1%</strong> <span class="delta-pill">+35.4%</span></span>
+              </div>
+              <div class="dumbbell-track" aria-label="LFM2.5-230M V4 5000 Source Fidelity: 36.7% to 72.1%">
+                <div class="dumbbell-range" style="left: 36.7%; width: 35.4%;"></div>
+                <div class="dumbbell-dot-base" style="left: 36.7%;"></div>
+                <div class="dumbbell-dot-ft" style="left: 72.1%;"></div>
+              </div>
+            </div>
             <div class="dumbbell-row">
               <div class="dumbbell-meta">
                 <span class="dumbbell-label is-best">V4 Clean · 5,000 <small>(rp=1.00_fb1.08 · Hydrogen)</small></span>
@@ -1654,7 +1730,7 @@
             </div>
           </div>
           <div class="ci-note">
-            <strong>V4-5000:</strong> 93W [+25.9%, +33.1%] &nbsp;|&nbsp; <strong>V4-1325 (rp=1.00):</strong> 87W [+17.8%, +24.8%] &nbsp;|&nbsp; <strong>V4-1325 (rp=1.08):</strong> 86W [+16.7%, +23.1%] &nbsp;|&nbsp; <strong>V3:</strong> 76W [+10.0%, +15.6%] &nbsp;|&nbsp; <strong>Full-5000:</strong> 68W [+11.5%, +19.0%]
+            <strong>LFM2.5-230M:</strong> 98W/1T/1L vs. base (64W/26T/10L vs. Gemma 270M) &nbsp;|&nbsp; <strong>Gemma 270M V4-5000:</strong> 93W/3T/4L vs. base
           </div>
         </div>
 
@@ -1665,6 +1741,17 @@
             <span class="dumbbell-scale-hint">AI Judge · 0–100%</span>
           </div>
           <div class="dumbbell-list">
+            <div class="dumbbell-row">
+              <div class="dumbbell-meta">
+                <span class="dumbbell-label is-best">LFM2.5-230M · V4-5,000 <small>(rp=1.00_fb1.08 · Hydrogen)</small></span>
+                <span class="dumbbell-nums">33.2% → <strong>71.6%</strong> <span class="delta-pill">+38.4%</span></span>
+              </div>
+              <div class="dumbbell-track" aria-label="LFM2.5-230M V4 5000 Source Coverage: 33.2% to 71.6%">
+                <div class="dumbbell-range" style="left: 33.2%; width: 38.4%;"></div>
+                <div class="dumbbell-dot-base" style="left: 33.2%;"></div>
+                <div class="dumbbell-dot-ft" style="left: 71.6%;"></div>
+              </div>
+            </div>
             <div class="dumbbell-row">
               <div class="dumbbell-meta">
                 <span class="dumbbell-label is-best">V4 Clean · 5,000 <small>(rp=1.00_fb1.08 · Hydrogen)</small></span>
@@ -1722,7 +1809,7 @@
             </div>
           </div>
           <div class="ci-note">
-            <strong>V4-5000:</strong> 95W [+23.5%, +29.8%] &nbsp;|&nbsp; <strong>V4-1325 (rp=1.00):</strong> 87W [+16.9%, +23.6%] &nbsp;|&nbsp; <strong>V4-1325 (rp=1.08):</strong> 83W [+17.0%, +23.4%] &nbsp;|&nbsp; <strong>V3:</strong> 65W [+6.5%, +12.2%] &nbsp;|&nbsp; <strong>Full-5000:</strong> 69W [+10.1%, +17.5%]
+            <strong>LFM2.5-230M:</strong> 100W/0T/0L vs. base (61W/30T/9L vs. Gemma 270M) &nbsp;|&nbsp; <strong>Gemma 270M V4-5000:</strong> 95W/2T/3L vs. base
           </div>
         </div>
       </div>
@@ -1742,30 +1829,42 @@
           <div class="card-soft" style="padding: 14px 16px;">
             <div class="ci-col-title">
               Accuracy Gain (Source Fidelity)
-              <span>Axis: 0% to +35%</span>
+              <span>Axis: 0% to +45%</span>
             </div>
             <div class="ci-list">
               <div class="ci-item">
                 <div class="ci-meta">
-                  <span class="ci-run-name">V4 Clean · 5,000 <small>(rp=1.00_fb1.08 · 93W/3T/4L)</small></span>
-                  <span class="ci-vals"><strong>+29.6%</strong> [+25.9%, +33.1%]</span>
+                  <span class="ci-run-name">LFM2.5-230M · V4-5,000 <small>(98W/1T/1L)</small></span>
+                  <span class="ci-vals"><strong>+35.4%</strong> [+31.9%, +38.5%]</span>
                 </div>
-                <div class="ci-track" aria-label="V4 Clean 5000 rp 1.00 fb 1.08 Accuracy gain: +29.6%, 95% CI +25.9% to +33.1%">
+                <div class="ci-track" aria-label="LFM2.5-230M V4 5000 Accuracy gain: +35.4%, 95% CI +31.9% to +38.5%">
                   <div class="ci-zero-line"></div>
-                  <div class="ci-bar" style="left: 74.0%; width: 20.6%;"></div>
-                  <div class="ci-dot" style="left: 84.6%;"></div>
+                  <div class="ci-bar" style="left: 70.9%; width: 14.7%;"></div>
+                  <div class="ci-dot" style="left: 78.7%;"></div>
                 </div>
               </div>
 
               <div class="ci-item">
                 <div class="ci-meta">
-                  <span class="ci-run-name">V4 Clean · 1,325 <small>(rp=1.00_fb1.08 · 87W/8T/5L)</small></span>
+                  <span class="ci-run-name">Gemma 270M · V4-5,000 <small>(93W/3T/4L)</small></span>
+                  <span class="ci-vals"><strong>+29.6%</strong> [+25.9%, +33.1%]</span>
+                </div>
+                <div class="ci-track" aria-label="V4 Clean 5000 rp 1.00 fb 1.08 Accuracy gain: +29.6%, 95% CI +25.9% to +33.1%">
+                  <div class="ci-zero-line"></div>
+                  <div class="ci-bar" style="left: 57.6%; width: 16.0%;"></div>
+                  <div class="ci-dot" style="left: 65.8%;"></div>
+                </div>
+              </div>
+
+              <div class="ci-item">
+                <div class="ci-meta">
+                  <span class="ci-run-name">V4 Clean · 1,325 <small>(rp=1.00 · 87W/8T/5L)</small></span>
                   <span class="ci-vals"><strong>+21.4%</strong> [+17.8%, +24.8%]</span>
                 </div>
                 <div class="ci-track" aria-label="V4 Clean rp 1.00 fb 1.08 Accuracy gain: +21.4%, 95% CI +17.8% to +24.8%">
                   <div class="ci-zero-line"></div>
-                  <div class="ci-bar" style="left: 50.9%; width: 20.0%;"></div>
-                  <div class="ci-dot" style="left: 61.1%;"></div>
+                  <div class="ci-bar" style="left: 39.6%; width: 15.6%;"></div>
+                  <div class="ci-dot" style="left: 47.6%;"></div>
                 </div>
               </div>
 
@@ -1776,39 +1875,39 @@
                 </div>
                 <div class="ci-track" aria-label="V4 Clean rp 1.08 Accuracy gain: +20.0%, 95% CI +16.7% to +23.1%">
                   <div class="ci-zero-line"></div>
-                  <div class="ci-bar" style="left: 47.7%; width: 18.3%;"></div>
-                  <div class="ci-dot" style="left: 57.1%;"></div>
+                  <div class="ci-bar" style="left: 37.1%; width: 14.2%;"></div>
+                  <div class="ci-dot" style="left: 44.4%;"></div>
                 </div>
               </div>
 
               <div class="ci-item">
                 <div class="ci-meta">
-                  <span class="ci-run-name">Full · 5,000 <small>(Phase 4 · 68W/21T/11L)</small></span>
+                  <span class="ci-run-name">Full · 5,000 <small>(68W/21T/11L)</small></span>
                   <span class="ci-vals"><strong>+15.3%</strong> [+11.5%, +19.0%]</span>
                 </div>
                 <div class="ci-track" aria-label="Full 5000 Accuracy gain: +15.3%, 95% CI +11.5% to +19.0%">
                   <div class="ci-zero-line"></div>
-                  <div class="ci-bar terra" style="left: 32.9%; width: 21.4%;"></div>
-                  <div class="ci-dot terra" style="left: 43.7%;"></div>
+                  <div class="ci-bar terra" style="left: 25.6%; width: 16.7%;"></div>
+                  <div class="ci-dot terra" style="left: 34.0%;"></div>
                 </div>
               </div>
 
               <div class="ci-item">
                 <div class="ci-meta">
-                  <span class="ci-run-name">V3 · 1,325 <small>(Phase 3 · 76W/15T/9L)</small></span>
+                  <span class="ci-run-name">V3 · 1,325 <small>(76W/15T/9L)</small></span>
                   <span class="ci-vals"><strong>+13.0%</strong> [+10.0%, +15.6%]</span>
                 </div>
                 <div class="ci-track" aria-label="V3 1325 Accuracy gain: +13.0%, 95% CI +10.0% to +15.6%">
                   <div class="ci-zero-line"></div>
-                  <div class="ci-bar slate" style="left: 28.6%; width: 16.0%;"></div>
-                  <div class="ci-dot slate" style="left: 37.1%;"></div>
+                  <div class="ci-bar slate" style="left: 22.2%; width: 12.4%;"></div>
+                  <div class="ci-dot slate" style="left: 28.9%;"></div>
                 </div>
               </div>
             </div>
             <div class="ci-axis-ticks">
               <span>0% (no gain)</span>
-              <span>+17.5%</span>
-              <span>+35%</span>
+              <span>+22.5%</span>
+              <span>+45%</span>
             </div>
           </div>
 
@@ -1816,30 +1915,42 @@
           <div class="card-soft" style="padding: 14px 16px;">
             <div class="ci-col-title">
               Completeness Gain (Source Coverage)
-              <span>Axis: 0% to +35%</span>
+              <span>Axis: 0% to +45%</span>
             </div>
             <div class="ci-list">
               <div class="ci-item">
                 <div class="ci-meta">
-                  <span class="ci-run-name">V4 Clean · 5,000 <small>(rp=1.00_fb1.08 · 95W/2T/3L)</small></span>
-                  <span class="ci-vals"><strong>+26.8%</strong> [+23.5%, +29.8%]</span>
+                  <span class="ci-run-name">LFM2.5-230M · V4-5,000 <small>(100W/0T/0L)</small></span>
+                  <span class="ci-vals"><strong>+38.4%</strong> [+35.9%, +40.8%]</span>
                 </div>
-                <div class="ci-track" aria-label="V4 Clean 5000 rp 1.00 fb 1.08 Completeness gain: +26.8%, 95% CI +23.5% to +29.8%">
+                <div class="ci-track" aria-label="LFM2.5-230M V4 5000 Completeness gain: +38.4%, 95% CI +35.9% to +40.8%">
                   <div class="ci-zero-line"></div>
-                  <div class="ci-bar" style="left: 67.1%; width: 18.0%;"></div>
-                  <div class="ci-dot" style="left: 76.6%;"></div>
+                  <div class="ci-bar" style="left: 79.8%; width: 10.9%;"></div>
+                  <div class="ci-dot" style="left: 85.3%;"></div>
                 </div>
               </div>
 
               <div class="ci-item">
                 <div class="ci-meta">
-                  <span class="ci-run-name">V4 Clean · 1,325 <small>(rp=1.00_fb1.08 · 87W/7T/6L)</small></span>
+                  <span class="ci-run-name">Gemma 270M · V4-5,000 <small>(95W/2T/3L)</small></span>
+                  <span class="ci-vals"><strong>+26.8%</strong> [+23.5%, +29.8%]</span>
+                </div>
+                <div class="ci-track" aria-label="V4 Clean 5000 rp 1.00 fb 1.08 Completeness gain: +26.8%, 95% CI +23.5% to +29.8%">
+                  <div class="ci-zero-line"></div>
+                  <div class="ci-bar" style="left: 52.2%; width: 14.0%;"></div>
+                  <div class="ci-dot" style="left: 59.6%;"></div>
+                </div>
+              </div>
+
+              <div class="ci-item">
+                <div class="ci-meta">
+                  <span class="ci-run-name">V4 Clean · 1,325 <small>(rp=1.00 · 87W/7T/6L)</small></span>
                   <span class="ci-vals"><strong>+20.4%</strong> [+16.9%, +23.6%]</span>
                 </div>
                 <div class="ci-track" aria-label="V4 Clean rp 1.00 fb 1.08 Completeness gain: +20.4%, 95% CI +16.9% to +23.6%">
                   <div class="ci-zero-line"></div>
-                  <div class="ci-bar" style="left: 48.3%; width: 19.1%;"></div>
-                  <div class="ci-dot" style="left: 58.3%;"></div>
+                  <div class="ci-bar" style="left: 37.6%; width: 14.9%;"></div>
+                  <div class="ci-dot" style="left: 45.3%;"></div>
                 </div>
               </div>
 
@@ -1850,39 +1961,39 @@
                 </div>
                 <div class="ci-track" aria-label="V4 Clean rp 1.08 Completeness gain: +20.3%, 95% CI +17.0% to +23.4%">
                   <div class="ci-zero-line"></div>
-                  <div class="ci-bar" style="left: 48.6%; width: 18.3%;"></div>
-                  <div class="ci-dot" style="left: 58.0%;"></div>
+                  <div class="ci-bar" style="left: 37.8%; width: 14.2%;"></div>
+                  <div class="ci-dot" style="left: 45.1%;"></div>
                 </div>
               </div>
 
               <div class="ci-item">
                 <div class="ci-meta">
-                  <span class="ci-run-name">Full · 5,000 <small>(Phase 4 · 69W/17T/14L)</small></span>
+                  <span class="ci-run-name">Full · 5,000 <small>(69W/17T/14L)</small></span>
                   <span class="ci-vals"><strong>+13.8%</strong> [+10.1%, +17.5%]</span>
                 </div>
                 <div class="ci-track" aria-label="Full 5000 Completeness gain: +13.8%, 95% CI +10.1% to +17.5%">
                   <div class="ci-zero-line"></div>
-                  <div class="ci-bar terra" style="left: 28.9%; width: 21.1%;"></div>
-                  <div class="ci-dot terra" style="left: 39.4%;"></div>
+                  <div class="ci-bar terra" style="left: 22.4%; width: 16.4%;"></div>
+                  <div class="ci-dot terra" style="left: 30.7%;"></div>
                 </div>
               </div>
 
               <div class="ci-item">
                 <div class="ci-meta">
-                  <span class="ci-run-name">V3 · 1,325 <small>(Phase 3 · 65W/25T/10L)</small></span>
+                  <span class="ci-run-name">V3 · 1,325 <small>(65W/25T/10L)</small></span>
                   <span class="ci-vals"><strong>+9.5%</strong> [+6.5%, +12.2%]</span>
                 </div>
                 <div class="ci-track" aria-label="V3 1325 Completeness gain: +9.5%, 95% CI +6.5% to +12.2%">
                   <div class="ci-zero-line"></div>
-                  <div class="ci-bar slate" style="left: 18.6%; width: 16.3%;"></div>
-                  <div class="ci-dot slate" style="left: 27.1%;"></div>
+                  <div class="ci-bar slate" style="left: 14.4%; width: 12.7%;"></div>
+                  <div class="ci-dot slate" style="left: 21.1%;"></div>
                 </div>
               </div>
             </div>
             <div class="ci-axis-ticks">
               <span>0% (no gain)</span>
-              <span>+17.5%</span>
-              <span>+35%</span>
+              <span>+22.5%</span>
+              <span>+45%</span>
             </div>
           </div>
         </div>
@@ -1961,6 +2072,38 @@
                 <td><strong>98 / 100</strong></td>
                 <td><strong>97 / 100</strong></td>
                 <td><strong>1,636 / 3,856</strong> (V4 ref · 5 fallbacks · 1 budget hit)</td>
+              </tr>
+              <tr>
+                <td><strong>V4 Clean · 5,000 RPO R1</strong> (<code>DPO+SFT 0.75</code>)</td>
+                <td><strong>99 / 100</strong></td>
+                <td>99 / 100</td>
+                <td>99 / 100</td>
+                <td>97 / 100</td>
+                <td>37.47% Strict F1 · 53.29% Soft F1 (skipped LLM judge)</td>
+              </tr>
+              <tr>
+                <td><strong>V4 Clean · 5,000 RPO R2</strong> (<code>DPO+SFT 0.15</code>)</td>
+                <td>93 / 100</td>
+                <td>93 / 100</td>
+                <td>93 / 100</td>
+                <td>92 / 100</td>
+                <td>35.61% Strict F1 · 51.33% Soft F1 (skipped LLM judge)</td>
+              </tr>
+              <tr>
+                <td><strong>LFM2.5-230M Base</strong> (<code>gen_rp=1.08</code>)</td>
+                <td>13 / 100</td>
+                <td>97 / 100</td>
+                <td>0 / 100</td>
+                <td>0 / 100</td>
+                <td>24 / 3,856 (0.73% Strict · 1.68% Soft)</td>
+              </tr>
+              <tr>
+                <td><strong>LFM2.5-230M · V4-5,000</strong> (<code>rp=1.00_fb1.08</code>)</td>
+                <td><strong>99 / 100</strong></td>
+                <td>99 / 100</td>
+                <td><strong>99 / 100</strong></td>
+                <td><strong>99 / 100</strong></td>
+                <td><strong>1,858 / 3,856</strong> (47.59% Strict · 64.24% Soft · 0 fallbacks)</td>
               </tr>
             </tbody>
           </table>
@@ -2100,6 +2243,11 @@
                   <td>0 overlap between training and 100 held-out notes</td>
                   <td>5,000 unique train notes · 0 overlap with held-out 100</td>
                 </tr>
+                <tr>
+                  <td>LFM2.5-230M (V4-5,000)</td>
+                  <td>Same V4-5,000 split &amp; 100 held-out notes</td>
+                  <td>NVIDIA L4 (FP32 · 4.09 GiB peak) · LoRA r=16 all linear (3.88M params) · 1,875 steps (3,079.2s) · Best eval loss <strong>0.2286</strong></td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -2110,7 +2258,7 @@
       </details>
 
       <footer class="doc-footer">
-        <span>Clinical Note Extraction · Gemma 3 270M</span>
+        <span>Clinical Note Extraction · LFM2.5-230M &amp; Gemma 3 270M</span>
         <span>Verified local artifacts</span>
       </footer>
     </section>

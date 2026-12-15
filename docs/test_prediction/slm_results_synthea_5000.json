@@ -1,0 +1,317 @@
+{
+  "model": {
+    "id": "LiquidAI/LFM2.5-230M-Base",
+    "revision": "9d2be5519834990d30996f878b6771cccbd24f2c",
+    "dtype": "bfloat16",
+    "device": "NVIDIA L4",
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "prompt_prefix": "Patient encounter note:\n{clinical_text}\n\nWhich diagnostic tests or examinations were ordered at this encounter? Answer yes or no for each option.\n\n",
+    "answer_scoring": "P(' yes') vs P(' no') at each '<n>. <test>:' slot, one forward pass per encounter"
+  },
+  "dataset_dir": "prepared_test_prediction/synthea_5000",
+  "num_labels": 38,
+  "splits": {
+    "val": 21741,
+    "test": 23460
+  },
+  "models": {
+    "slm_zeroshot": {
+      "val": {
+        "threshold": 0.25,
+        "micro_f1": 0.0256,
+        "macro_f1": 0.0103,
+        "micro_pr_auc": 0.0127,
+        "macro_pr_auc": 0.0185,
+        "patient_weighted_micro_f1": 0.0247,
+        "patient_weighted_micro_pr_auc": 0.0125,
+        "pos_precision_at_3": 0.0537,
+        "pos_recall_at_3": 0.0529,
+        "pos_precision_at_5": 0.0876,
+        "pos_recall_at_5": 0.1518
+      },
+      "test": {
+        "threshold": 0.25,
+        "micro_f1": 0.023,
+        "macro_f1": 0.0091,
+        "micro_pr_auc": 0.0122,
+        "macro_pr_auc": 0.0196,
+        "patient_weighted_micro_f1": 0.0212,
+        "patient_weighted_micro_pr_auc": 0.0119,
+        "pos_precision_at_3": 0.071,
+        "pos_recall_at_3": 0.0773,
+        "pos_precision_at_5": 0.0918,
+        "pos_recall_at_5": 0.1637
+      }
+    }
+  },
+  "per_label_test": [
+    {
+      "label": "img_bone_density",
+      "support": 20,
+      "predicted_pos": 10708,
+      "f1": 0.0021,
+      "pr_auc": 0.0009
+    },
+    {
+      "label": "img_mammography",
+      "support": 19,
+      "predicted_pos": 7785,
+      "f1": 0.0023,
+      "pr_auc": 0.001
+    },
+    {
+      "label": "exam_cervical_cytology",
+      "support": 38,
+      "predicted_pos": 4294,
+      "f1": 0.0042,
+      "pr_auc": 0.0023
+    },
+    {
+      "label": "img_chest_ct",
+      "support": 118,
+      "predicted_pos": 852,
+      "f1": 0.0,
+      "pr_auc": 0.0031
+    },
+    {
+      "label": "img_thoracic_ultrasound",
+      "support": 80,
+      "predicted_pos": 48,
+      "f1": 0.0,
+      "pr_auc": 0.0032
+    },
+    {
+      "label": "lab_d_dimer",
+      "support": 129,
+      "predicted_pos": 3,
+      "f1": 0.0,
+      "pr_auc": 0.0033
+    },
+    {
+      "label": "lab_creatine_kinase",
+      "support": 129,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0034
+    },
+    {
+      "label": "img_extremity_xray",
+      "support": 55,
+      "predicted_pos": 219,
+      "f1": 0.0219,
+      "pr_auc": 0.0037
+    },
+    {
+      "label": "lab_procalcitonin",
+      "support": 129,
+      "predicted_pos": 1,
+      "f1": 0.0,
+      "pr_auc": 0.0038
+    },
+    {
+      "label": "lab_ldh",
+      "support": 129,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0045
+    },
+    {
+      "label": "lab_troponin",
+      "support": 142,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0045
+    },
+    {
+      "label": "lab_throat_culture",
+      "support": 57,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0046
+    },
+    {
+      "label": "lab_sti_hiv_panel",
+      "support": 38,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0048
+    },
+    {
+      "label": "exam_spirometry",
+      "support": 99,
+      "predicted_pos": 1421,
+      "f1": 0.0118,
+      "pr_auc": 0.0048
+    },
+    {
+      "label": "screen_fall_risk",
+      "support": 96,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0049
+    },
+    {
+      "label": "exam_colonoscopy",
+      "support": 112,
+      "predicted_pos": 9124,
+      "f1": 0.0132,
+      "pr_auc": 0.0058
+    },
+    {
+      "label": "img_echocardiogram",
+      "support": 91,
+      "predicted_pos": 213,
+      "f1": 0.0,
+      "pr_auc": 0.0062
+    },
+    {
+      "label": "lab_tb_screening",
+      "support": 38,
+      "predicted_pos": 12722,
+      "f1": 0.0053,
+      "pr_auc": 0.0062
+    },
+    {
+      "label": "img_chest_xray",
+      "support": 213,
+      "predicted_pos": 14850,
+      "f1": 0.019,
+      "pr_auc": 0.0078
+    },
+    {
+      "label": "exam_hearing",
+      "support": 117,
+      "predicted_pos": 1005,
+      "f1": 0.0,
+      "pr_auc": 0.0082
+    },
+    {
+      "label": "lab_prenatal_panel",
+      "support": 145,
+      "predicted_pos": 25,
+      "f1": 0.0,
+      "pr_auc": 0.0088
+    },
+    {
+      "label": "lab_pregnancy_test",
+      "support": 53,
+      "predicted_pos": 393,
+      "f1": 0.0179,
+      "pr_auc": 0.0107
+    },
+    {
+      "label": "lab_coagulation",
+      "support": 129,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0192
+    },
+    {
+      "label": "screen_social_safety",
+      "support": 140,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0221
+    },
+    {
+      "label": "lab_urinalysis",
+      "support": 343,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0232
+    },
+    {
+      "label": "lab_ferritin",
+      "support": 142,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0235
+    },
+    {
+      "label": "screen_anxiety",
+      "support": 279,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0245
+    },
+    {
+      "label": "lab_urine_culture",
+      "support": 38,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0274
+    },
+    {
+      "label": "screen_substance_use",
+      "support": 347,
+      "predicted_pos": 3,
+      "f1": 0.0,
+      "pr_auc": 0.0295
+    },
+    {
+      "label": "exam_obstetric",
+      "support": 330,
+      "predicted_pos": 2794,
+      "f1": 0.0659,
+      "pr_auc": 0.0347
+    },
+    {
+      "label": "screen_depression",
+      "support": 481,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0376
+    },
+    {
+      "label": "img_fetal_ultrasound",
+      "support": 89,
+      "predicted_pos": 6861,
+      "f1": 0.0178,
+      "pr_auc": 0.0418
+    },
+    {
+      "label": "lab_cbc",
+      "support": 721,
+      "predicted_pos": 353,
+      "f1": 0.0633,
+      "pr_auc": 0.0418
+    },
+    {
+      "label": "lab_bmp",
+      "support": 1596,
+      "predicted_pos": 10107,
+      "f1": 0.1008,
+      "pr_auc": 0.0564
+    },
+    {
+      "label": "lab_hba1c",
+      "support": 896,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0593
+    },
+    {
+      "label": "lab_hepatic_panel",
+      "support": 698,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0596
+    },
+    {
+      "label": "lab_lipid_panel",
+      "support": 997,
+      "predicted_pos": 0,
+      "f1": 0.0,
+      "pr_auc": 0.0623
+    },
+    {
+      "label": "lab_inflammatory",
+      "support": 129,
+      "predicted_pos": 4,
+      "f1": 0.0,
+      "pr_auc": 0.0745
+    }
+  ],
+  "runtime_seconds": 471.4
+}

@@ -1,0 +1,27 @@
+{
+  "complete": true,
+  "backend": "gemini_batch_200_ft_only",
+  "model": "gemini-4-hydrogen",
+  "evaluated_model_slug": "lfm25_230m",
+  "selected_cases": 100,
+  "paired_test_cases": 200,
+  "measurements": 400,
+  "reused_baseline_run": "8b852f1592dfcc99",
+  "mean_scores": {
+    "Source fidelity": {
+      "baseline": 0.32299999999999995,
+      "finetuned": 0.721
+    },
+    "Source coverage": {
+      "baseline": 0.35700000000000004,
+      "finetuned": 0.716
+    }
+  },
+  "mean_paired_deltas": {
+    "Source fidelity": 0.39799999999999996,
+    "Source coverage": 0.359
+  },
+  "rubric_version": "source_grounded_v2",
+  "truth_source": "input clinical note",
+  "run_id": "f1e27ea347f36a19"
+}

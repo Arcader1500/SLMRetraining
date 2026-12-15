@@ -1,0 +1,10 @@
+{
+  "onpolicy_raw": 1500,
+  "onpolicy_invalid_json_dropped": 28,
+  "onpolicy_exact_match_dropped": 0,
+  "onpolicy_candidates": 1472,
+  "onpolicy_selected": 700,
+  "programmatic_pairs": 1300,
+  "total_rpo_pairs": 2000,
+  "output_path": "prepared_clinical_dataset\\rpo_v4_5000\\rpo_pairs.jsonl"
+}

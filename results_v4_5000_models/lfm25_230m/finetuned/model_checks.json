@@ -1,0 +1,9 @@
+{
+  "longest_case_id": "train:8209",
+  "total_tokens": 1597,
+  "initial_loss": 0.7123551368713379,
+  "finite_gradients": true,
+  "gradient_checkpointing": false,
+  "peak_allocated_gib": 4.092,
+  "gpu": "NVIDIA L4"
+}

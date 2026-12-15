@@ -1,0 +1,12 @@
+{
+  "step": 1875,
+  "max_steps": 1875,
+  "epoch": 3.0,
+  "logs": {
+    "eval_loss": 0.2286493182182312,
+    "eval_runtime": 9.9496,
+    "eval_samples_per_second": 10.051,
+    "eval_steps_per_second": 10.051,
+    "epoch": 3.0
+  }
+}

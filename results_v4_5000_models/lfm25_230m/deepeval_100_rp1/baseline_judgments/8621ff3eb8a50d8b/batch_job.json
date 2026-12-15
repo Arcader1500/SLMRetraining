@@ -1,0 +1,9 @@
+{
+  "job_name": "batches/ji1dhzj97yeas8nbnqqkq4zijb370pnw8bto",
+  "model": "gemini-4-hydrogen",
+  "submitted_at_utc": "2026-11-25T10:15:54.010096+00:00",
+  "requests_count": 200,
+  "state": "JOB_STATE_SUCCEEDED",
+  "last_checked_at_utc": "2026-11-25T10:18:58.850803+00:00",
+  "done": true
+}
