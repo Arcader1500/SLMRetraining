@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Synthea Healthcare Dataset — Schema, Connections &amp; Phase 1 Selection</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --surface: #121931;
+      --surface-2: #182240;
+      --border: #27355e;
+      --text: #e8eefc;
+      --muted: #9aa8cc;
+      --accent: #5ea1ff;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --purple: #a78bfa;
+      --rose: #fb7185;
+      --slate: #64748b;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 28px 24px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin: 0;
+    }
+    .subtitle code {
+      background: var(--surface-2);
+      padding: 2px 6px;
+      border-radius: 5px;
+      color: var(--accent);
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi .label {
+      color: var(--muted);
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .kpi .value {
+      font-size: 1.55rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+    .kpi .note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    section {
+      margin-bottom: 34px;
+    }
+    .section-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+    }
+    .b-hub { background: rgba(94,161,255,.15); color: var(--accent); border-color: rgba(94,161,255,.35); }
+    .b-input { background: rgba(52,211,153,.14); color: var(--green); border-color: rgba(52,211,153,.35); }
+    .b-target { background: rgba(251,191,36,.14); color: var(--amber); border-color: rgba(251,191,36,.35); }
+    .b-both { background: rgba(167,139,250,.16); color: var(--purple); border-color: rgba(167,139,250,.4); }
+    .b-skip { background: rgba(100,116,139,.18); color: #cbd5e1; border-color: rgba(100,116,139,.35); }
+    .b-key { background: rgba(251,113,133,.14); color: var(--rose); border-color: rgba(251,113,133,.35); }
+
+    .diagram-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      overflow-x: auto;
+    }
+    svg.er-diagram {
+      width: 100%;
+      min-width: 1040px;
+      height: auto;
+      display: block;
+    }
+    .node-group { cursor: pointer; transition: opacity 0.15s ease; }
+    .node-rect { rx: 10; ry: 10; stroke-width: 1.8; }
+    .edge-line { fill: none; stroke-width: 1.6; opacity: 0.65; transition: opacity 0.15s ease, stroke-width 0.15s ease; }
+    .edge-line.active { opacity: 1; stroke-width: 2.8; }
+    .dimmed { opacity: 0.22 !important; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+    input[type="search"] {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      font-size: 0.88rem;
+      min-width: 250px;
+    }
+    .filter-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 12px;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+    .filter-btn.active {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    .tables-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(390px, 1fr));
+      gap: 14px;
+    }
+    .table-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .table-card.selected-card {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(94,161,255,.35);
+    }
+    .table-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .table-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    .table-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .table-desc {
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin: 0;
+    }
+    .cols-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .col-pill {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.74rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: #d6e0f7;
+    }
+    .col-pill.pk { border-color: rgba(94,161,255,.55); color: var(--accent); }
+    .col-pill.fk { border-color: rgba(251,113,133,.5); color: #fda4af; }
+    .col-pill.pick-in { border-color: rgba(52,211,153,.55); color: var(--green); }
+    .col-pill.pick-out { border-color: rgba(251,191,36,.55); color: var(--amber); }
+
+    .usecase-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 16px;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 1.04rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .panel ul {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+    .panel li { margin-bottom: 7px; }
+    .panel li strong { color: var(--text); }
+    .panel code {
+      background: var(--surface-2);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #dbeafe;
+      font-size: 0.82rem;
+    }
+    .callout {
+      margin-top: 16px;
+      background: rgba(251,191,36,.08);
+      border: 1px solid rgba(251,191,36,.35);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-size: 0.88rem;
+      color: #fde68a;
+    }
+    .callout strong { color: #fef3c7; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Synthea Healthcare Dataset — Architecture &amp; Phase 1 Selection</h1>
+        <p class="subtitle">
+          Source: <code>george-essam-ai/synthea-healthcare-dataset</code> (Hugging Face Parquet) &bull;
+          Task: Historical Test &amp; Examination Prediction (Phase 1 ML &amp; NLP Baselines)
+        </p>
+      </div>
+      <div class="legend">
+        <span class="badge b-hub">Core Hub (2)</span>
+        <span class="badge b-input">Input History (2)</span>
+        <span class="badge b-target">Target Source (2)</span>
+        <span class="badge b-both">Input + Target (1)</span>
+        <span class="badge b-skip">Excluded in Phase 1 (11)</span>
+      </div>
+    </header>
+
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="label">Total Parquet Tables</div>
+        <div class="value">18</div>
+        <div class="note">7 selected for Phase 1 &bull; 11 excluded</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Patients &amp; Encounters</div>
+        <div class="value">14,686 / 436,333</div>
+        <div class="note">Median 14.0 encounters/patient (max 2,006)</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Clinical Event Rows</div>
+        <div class="value">5.41M total</div>
+        <div class="note">2.49M observations &bull; 219k procedures &bull; 157k imaging</div>
+      </div>
+      <div class="kpi">
+        <div class="label">Phase 1 Sample Target</div>
+        <div class="value">5,000–10,000</div>
+        <div class="note">Patient-level split (no patient overlap)</div>
+      </div>
+    </div>
+
+    <section>
+      <div class="section-head">
+        <h2>1. How the 18 Tables Connect (Entity-Relationship Map)</h2>
+        <span style="color: var(--muted); font-size: 0.84rem;">Click or hover any table node to highlight its foreign-key links</span>
+      </div>
+      <div class="diagram-card">
+        <svg class="er-diagram" viewBox="0 0 1160 610" id="erSvg" aria-label="Synthea 18-table ER diagram">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#64748b" />
+            </marker>
+          </defs>
+          <g id="edgesLayer"></g>
+          <g id="nodesLayer"></g>
+        </svg>
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>2. All 18 Tables &amp; Exact Fields</h2>
+        <div class="controls">
+          <input type="search" id="searchBox" placeholder="Search table or column name (e.g. ENCOUNTER, LOINC, CODE)..." />
+          <button class="filter-btn active" data-filter="all">All (18)</button>
+          <button class="filter-btn" data-filter="picked">Picked for Phase 1 (7)</button>
+          <button class="filter-btn" data-filter="excluded">Excluded (11)</button>
+        </div>
+      </div>
+      <div class="tables-grid" id="tablesGrid"></div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <h2>3. What We Are Picking for Our Use Case (Phase 1)</h2>
+      </div>
+      <div class="usecase-grid">
+        <div class="panel">
+          <h3><span class="badge b-input">Inputs</span> Strictly At or Before Encounter Start (<code>t = START</code>)</h3>
+          <ul>
+            <li><strong><code>patients.parquet</code>:</strong> Derive age at <code>encounters.START</code> from <code>BIRTHDATE</code>, plus <code>GENDER</code> (and optional <code>RACE</code>/<code>ETHNICITY</code> ablation). Drop PII/cost fields (<code>SSN</code>, <code>FIRST</code>, <code>LAST</code>, <code>ADDRESS</code>, <code>HEALTHCARE_EXPENSES</code>).</li>
+            <li><strong><code>encounters.parquet</code>:</strong> Prediction unit is each encounter <code>Id</code>. Inputs: <code>ENCOUNTERCLASS</code> (wellness, ambulatory, outpatient, inpatient, emergency, urgentcare), encounter <code>CODE</code>/<code>DESCRIPTION</code>, and visit <code>REASONCODE</code>/<code>REASONDESCRIPTION</code>.</li>
+            <li><strong><code>conditions.parquet</code> (prior &lt; <code>t</code>):</strong> Active diagnoses where <code>conditions.START &lt; t</code> and (<code>STOP</code> is null or <code>STOP &gt;= t</code>), using <code>CODE</code> &amp; <code>DESCRIPTION</code>. Same-encounter diagnoses are held out to prevent target leakage.</li>
+            <li><strong><code>medications.parquet</code> (prior &lt; <code>t</code>):</strong> Active/recent prescriptions where <code>medications.START &lt; t</code> (<code>CODE</code>, <code>DESCRIPTION</code>, <code>REASONDESCRIPTION</code>).</li>
+            <li><strong><code>observations.parquet</code> (prior &lt; <code>t</code>):</strong> Prior vital signs &amp; recent historical lab values/recency before <code>t</code>.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3><span class="badge b-target">Targets</span> Tests &amp; Exams Ordered During Encounter <code>e</code></h3>
+          <ul>
+            <li><strong><code>observations.parquet</code> (curated labs):</strong> Filter to diagnostic lab tests (excluding vitals, <code>QALY</code>/<code>DALY</code>/<code>QOLS</code>, smoking status, and survey rows like <code>"What address do you live at?"</code>). Keep both individual LOINC tests and panel groupings (CBC, BMP, CMP/LFTs, Lipid Panel, HbA1c, Urinalysis).</li>
+            <li><strong><code>procedures.parquet</code> (diagnostic only):</strong> Keep diagnostic exams &amp; screenings (e.g., <code>Plain chest X-ray</code>, <code>Colonoscopy</code>, <code>Depression screening</code>, <code>Hearing examination</code>, <code>Auscultation of the fetal heart</code>) and exclude therapeutic procedures (<code>Oxygen administration</code>, <code>Renal dialysis</code>, <code>Intramuscular injection</code>).</li>
+            <li><strong><code>imaging_studies.parquet</code>:</strong> Combine <code>MODALITY_DESCRIPTION</code> (CT, Ultrasound, Digital/Computed Radiography) + <code>BODYSITE_DESCRIPTION</code> per encounter.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3><span class="badge b-skip">Excluded</span> Why the Other 11 Tables Are Left Out in Phase 1</h3>
+          <ul>
+            <li><strong>Billing &amp; Insurance (<code>claims</code>, <code>claims_transactions</code>, <code>payers</code>, <code>payer_transitions</code>):</strong> Post-hoc financial/billing artifacts; using claim codes or costs would leak what was ordered.</li>
+            <li><strong>Provider/Facility Admin (<code>providers</code>, <code>organizations</code>):</strong> Facility IDs and utilization metrics; omitted in Phase 1 to focus on clinical signal rather than site artifacts.</li>
+            <li><strong>Non-Diagnostic Clinical Tables (<code>immunizations</code>, <code>supplies</code>, <code>devices</code>, <code>careplans</code>):</strong> Interventions, consumables, or long-term care plans rather than diagnostic test orders.</li>
+            <li><strong><code>allergies</code> (6,808 rows):</strong> Excluded in minimal Phase 1 baseline; easy to add later as a prior-history feature if needed for contrast/medication-related test decisions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="callout">
+        <strong>Critical Data Quirk Discovered During EDA:</strong> Do <em>not</em> filter labs using <code>observations.CATEGORY == 'laboratory'</code> alone.
+        Roughly 1.96M of 2.49M observation rows have <code>CATEGORY = NaN</code>, including ~90% of CBC and CMP/BMP lab rows (e.g., 28,726 of 31,899 <code>Hemoglobin [Mass/volume] in Blood</code> rows are in <code>NaN</code>).
+        Because there are only <strong>260 unique observation descriptions</strong> in the entire dataset, we can curate an exact, auditable allowlist/panel mapping across all categories.
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const TABLES = [
+      {
+        name: "patients", rows: "14,686", group: "hub", picked: true,
+        role: "Core Hub + Demographics",
+        x: 470, y: 30, w: 210, h: 66,
+        desc: "One row per synthetic patient. Primary key Id links to every clinical and billing table.",
+        cols: [
+          { n: "Id", t: "pk" }, { n: "BIRTHDATE", t: "in" }, { n: "DEATHDATE", t: "in" },
+          { n: "GENDER", t: "in" }, { n: "RACE", t: "in" }, { n: "ETHNICITY", t: "in" },
+          { n: "MARITAL" }, { n: "SSN" }, { n: "DRIVERS" }, { n: "PASSPORT" },
+          { n: "PREFIX" }, { n: "FIRST" }, { n: "LAST" }, { n: "SUFFIX" }, { n: "MAIDEN" },
+          { n: "BIRTHPLACE" }, { n: "ADDRESS" }, { n: "CITY" }, { n: "STATE" },
+          { n: "COUNTY" }, { n: "ZIP" }, { n: "LAT" }, { n: "LON" },
+          { n: "HEALTHCARE_EXPENSES" }, { n: "HEALTHCARE_COVERAGE" }
+        ]
+      },
+      {
+        name: "encounters", rows: "436,333", group: "hub", picked: true,
+        role: "Prediction Unit (Hub)",
+        x: 470, y: 165, w: 210, h: 66,
+        desc: "Central visit table. Every clinical event links here via ENCOUNTER.",
+        cols: [
+          { n: "Id", t: "pk" }, { n: "START", t: "in" }, { n: "STOP" },
+          { n: "PATIENT", t: "fk" }, { n: "ORGANIZATION", t: "fk" }, { n: "PROVIDER", t: "fk" }, { n: "PAYER", t: "fk" },
+          { n: "ENCOUNTERCLASS", t: "in" }, { n: "CODE", t: "in" }, { n: "DESCRIPTION", t: "in" },
+          { n: "REASONCODE", t: "in" }, { n: "REASONDESCRIPTION", t: "in" },
+          { n: "BASE_ENCOUNTER_COST" }, { n: "TOTAL_CLAIM_COST" }, { n: "PAYER_COVERAGE" }
+        ]
+      },
+      {
+        name: "conditions", rows: "161,014", group: "input", picked: true,
+        role: "Prior History Input",
+        x: 60, y: 165, w: 210, h: 62,
+        desc: "Diagnoses over time. Filtered to START < encounter.START to avoid leakage.",
+        cols: [
+          { n: "START", t: "in" }, { n: "STOP", t: "in" },
+          { n: "PATIENT", t: "fk" }, { n: "ENCOUNTER", t: "fk" },
+          { n: "CODE", t: "in" }, { n: "DESCRIPTION", t: "in" }
+        ]
+      },
+      {
+        name: "medications", rows: "530,681", group: "input", picked: true,
+        role: "Prior History Input",
+        x: 60, y: 265, w: 210, h: 62,
+        desc: "Prescriptions. Filtered to START < encounter.START for active/recent meds.",
+        cols: [
+          { n: "START", t: "in" }, { n: "STOP", t: "in" },
+          { n: "PATIENT", t: "fk" }, { n: "ENCOUNTER", t: "fk" }, { n: "PAYER", t: "fk" },
+          { n: "CODE", t: "in" }, { n: "DESCRIPTION", t: "in" },
+          { n: "REASONCODE", t: "in" }, { n: "REASONDESCRIPTION", t: "in" },
+          { n: "BASE_COST" }, { n: "PAYER_COVERAGE" }, { n: "DISPENSES" }, { n: "TOTALCOST" }
+        ]
+      },
+      {
+        name: "observations", rows: "2,490,591", group: "both", picked: true,
+        role: "Prior Input + Lab Targets",
+        x: 880, y: 155, w: 220, h: 66,
+        desc: "260 unique descriptions: vitals, surveys, and lab tests (across CATEGORY=laboratory & NaN).",
+        cols: [
+          { n: "DATE", t: "in" }, { n: "PATIENT", t: "fk" }, { n: "ENCOUNTER", t: "fk" },
+          { n: "CATEGORY", t: "out" }, { n: "CODE", t: "out" }, { n: "DESCRIPTION", t: "out" },
+          { n: "VALUE", t: "in" }, { n: "UNITS", t: "in" }, { n: "TYPE" }
+        ]
+      },
+      {
+        name: "procedures", rows: "219,231", group: "target", picked: true,
+        role: "Diagnostic Exam Targets",
+        x: 880, y: 255, w: 220, h: 62,
+        desc: "Mixed therapeutic + diagnostic procedures. Curated to diagnostic exams/screenings.",
+        cols: [
+          { n: "DATE" }, { n: "START" }, { n: "STOP" },
+          { n: "PATIENT", t: "fk" }, { n: "ENCOUNTER", t: "fk" },
+          { n: "CODE", t: "out" }, { n: "DESCRIPTION", t: "out" },
+          { n: "BASE_COST" }, { n: "REASONCODE" }, { n: "REASONDESCRIPTION" }
+        ]
+      },
+      {
+        name: "imaging_studies", rows: "156,996", group: "target", picked: true,
+        role: "Imaging Targets",
+        x: 880, y: 350, w: 220, h: 62,
+        desc: "CT, Ultrasound, Digital/Computed Radiography studies with body-site codes.",
+        cols: [
+          { n: "Id", t: "pk" }, { n: "DATE" },
+          { n: "PATIENT", t: "fk" }, { n: "ENCOUNTER", t: "fk" },
+          { n: "BODYSITE_CODE", t: "out" }, { n: "BODYSITE_DESCRIPTION", t: "out" },
+          { n: "MODALITY_CODE", t: "out" }, { n: "MODALITY_DESCRIPTION", t: "out" },
+          { n: "SOP_CODE" }, { n: "SOP_DESCRIPTION" }, { n: "SERIES_UID" }, { n: "INSTANCE_UID" }, { n: "PROCEDURE_CODE" }
+        ]
+      },
+      {
+        name: "allergies", rows: "6,808", group: "skip", picked: false,
+        role: "Excluded (Optional Future)",
+        x: 60, y: 365, w: 210, h: 56,
+        desc: "Recorded allergies & reactions.",
+        cols: [
+          { n: "START" }, { n: "STOP" }, { n: "PATIENT", t: "fk" }, { n: "ENCOUNTER", t: "fk" },
+          { n: "CODE" }, { n: "DESCRIPTION" }, { n: "SYSTEM" }, { n: "TYPE" }, { n: "CATEGORY" },
+          { n: "REACTION1" }, { n: "DESCRIPTION1" }, { n: "SEVERITY1" }, { n: "REACTION2" }, { n: "DESCRIPTION2" }, { n: "SEVERITY2" }
+        ]
+      },
+      {
+        name: "careplans", rows: "45,129", group: "skip", picked: false,
+        role: "Excluded",
+        x: 60, y: 445, w: 210, h: 56,
+        desc: "Long-term care plans.",
+        cols: [
+          { n: "Id", t: "pk" }, { n: "START" }, { n: "STOP" }, { n: "PATIENT", t: "fk" }, { n: "ENCOUNTER", t: "fk" },
+          { n: "CODE" }, { n: "DESCRIPTION" }, { n: "REASONCODE" }, { n: "REASONDESCRIPTION" }
+        ]
+      },
+      {
+        name: "immunizations", rows: "48,968", group: "skip", picked: false,
+        role: "Excluded",
+        x: 60, y: 525, w: 210, h: 56,
+        desc: "Vaccination records.",
+        cols: [
+          { n: "DATE" }, { n: "PATIENT", t: "fk" }, { n: "ENCOUNTER", t: "fk" },
+          { n: "CODE" }, { n: "DESCRIPTION" }, { n: "BASE_COST" }
+        ]
+      },
+      {
+        name: "devices", rows: "2,527", group: "skip", picked: false,
+        role: "Excluded",
+        x: 880, y: 445, w: 220, h: 56,
+        desc: "Implanted/assigned medical devices.",
+        cols: [
+          { n: "START" }, { n: "STOP" }, { n: "PATIENT", t: "fk" }, { n: "ENCOUNTER", t: "fk" },
+          { n: "CODE" }, { n: "DESCRIPTION" }, { n: "UDI" }
+        ]
+      },
+      {
+        name: "supplies", rows: "144,683", group: "skip", picked: false,
+        role: "Excluded",
+        x: 880, y: 525, w: 220, h: 56,
+        desc: "Medical consumables used.",
+        cols: [
+          { n: "DATE" }, { n: "PATIENT", t: "fk" }, { n: "ENCOUNTER", t: "fk" },
+          { n: "CODE" }, { n: "DESCRIPTION" }, { n: "QUANTITY" }
+        ]
+      },
+      {
+        name: "organizations", rows: "7,745", group: "skip", picked: false,
+        role: "Excluded",
+        x: 320, y: 310, w: 190, h: 56,
+        desc: "Hospitals & clinics.",
+        cols: [
+          { n: "Id", t: "pk" }, { n: "NAME" }, { n: "ADDRESS" }, { n: "CITY" }, { n: "STATE" },
+          { n: "ZIP" }, { n: "LAT" }, { n: "LON" }, { n: "PHONE" }, { n: "REVENUE" }, { n: "UTILIZATION" }
+        ]
+      },
+      {
+        name: "providers", rows: "42,675", group: "skip", picked: false,
+        role: "Excluded",
+        x: 320, y: 395, w: 190, h: 56,
+        desc: "Clinicians & specialties.",
+        cols: [
+          { n: "Id", t: "pk" }, { n: "ORGANIZATION", t: "fk" }, { n: "NAME" }, { n: "GENDER" },
+          { n: "SPECIALITY" }, { n: "ADDRESS" }, { n: "CITY" }, { n: "STATE" }, { n: "ZIP" }, { n: "LAT" }, { n: "LON" }, { n: "UTILIZATION" }
+        ]
+      },
+      {
+        name: "payers", rows: "30", group: "skip", picked: false,
+        role: "Excluded",
+        x: 620, y: 310, w: 190, h: 56,
+        desc: "Insurance payers.",
+        cols: [
+          { n: "Id", t: "pk" }, { n: "NAME" }, { n: "ADDRESS" }, { n: "CITY" }, { n: "STATE_HEADQUARTERED" },
+          { n: "ZIP" }, { n: "PHONE" }, { n: "AMOUNT_COVERED" }, { n: "AMOUNT_UNCOVERED" }, { n: "REVENUE" },
+          { n: "COVERED_ENCOUNTERS" }, { n: "UNCOVERED_ENCOUNTERS" }, { n: "COVERED_MEDICATIONS" }, { n: "UNCOVERED_MEDICATIONS" },
+          { n: "COVERED_PROCEDURES" }, { n: "UNCOVERED_PROCEDURES" }, { n: "COVERED_IMMUNIZATIONS" }, { n: "UNCOVERED_IMMUNIZATIONS" },
+          { n: "UNIQUE_CUSTOMERS" }, { n: "QOLS_AVG" }, { n: "MEMBER_MONTHS" }
+        ]
+      },
+      {
+        name: "payer_transitions", rows: "98,294", group: "skip", picked: false,
+        role: "Excluded",
+        x: 620, y: 395, w: 190, h: 56,
+        desc: "Patient insurance coverage spans.",
+        cols: [
+          { n: "PATIENT", t: "fk" }, { n: "START_YEAR" }, { n: "END_YEAR" },
+          { n: "PAYER", t: "fk" }, { n: "OWNERSHIP" }, { n: "MEMBERID" }, { n: "SECONDARY_PAYER" }, { n: "OWNERNAME" }
+        ]
+      },
+      {
+        name: "claims", rows: "117,889", group: "skip", picked: false,
+        role: "Excluded (Billing)",
+        x: 340, y: 505, w: 210, h: 58,
+        desc: "Insurance claims (31 cols).",
+        cols: [
+          { n: "Id", t: "pk" }, { n: "PATIENTID", t: "fk" }, { n: "PROVIDERID", t: "fk" },
+          { n: "PRIMARYPATIENTINSURANCEID", t: "fk" }, { n: "SECONDARYPATIENTINSURANCEID", t: "fk" },
+          { n: "DEPARTMENTID" }, { n: "PATIENTDEPARTMENTID" },
+          { n: "DIAGNOSIS1" }, { n: "DIAGNOSIS2" }, { n: "DIAGNOSIS3" }, { n: "DIAGNOSIS4" },
+          { n: "DIAGNOSIS5" }, { n: "DIAGNOSIS6" }, { n: "DIAGNOSIS7" }, { n: "DIAGNOSIS8" },
+          { n: "REFERRINGPROVIDERID" }, { n: "APPOINTMENTID", t: "fk" }, { n: "CURRENTILLNESSDATE" },
+          { n: "SERVICEDATE" }, { n: "SUPERVISINGPROVIDERID" }, { n: "STATUS1" }, { n: "STATUS2" }, { n: "STATUSP" },
+          { n: "OUTSTANDING1" }, { n: "OUTSTANDING2" }, { n: "OUTSTANDINGP" },
+          { n: "LASTBILLEDDATE1" }, { n: "LASTBILLEDDATE2" }, { n: "LASTBILLEDDATEP" },
+          { n: "HEALTHCARECLAIMTYPEID1" }, { n: "HEALTHCARECLAIMTYPEID2" }
+        ]
+      },
+      {
+        name: "claims_transactions", rows: "711,238", group: "skip", picked: false,
+        role: "Excluded (Billing)",
+        x: 600, y: 505, w: 220, h: 58,
+        desc: "Claim line-item transactions (33 cols).",
+        cols: [
+          { n: "ID", t: "pk" }, { n: "CLAIMID", t: "fk" }, { n: "CHARGEID" }, { n: "PATIENTID", t: "fk" },
+          { n: "TYPE" }, { n: "AMOUNT" }, { n: "METHOD" }, { n: "FROMDATE" }, { n: "TODATE" },
+          { n: "PLACEOFSERVICE" }, { n: "PROCEDURECODE" }, { n: "MODIFIER1" }, { n: "MODIFIER2" },
+          { n: "DIAGNOSISREF1" }, { n: "DIAGNOSISREF2" }, { n: "DIAGNOSISREF3" }, { n: "DIAGNOSISREF4" },
+          { n: "UNITS" }, { n: "DEPARTMENTID" }, { n: "NOTES" }, { n: "UNITAMOUNT" },
+          { n: "TRANSFEROUTID" }, { n: "TRANSFERTYPE" }, { n: "PAYMENTS" }, { n: "ADJUSTMENTS" },
+          { n: "TRANSFERS" }, { n: "OUTSTANDING" }, { n: "APPOINTMENTID", t: "fk" }, { n: "LINENOTE" },
+          { n: "PATIENTINSURANCEID" }, { n: "FEESCHEDULEID" }, { n: "PROVIDERID", t: "fk" }, { n: "SUPERVISINGPROVIDERID" }
+        ]
+      }
+    ];
+
+    const EDGES = [
+      ["patients", "encounters", "PATIENT"],
+      ["patients", "conditions", "PATIENT"],
+      ["patients", "medications", "PATIENT"],
+      ["patients", "observations", "PATIENT"],
+      ["patients", "procedures", "PATIENT"],
+      ["patients", "imaging_studies", "PATIENT"],
+      ["patients", "allergies", "PATIENT"],
+      ["patients", "careplans", "PATIENT"],
+      ["patients", "immunizations", "PATIENT"],
+      ["patients", "devices", "PATIENT"],
+      ["patients", "supplies", "PATIENT"],
+      ["patients", "payer_transitions", "PATIENT"],
+      ["patients", "claims", "PATIENTID"],
+      ["encounters", "conditions", "ENCOUNTER"],
+      ["encounters", "medications", "ENCOUNTER"],
+      ["encounters", "observations", "ENCOUNTER"],
+      ["encounters", "procedures", "ENCOUNTER"],
+      ["encounters", "imaging_studies", "ENCOUNTER"],
+      ["encounters", "allergies", "ENCOUNTER"],
+      ["encounters", "careplans", "ENCOUNTER"],
+      ["encounters", "immunizations", "ENCOUNTER"],
+      ["encounters", "devices", "ENCOUNTER"],
+      ["encounters", "supplies", "ENCOUNTER"],
+      ["encounters", "claims", "APPOINTMENTID"],
+      ["organizations", "encounters", "ORGANIZATION"],
+      ["organizations", "providers", "ORGANIZATION"],
+      ["providers", "encounters", "PROVIDER"],
+      ["providers", "claims", "PROVIDERID"],
+      ["payers", "encounters", "PAYER"],
+      ["payers", "medications", "PAYER"],
+      ["payers", "payer_transitions", "PAYER"],
+      ["claims", "claims_transactions", "CLAIMID"]
+    ];
+
+    const COLORS = {
+      hub: { fill: "#13264a", stroke: "#5ea1ff", badge: "b-hub", label: "Core Hub" },
+      input: { fill: "#102b28", stroke: "#34d399", badge: "b-input", label: "Input History" },
+      target: { fill: "#2e2412", stroke: "#fbbf24", badge: "b-target", label: "Target Source" },
+      both: { fill: "#241b42", stroke: "#a78bfa", badge: "b-both", label: "Input + Target" },
+      skip: { fill: "#161d31", stroke: "#475569", badge: "b-skip", label: "Excluded" }
+    };
+
+    const byName = Object.fromEntries(TABLES.map(t => [t.name, t]));
+    const edgesLayer = document.getElementById("edgesLayer");
+    const nodesLayer = document.getElementById("nodesLayer");
+    let lockedTable = null;
+
+    function centerOf(t) {
+      return { x: t.x + t.w / 2, y: t.y + t.h / 2 };
+    }
+
+    EDGES.forEach(([src, dst, fk], idx) => {
+      const a = centerOf(byName[src]);
+      const b = centerOf(byName[dst]);
+      const dx = (b.x - a.x) * 0.25;
+      const dy = (b.y - a.y) * 0.1;
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", `M ${a.x} ${a.y} Q ${(a.x + b.x)/2 + dy} ${(a.y + b.y)/2 - dx*0.2} ${b.x} ${b.y}`);
+      path.setAttribute("class", "edge-line");
+      path.setAttribute("stroke", (byName[src].picked && byName[dst].picked) ? "#5ea1ff" : "#475569");
+      path.setAttribute("marker-end", "url(#arrow)");
+      path.dataset.src = src;
+      path.dataset.dst = dst;
+      path.dataset.fk = fk;
+      edgesLayer.appendChild(path);
+    });
+
+    TABLES.forEach(t => {
+      const c = COLORS[t.group];
+      const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      g.setAttribute("class", "node-group");
+      g.dataset.name = t.name;
+
+      const rect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+      rect.setAttribute("x", t.x);
+      rect.setAttribute("y", t.y);
+      rect.setAttribute("width", t.w);
+      rect.setAttribute("height", t.h);
+      rect.setAttribute("fill", c.fill);
+      rect.setAttribute("stroke", c.stroke);
+      rect.setAttribute("class", "node-rect");
+
+      const title = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      title.setAttribute("x", t.x + 12);
+      title.setAttribute("y", t.y + 24);
+      title.setAttribute("fill", "#e8eefc");
+      title.setAttribute("font-size", "13");
+      title.setAttribute("font-weight", "700");
+      title.setAttribute("font-family", "ui-monospace, Menlo, Consolas, monospace");
+      title.textContent = t.name;
+
+      const sub = document.createElementNS("http://www.w3.org/2000/svg", "text");
+      sub.setAttribute("x", t.x + 12);
+      sub.setAttribute("y", t.y + 44);
+      sub.setAttribute("fill", "#9aa8cc");
+      sub.setAttribute("font-size", "11");
+      sub.textContent = `${t.rows} rows • ${t.cols.length} cols`;
+
+      g.appendChild(rect);
+      g.appendChild(title);
+      g.appendChild(sub);
+
+      g.addEventListener("mouseenter", () => { if (!lockedTable) highlightTable(t.name); });
+      g.addEventListener("mouseleave", () => { if (!lockedTable) clearHighlight(); });
+      g.addEventListener("click", () => {
+        lockedTable = (lockedTable === t.name) ? null : t.name;
+        if (lockedTable) highlightTable(lockedTable); else clearHighlight();
+      });
+
+      nodesLayer.appendChild(g);
+    });
+
+    function highlightTable(name) {
+      const connected = new Set([name]);
+      document.querySelectorAll(".edge-line").forEach(e => {
+        const hit = e.dataset.src === name || e.dataset.dst === name;
+        e.classList.toggle("active", hit);
+        e.classList.toggle("dimmed", !hit);
+        if (hit) { connected.add(e.dataset.src); connected.add(e.dataset.dst); }
+      });
+      document.querySelectorAll(".node-group").forEach(n => {
+        n.classList.toggle("dimmed", !connected.has(n.dataset.name));
+      });
+      document.querySelectorAll(".table-card").forEach(card => {
+        card.classList.toggle("selected-card", card.dataset.name === name);
+      });
+    }
+
+    function clearHighlight() {
+      document.querySelectorAll(".edge-line").forEach(e => {
+        e.classList.remove("active", "dimmed");
+      });
+      document.querySelectorAll(".node-group").forEach(n => n.classList.remove("dimmed"));
+      document.querySelectorAll(".table-card").forEach(card => card.classList.remove("selected-card"));
+    }
+
+    const tablesGrid = document.getElementById("tablesGrid");
+    let currentFilter = "all";
+    let searchTerm = "";
+
+    function renderTables() {
+      tablesGrid.innerHTML = "";
+      TABLES.filter(t => {
+        if (currentFilter === "picked" && !t.picked) return false;
+        if (currentFilter === "excluded" && t.picked) return false;
+        if (!searchTerm) return true;
+        const q = searchTerm.toLowerCase();
+        return t.name.toLowerCase().includes(q)
+          || t.role.toLowerCase().includes(q)
+          || t.cols.some(c => c.n.toLowerCase().includes(q));
+      }).forEach(t => {
+        const c = COLORS[t.group];
+        const card = document.createElement("div");
+        card.className = "table-card" + (lockedTable === t.name ? " selected-card" : "");
+        card.dataset.name = t.name;
+
+        const colsHtml = t.cols.map(col => {
+          let cls = "col-pill";
+          if (col.t === "pk") cls += " pk";
+          else if (col.t === "fk") cls += " fk";
+          else if (col.t === "in") cls += " pick-in";
+          else if (col.t === "out") cls += " pick-out";
+          return `<span class="${cls}">${col.n}</span>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="table-top">
+            <div>
+              <div class="table-name">${t.name}.parquet</div>
+              <div class="table-meta">${t.rows} rows &bull; ${t.cols.length} columns</div>
+            </div>
+            <span class="badge ${c.badge}">${t.role}</span>
+          </div>
+          <p class="table-desc">${t.desc}</p>
+          <div class="cols-wrap">${colsHtml}</div>
+        `;
+        tablesGrid.appendChild(card);
+      });
+    }
+
+    document.getElementById("searchBox").addEventListener("input", e => {
+      searchTerm = e.target.value;
+      renderTables();
+    });
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentFilter = btn.dataset.filter;
+        renderTables();
+      });
+    });
+
+    renderTables();
+  </script>
+</body>
+</html>

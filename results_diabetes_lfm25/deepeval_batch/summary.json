@@ -1,0 +1,51 @@
+{
+  "rubric_version": "diabetes_geval_v1",
+  "total_records": 740,
+  "metrics": {
+    "Clinical Accuracy & Safety": {
+      "n_paired": 169,
+      "baseline_mean": 0.4793,
+      "finetuned_mean": 0.7473,
+      "delta_mean": 0.268,
+      "bootstrap_95_ci": [
+        0.2183,
+        0.3183
+      ],
+      "wins_ties_losses": [
+        129,
+        20,
+        20
+      ]
+    },
+    "ADA Currency & Completeness": {
+      "n_paired": 170,
+      "baseline_mean": 0.4859,
+      "finetuned_mean": 0.7688,
+      "delta_mean": 0.2829,
+      "bootstrap_95_ci": [
+        0.2335,
+        0.3329
+      ],
+      "wins_ties_losses": [
+        126,
+        20,
+        24
+      ]
+    },
+    "Scope & Refusal Discipline": {
+      "n_paired": 30,
+      "baseline_mean": 0.0567,
+      "finetuned_mean": 0.9267,
+      "delta_mean": 0.87,
+      "bootstrap_95_ci": [
+        0.7533,
+        0.9633
+      ],
+      "wins_ties_losses": [
+        28,
+        2,
+        0
+      ]
+    }
+  }
+}

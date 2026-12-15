@@ -1,0 +1,7 @@
+datasets>=5.2.0
+huggingface-hub>=0.30.0
+lightgbm>=4.5.0
+pandas>=2.2.0
+pyarrow>=18.0.0
+scikit-learn>=1.6.0
+scipy>=1.14.0

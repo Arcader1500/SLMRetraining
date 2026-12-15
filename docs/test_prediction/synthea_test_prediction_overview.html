@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Predicting Ordered Tests from Encounter Context — Overview &amp; Results</title>
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --bg-band: #efece4;
+    --surface: #ffffff;
+    --surface-soft: #faf9f6;
+    --ink: #171c22;
+    --ink-muted: #505b67;
+    --ink-faint: #6b7683;
+    --border: #e3ded4;
+    --border-strong: #cfc8ba;
+
+    --teal: #0e6b6b;
+    --teal-dark: #094f4f;
+    --teal-soft: #e6f3f2;
+    --terracotta: #b55734;
+    --terracotta-soft: #faeee9;
+    --slate: #7a8794;
+    --slate-soft: #edf0f3;
+    --ochre: #956515;
+    --ochre-soft: #fcf5e6;
+    --rose: #a63d40;
+    --rose-soft: #fbecec;
+
+    --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --font-sans: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif;
+    --radius-sm: 8px;
+    --radius-md: 14px;
+    --shadow-sm: 0 1px 2px rgba(23, 28, 34, 0.04), 0 4px 12px rgba(23, 28, 34, 0.04);
+    --nav-safe-right: 168px;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.58;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(circle at 12% 4%, rgba(14, 107, 107, 0.05), transparent 38%),
+      radial-gradient(circle at 86% 14%, rgba(181, 87, 52, 0.04), transparent 34%),
+      var(--bg);
+  }
+
+  .skip-link {
+    position: absolute; left: -9999px; top: 12px;
+    background: var(--ink); color: #fff; padding: 8px 14px;
+    border-radius: 6px; font-size: 0.875rem; text-decoration: none; z-index: 1000;
+  }
+  .skip-link:focus { left: 16px; }
+
+  .top-nav {
+    display: none; position: sticky; top: 0; z-index: 90;
+    background: rgba(246, 244, 239, 0.94); backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border); padding: 10px 16px;
+  }
+  .top-nav-inner { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; align-items: center; }
+  .top-nav-inner::-webkit-scrollbar { display: none; }
+  .top-nav a {
+    flex: 0 0 auto; text-decoration: none; font-size: 0.84rem; font-weight: 600;
+    color: var(--ink-muted); padding: 7px 13px; border-radius: 999px;
+    border: 1px solid transparent; white-space: nowrap;
+  }
+  .top-nav a:hover, .top-nav a:focus-visible {
+    color: var(--ink); background: var(--surface); border-color: var(--border); outline: none;
+  }
+  .top-nav a[aria-current="location"] { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+  .pill-rail {
+    position: fixed; right: 22px; top: 50%; transform: translateY(-50%);
+    z-index: 100; display: flex; flex-direction: column; align-items: flex-end;
+    gap: 10px; padding: 10px 6px;
+  }
+  .pill-rail-item {
+    position: relative; display: inline-flex; align-items: center; justify-content: flex-end;
+    gap: 10px; text-decoration: none; color: var(--ink); padding: 4px 2px;
+    border-radius: 999px; outline: none;
+  }
+  .pill-label {
+    font-size: 0.78rem; font-weight: 600; color: var(--ink);
+    background: rgba(255, 255, 255, 0.96); border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm); padding: 5px 11px; border-radius: 999px;
+    white-space: nowrap; opacity: 0; transform: translateX(8px); pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease, color 0.2s ease;
+  }
+  .pill-bar {
+    width: 12px; height: 12px; border-radius: 999px; background: var(--border-strong);
+    border: 2px solid var(--bg); box-shadow: 0 0 0 1px rgba(23, 28, 34, 0.14);
+    transition: width 0.22s ease, background 0.22s ease; flex-shrink: 0;
+  }
+  .pill-rail:hover .pill-label,
+  .pill-rail-item:hover .pill-label,
+  .pill-rail-item:focus-visible .pill-label,
+  .pill-rail-item[aria-current="location"] .pill-label { opacity: 1; transform: translateX(0); }
+  .pill-rail-item:hover .pill-bar,
+  .pill-rail-item:focus-visible .pill-bar { width: 22px; background: var(--ink-muted); }
+  .pill-rail-item[aria-current="location"] .pill-bar {
+    width: 26px; background: var(--teal); box-shadow: 0 0 0 2px rgba(14, 107, 107, 0.2);
+  }
+  .pill-rail-item[aria-current="location"] .pill-label {
+    background: var(--teal); color: #fff; border-color: var(--teal);
+  }
+
+  .page-shell { max-width: 1120px; margin: 0 auto; padding: 0 var(--nav-safe-right) 72px 40px; }
+  section.doc-section { padding: 44px 0 36px; border-bottom: 1px solid var(--border); scroll-margin-top: 28px; }
+  section.doc-section:last-of-type { border-bottom: none; }
+
+  h1 {
+    font-family: var(--font-display); font-size: clamp(2rem, 3.6vw, 2.75rem);
+    line-height: 1.15; font-weight: 600; letter-spacing: -0.02em; margin: 0 0 14px; max-width: 26ch;
+  }
+  h2 {
+    font-family: var(--font-display); font-size: clamp(1.45rem, 2.3vw, 1.85rem);
+    line-height: 1.22; font-weight: 600; letter-spacing: -0.015em; margin: 0 0 8px;
+  }
+  h3 { font-size: 1.02rem; font-weight: 700; line-height: 1.32; margin: 0 0 8px; }
+  h4 { font-size: 0.9rem; font-weight: 700; margin: 0 0 6px; }
+  p { margin: 0 0 12px; color: var(--ink-muted); }
+  .lead { font-size: 1.06rem; color: var(--ink-muted); max-width: 64ch; margin-bottom: 18px; }
+  .section-intro { font-size: 0.96rem; max-width: 66ch; margin-bottom: 20px; }
+  .tabular, .metric-nums, .dumbbell-nums, .ci-vals, table { font-variant-numeric: tabular-nums; }
+  code {
+    font-family: "Cascadia Code", "SF Mono", Consolas, monospace;
+    font-size: 0.86em; background: var(--bg-band); padding: 1px 5px; border-radius: 4px;
+  }
+
+  .meta-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .meta-chip {
+    font-size: 0.8rem; font-weight: 600; color: var(--ink-muted); background: var(--surface);
+    border: 1px solid var(--border); padding: 4px 12px; border-radius: 999px;
+  }
+
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 14px; }
+  .kpi-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 16px; box-shadow: var(--shadow-sm);
+  }
+  .kpi-label { font-size: 0.76rem; font-weight: 700; color: var(--ink-faint); margin-bottom: 6px; }
+  .kpi-value {
+    font-family: var(--font-display); font-size: 1.5rem; font-weight: 600;
+    line-height: 1.15; margin-bottom: 6px;
+  }
+  .kpi-value .arrow { color: var(--teal); margin: 0 3px; font-family: var(--font-sans); font-size: 1.05rem; }
+  .kpi-sub { font-size: 0.82rem; color: var(--ink-muted); line-height: 1.42; }
+
+  .caveat-strip {
+    background: var(--ochre-soft); border: 1px solid #ead8b1; border-left: 4px solid var(--ochre);
+    border-radius: var(--radius-sm); padding: 11px 15px; font-size: 0.86rem;
+    color: #5c4010; line-height: 1.5;
+  }
+  .caveat-strip strong { color: #46300a; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md);
+    padding: 20px 22px; box-shadow: var(--shadow-sm);
+  }
+  .card-soft {
+    background: var(--surface-soft); border: 1px solid var(--border);
+    border-radius: var(--radius-md); padding: 16px 18px;
+  }
+  .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+
+  .run-badge {
+    display: inline-flex; align-items: center; font-size: 0.75rem; font-weight: 700;
+    padding: 3px 10px; border-radius: 999px;
+  }
+  .badge-teal { background: var(--teal-soft); color: var(--teal-dark); }
+  .badge-terra { background: var(--terracotta-soft); color: var(--terracotta); }
+  .badge-slate { background: var(--slate-soft); color: #42505e; }
+  .badge-ochre { background: var(--ochre-soft); color: var(--ochre); }
+  .badge-rose { background: var(--rose-soft); color: var(--rose); }
+
+  .flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 4px 0 20px; }
+  .flow-step {
+    background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 12px 13px; position: relative;
+  }
+  .flow-step .step-n {
+    font-size: 0.7rem; font-weight: 700; color: var(--teal); letter-spacing: 0.06em;
+    text-transform: uppercase; margin-bottom: 4px;
+  }
+  .flow-step p { margin: 0; font-size: 0.83rem; line-height: 1.45; }
+
+  .note-quote {
+    background: var(--bg-band); border-left: 3px solid var(--ink-muted);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 13px 16px;
+    font-size: 0.86rem; color: var(--ink); margin: 0 0 16px; line-height: 1.6;
+    white-space: pre-wrap; font-family: "Cascadia Code", "SF Mono", Consolas, monospace;
+  }
+
+  .record-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .record-item {
+    background: var(--surface-soft); border: 1px solid var(--border); border-radius: var(--radius-sm);
+    padding: 10px 12px; font-size: 0.83rem; line-height: 1.48; color: var(--ink-muted);
+  }
+  .record-item.record-key-only { background: var(--bg); }
+  .record-key {
+    font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+    color: var(--ink-faint); margin-bottom: 4px;
+  }
+
+  .tag-list { display: flex; flex-wrap: wrap; gap: 5px; }
+  .tag {
+    font-size: 0.76rem; font-weight: 600; background: var(--teal-soft); color: var(--teal-dark);
+    padding: 2px 7px; border-radius: 5px;
+  }
+  .tag.dim { background: var(--slate-soft); color: #42505e; font-weight: 500; }
+
+  .label-wall { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+  .label-chip {
+    font-size: 0.78rem; font-weight: 600; padding: 4px 9px; border-radius: 6px;
+    border: 1px solid var(--border); background: var(--surface); color: var(--ink-muted);
+  }
+  .label-chip[data-family="lab"] { border-color: #cfe0de; background: #f4fafa; color: var(--teal-dark); }
+  .label-chip[data-family="img"] { border-color: #ded4e6; background: #f8f5fb; color: #57416e; }
+  .label-chip[data-family="exam"] { border-color: #e5d9c3; background: #fdf9f1; color: var(--ochre); }
+  .label-chip[data-family="screen"] { border-color: #e6c9c4; background: #fdf6f4; color: var(--terracotta); }
+  .label-chip.is-true { box-shadow: 0 0 0 2px var(--ink); }
+
+  .legend { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.78rem; color: var(--ink-muted); margin: 10px 0 0; }
+  .legend-item { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .swatch { width: 11px; height: 11px; border-radius: 3px; display: inline-block; }
+
+  .tab-bar {
+    display: flex; flex-wrap: wrap; gap: 4px; background: var(--bg-band); padding: 4px;
+    border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 16px;
+  }
+  .tab-btn {
+    appearance: none; border: 1px solid transparent; background: transparent;
+    color: var(--ink-muted); font-family: var(--font-sans); font-size: 0.82rem; font-weight: 700;
+    padding: 8px 13px; border-radius: 8px; cursor: pointer; text-align: left;
+  }
+  .tab-btn:hover { color: var(--ink); }
+  .tab-btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+  .tab-btn[aria-selected="true"] {
+    background: var(--surface); color: var(--ink); border-color: var(--border);
+    box-shadow: var(--shadow-sm);
+  }
+  .tab-btn[aria-selected="true"][data-tone="teal"] { color: var(--teal-dark); }
+  .tab-btn[aria-selected="true"][data-tone="rose"] { color: var(--rose); }
+  .tab-btn[aria-selected="true"][data-tone="terra"] { color: var(--terracotta); }
+
+  .case-summary-strip {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding: 12px 14px; background: var(--surface-soft);
+    border: 1px solid var(--border); border-radius: var(--radius-sm); margin-bottom: 14px;
+  }
+  .comparison-card-list {
+    list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column;
+    gap: 7px; font-size: 0.86rem;
+  }
+  .comparison-card-list li { padding-left: 16px; position: relative; color: var(--ink-muted); }
+  .comparison-card-list li::before {
+    content: "•"; position: absolute; left: 3px; font-weight: 700; color: var(--ink-faint);
+  }
+  .comparison-card-list.good li::before { color: var(--teal); }
+  .comparison-card-list.bad li::before { color: var(--rose); }
+
+  .score-row { margin-bottom: 9px; }
+  .score-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    font-size: 0.82rem; margin-bottom: 3px;
+  }
+  .score-name { font-weight: 600; color: var(--ink); }
+  .score-name small { font-weight: 500; color: var(--ink-faint); }
+  .score-nums { color: var(--ink-muted); white-space: nowrap; }
+  .score-nums strong { color: var(--ink); }
+  .score-track { position: relative; height: 10px; background: var(--bg-band); border-radius: 999px; overflow: hidden; }
+  .score-fill { position: absolute; left: 0; top: 0; bottom: 0; background: var(--teal); border-radius: 999px; }
+  .score-fill.rose { background: var(--rose); }
+  .score-fill.slate { background: var(--slate); }
+  .score-thr { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--ink-faint); }
+
+  .heat-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(74px, 1fr)); gap: 4px; margin-top: 10px; }
+  .heat-cell {
+    border-radius: 5px; padding: 5px 6px; font-size: 0.68rem; font-weight: 600;
+    color: #fff; line-height: 1.2; min-height: 34px; position: relative;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .heat-cell.is-true { outline: 2px solid var(--ink); outline-offset: 1px; }
+  .heat-cell span { display: block; opacity: 0.85; font-weight: 600; font-size: 0.62rem; }
+
+  .metric-row { margin-bottom: 13px; }
+  .metric-row:last-child { margin-bottom: 0; }
+  .metric-head {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    font-size: 0.85rem; margin-bottom: 5px;
+  }
+  .metric-name { font-weight: 600; color: var(--ink); }
+  .metric-nums { font-size: 0.82rem; color: var(--ink-muted); white-space: nowrap; }
+  .metric-nums strong { color: var(--ink); }
+  .bar-track { height: 9px; background: var(--bg-band); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; border-radius: 999px; }
+  .bar-base { background: var(--slate); }
+  .bar-teal { background: var(--teal); }
+  .bar-rose { background: var(--rose); }
+
+  .dumbbell-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 12px; }
+  .dumbbell-card-head h3 { margin: 0; }
+  .dumbbell-scale-hint { font-size: 0.74rem; color: var(--ink-faint); font-weight: 600; }
+  .dumbbell-list { display: flex; flex-direction: column; gap: 14px; }
+  .dumbbell-row { display: flex; flex-direction: column; gap: 4px; }
+  .dumbbell-meta {
+    display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
+    font-size: 0.8rem;
+  }
+  .dumbbell-label { font-weight: 600; color: var(--ink); }
+  .dumbbell-label.is-best { color: var(--teal-dark); }
+  .dumbbell-nums { color: var(--ink-muted); white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; }
+  .dumbbell-nums strong { color: var(--ink); }
+  .delta-pill {
+    font-size: 0.71rem; font-weight: 700; padding: 1px 6px; border-radius: 999px;
+    background: var(--teal-soft); color: var(--teal-dark);
+  }
+  .dumbbell-track { position: relative; height: 14px; background: var(--bg-band); border-radius: 999px; }
+  .dumbbell-range { position: absolute; top: 5px; height: 4px; border-radius: 999px; background: var(--teal); opacity: 0.5; }
+  .dumbbell-dot-base, .dumbbell-dot-ft {
+    position: absolute; top: 50%; width: 10px; height: 10px; border-radius: 50%; transform: translate(-50%, -50%);
+  }
+  .dumbbell-dot-base { background: var(--surface); border: 2.5px solid var(--slate); z-index: 2; }
+  .dumbbell-dot-ft { background: var(--teal); border: 2px solid var(--surface); box-shadow: 0 0 0 1px var(--teal); z-index: 3; }
+
+  .table-wrap {
+    overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-md);
+    background: var(--surface);
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+  th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  th {
+    background: var(--surface-soft); font-size: 0.72rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.04em; color: var(--ink-faint);
+  }
+  tr:last-child td { border-bottom: none; }
+  td.is-best, tr.is-best td { background: #f4fafa; font-weight: 700; color: var(--teal-dark); }
+  td.num, th.num { text-align: right; }
+  .results-table th, .results-table td { padding: 8px 9px; font-size: 0.79rem; }
+  .results-table th { font-size: 0.64rem; letter-spacing: 0.02em; }
+  .results-table td:first-child, .results-table th:first-child { white-space: normal; min-width: 148px; }
+
+  .token-stream { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 8px; }
+  .token {
+    font-family: "Cascadia Code", "SF Mono", Consolas, monospace; font-size: 0.72rem;
+    background: var(--slate-soft); color: #38434f; padding: 2px 5px; border-radius: 4px;
+  }
+  .token.slot { background: var(--teal-soft); color: var(--teal-dark); }
+
+  .doc-footer {
+    margin-top: 32px; padding-top: 16px; border-top: 1px solid var(--border);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
+    font-size: 0.82rem; color: var(--ink-faint);
+  }
+  .glossary { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 22px; margin-top: 6px; }
+  .glossary dt { font-size: 0.8rem; font-weight: 700; color: var(--ink); }
+  .glossary dd { margin: 0 0 8px; font-size: 0.8rem; color: var(--ink-muted); line-height: 1.45; }
+
+  @media (max-width: 1024px) {
+    .pill-rail { display: none; }
+    .top-nav { display: block; }
+    .page-shell { padding: 0 24px 64px; }
+    section.doc-section { scroll-margin-top: 64px; padding: 36px 0 30px; }
+    .kpi-grid, .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 760px) {
+    .grid-2, .kpi-grid, .record-grid, .flow, .glossary { grid-template-columns: 1fr; }
+    .page-shell { padding: 0 16px 52px; }
+    .card { padding: 16px; }
+    .tab-btn { flex: 1 1 46%; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .pill-label, .pill-bar, .top-nav a, .tab-btn { transition: none; }
+  }
+  @media print {
+    .pill-rail, .top-nav, .skip-link { display: none !important; }
+    body { background: #fff; }
+    .page-shell { max-width: 100%; padding: 0; }
+    section.doc-section { break-inside: avoid; padding: 18px 0; }
+    .card, .kpi-card { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#overview">Skip to content</a>
+
+<nav class="top-nav" aria-label="Section navigation">
+  <div class="top-nav-inner">
+    <a href="#overview" data-nav="overview" aria-current="location">Overview</a>
+    <a href="#input" data-nav="input">Input</a>
+    <a href="#encoding" data-nav="encoding">Encoding</a>
+    <a href="#output" data-nav="output">Output</a>
+    <a href="#example" data-nav="example">One Example</a>
+    <a href="#results" data-nav="results">Results</a>
+  </div>
+</nav>
+
+<nav class="pill-rail" aria-label="Section navigation">
+  <a class="pill-rail-item" href="#overview" data-nav="overview" aria-current="location">
+    <span class="pill-label">Overview</span><span class="pill-bar" aria-hidden="true"></span>
+  </a>
+  <a class="pill-rail-item" href="#input" data-nav="input">
+    <span class="pill-label">Input</span><span class="pill-bar" aria-hidden="true"></span>
+  </a>
+  <a class="pill-rail-item" href="#encoding" data-nav="encoding">
+    <span class="pill-label">Encoding</span><span class="pill-bar" aria-hidden="true"></span>
+  </a>
+  <a class="pill-rail-item" href="#output" data-nav="output">
+    <span class="pill-label">Output</span><span class="pill-bar" aria-hidden="true"></span>
+  </a>
+  <a class="pill-rail-item" href="#example" data-nav="example">
+    <span class="pill-label">One Example</span><span class="pill-bar" aria-hidden="true"></span>
+  </a>
+  <a class="pill-rail-item" href="#results" data-nav="results">
+    <span class="pill-label">Results</span><span class="pill-bar" aria-hidden="true"></span>
+  </a>
+</nav>
+
+<main class="page-shell">
+
+  <!-- 1. OVERVIEW -->
+  <section id="overview" class="doc-section">
+    <h1>Predicting Which Tests Get Ordered</h1>
+    <p class="lead">
+      From a patient's age, encounter context and prior history alone, predict <strong>which of 38 diagnostic tests or exams</strong>
+      will be ordered at this encounter. One held-out encounter, every model, and the answer key — below.
+    </p>
+
+    <div class="meta-row">
+      <span class="meta-chip">14,664 patients · 436,333 encounters</span>
+      <span class="meta-chip">Synthea synthetic EHR</span>
+      <span class="meta-chip">38 test labels</span>
+      <span class="meta-chip">Patient-disjoint split</span>
+      <span class="meta-chip">3 Dec 2026</span>
+    </div>
+
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Micro PR-AUC (best)</div>
+        <div class="kpi-value">0.034 <span class="arrow">→</span> 0.917</div>
+        <div class="kpi-sub">Tabular LightGBM, up from the prevalence floor and +0.215 over the frozen first baseline.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Micro-F1 (best)</div>
+        <div class="kpi-value">0.669 <span class="arrow">→</span> 0.833</div>
+        <div class="kpi-sub">Same model, 59,303 held-out encounters: predicted order sets now overlap the real ones.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Patient-weighted PR-AUC</div>
+        <div class="kpi-value">0.845 <span class="arrow">→</span> 0.965</div>
+        <div class="kpi-sub">Weighting every patient equally instead of every encounter.</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Labels at PR-AUC ≥ 0.90</div>
+        <div class="kpi-value">21 <span class="arrow">/</span> 38</div>
+        <div class="kpi-sub">The rest are mostly the survey-style screenings the model still cannot recognise.</div>
+      </div>
+    </div>
+
+    <div class="caveat-strip" role="note">
+      <strong>Context:</strong> all data is synthetic (Synthea), the split is disjoint by patient, and nothing here is clinician-validated.
+      <strong>87%</strong> of encounters have no test ordered at all, so the task is mostly “is this visit a workup, and for what”.
+    </div>
+  </section>
+
+  <!-- 2. INPUT -->
+  <section id="input" class="doc-section">
+    <h2>What Every Model Sees</h2>
+    <p class="section-intro">
+      One row per encounter. The timestamps used to build every feature are strictly before <code>encounters.START</code>,
+      so the encounter's own orders — the thing being predicted — are never visible.
+    </p>
+
+    <h3>The serialised note (this is the entire text input)</h3>
+    <div class="note-quote" id="note-text"></div>
+
+    <h3>Structured fields behind the same row</h3>
+    <div class="record-grid" id="record-grid"></div>
+
+    <div class="caveat-strip" style="margin-top: 14px;">
+      <strong>Withheld on purpose:</strong> the observations, procedures and imaging recorded at this encounter.
+      That is the label. Everything else on the chart before the visit — age, sex, class, reason, active conditions,
+      active medications, prior tests and their timing — is fair game.
+    </div>
+  </section>
+
+  <!-- 3. ENCODING -->
+  <section id="encoding" class="doc-section">
+    <h2>How It Is Encoded</h2>
+    <p class="section-intro">
+      Three lanes, three encodings. The tabular and text lanes are trained supervised models; the third lane is an
+      untuned language model that is asked yes/no questions.
+    </p>
+
+    <div class="grid-3">
+      <div class="card">
+        <div class="run-badge badge-teal" style="margin-bottom: 8px;">Tabular lane</div>
+        <h3>575 sparse columns</h3>
+        <p style="font-size: 0.85rem;">
+          <strong>81 numeric</strong> features, then one-hot categoricals and three binary bags of prior history
+          (618 columns at full scale).
+        </p>
+        <ul class="comparison-card-list" style="font-size: 0.82rem;">
+          <li><code>age_years</code>, <code>prior_encounter_count</code></li>
+          <li><strong>38</strong> × <code>days_since_&lt;test&gt;</code> — <code>-1</code> means never ordered</li>
+          <li><strong>40</strong> × <code>n_prior_&lt;test&gt;</code> counts, plus prior test events</li>
+          <li>one-hot: sex, encounter class, encounter description, visit reason (rare levels merged)</li>
+          <li>binary bags: prior conditions, prior medications, prior test names</li>
+        </ul>
+        <p style="font-size: 0.8rem; margin-bottom: 0;">
+          Long-tailed counts are clipped at the training p99 and <code>log1p</code>-ed, then everything is standardised.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="run-badge badge-slate" style="margin-bottom: 8px;">Text lane</div>
+        <h3>Up to 20,000 TF-IDF features</h3>
+        <p style="font-size: 0.85rem;">
+          The identical note string is tokenised into word <strong>1–2 grams</strong> (<code>min_df=3</code>) and weighted by
+          TF-IDF; the hybrid model concatenates this onto the tabular vector.
+        </p>
+        <div id="bigrams" class="label-wall" style="margin-top: 8px;"></div>
+        <p style="font-size: 0.8rem; margin-bottom: 0;">
+          The note is <strong id="note-token-count"></strong> tokens long, so the model's view of it is a sparse bag of
+          phrases like <em>“follow-up encounter”</em> or <em>“type 2 diabetes”</em> — no word order.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="run-badge badge-rose" style="margin-bottom: 8px;">Language-model lane</div>
+        <h3>38 yes/no slots, one pass</h3>
+        <p style="font-size: 0.85rem;">
+          The note is followed by the task and <strong>38 lines</strong>, one per candidate test. The model is never asked to
+          write JSON: at each <code>test:</code> slot we read P(<code> yes</code>) vs P(<code> no</code>) from the logits.
+        </p>
+        <div id="token-stream" class="token-stream"></div>
+        <p style="font-size: 0.8rem; margin: 10px 0 0;">
+          The note alone is <strong id="slm-token-count"></strong> tokens; adding the 38 answer lines brings the full prompt
+          to roughly 500–800 tokens.
+        </p>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top: 16px;">
+      <h3>The 38 answer slots</h3>
+      <p style="font-size: 0.85rem; margin-bottom: 8px;">
+        Each slot is a short human-readable name so the base model has a chance of understanding the question:
+      </p>
+      <div id="slot-lines" class="label-wall"></div>
+      <p style="font-size: 0.8rem; margin: 10px 0 0;">
+        Only the two answer tokens are ever compared, so a 230M base model with no instruction tuning still produces a
+        calibrated-looking number — which is exactly why the metrics below are so brutal for it.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. OUTPUT -->
+  <section id="output" class="doc-section">
+    <h2>The Output Format</h2>
+    <p class="section-intro">
+      Every model emits the same thing: a <strong>probability for each of the 38 labels</strong>. A threshold turns that
+      vector into a set of predicted orders, and that set is compared against what was actually ordered.
+    </p>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>38 labels, 4 families</h3>
+        <div id="label-wall" class="label-wall"></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px;">
+          <span class="run-badge badge-teal">20 lab</span>
+          <span class="run-badge badge-slate">8 imaging</span>
+          <span class="run-badge badge-ochre">5 exam</span>
+          <span class="run-badge badge-terra">5 screening</span>
+        </div>
+        <p style="font-size: 0.8rem; margin: 0;">
+          A test counts as ordered if any analyte, procedure or imaging study maps to it at that encounter.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Vector → thresholds → order set</h3>
+        <div class="record-grid" style="grid-template-columns: 1fr;">
+          <div class="record-item">
+            <div class="record-key">1 · score vector (38 floats)</div>
+            <code style="font-size: 0.76rem;">[0.83, 0.12, 0.41, … 0.07]</code> — one probability per label, in vocabulary order.
+          </div>
+          <div class="record-item">
+            <div class="record-key">2 · thresholds tuned on validation</div>
+            Implementations differ: pooled prevalence uses one global threshold, trained models use a
+            <strong>per-label</strong> threshold chosen by coordinate ascent on micro-F1.
+          </div>
+          <div class="record-item">
+            <div class="record-key">3 · predicted order set</div>
+            <code>{ lab_bmp, lab_hba1c, lab_lipid_panel }</code> — compared with the recorded orders to count TP / FP / FN.
+          </div>
+          <div class="record-item">
+            <div class="record-key">4 · scored once per encounter</div>
+            Pooled over all encounters and labels for micro-F1; ranked for PR-AUC. Nothing is scored per patient by hand.
+          </div>
+        </div>
+        <p style="font-size: 0.8rem; margin: 10px 0 0;">
+          The language model lands in the same format: its 38 yes/no answers become the 38 probabilities.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ONE EXAMPLE -->
+  <section id="example" class="doc-section">
+    <h2>One Held-Out Encounter, Every Model</h2>
+    <p class="section-intro">
+      A 57-year-old woman at an ambulatory follow-up for hyperlipidaemia, 24 prior visits, no prior tests recorded on the
+      chart and no active medications. The answer key is the five panels a diabetic with hyperlipidaemia would normally get.
+    </p>
+
+    <div class="case-summary-strip">
+      <div>
+        <strong>Encounter</strong> <code id="ex-id" style="font-size: 0.78rem;"></code><br />
+        <span style="font-size: 0.84rem; color: var(--ink-muted);" id="ex-meta"></span>
+      </div>
+      <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+        <span class="run-badge badge-teal">5 orders in answer key</span>
+        <span class="run-badge badge-slate">test split · unseen patient</span>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <div class="record-key" style="margin-bottom: 6px;">Answer key (what was actually ordered)</div>
+      <div id="ex-answer" class="label-wall" style="margin-top: 0;"></div>
+      <div class="legend">
+        <span class="legend-item"><span class="swatch" style="background:#0e6b6b"></span>F1 ≥ 0.90</span>
+        <span class="legend-item"><span class="swatch" style="background:#4f9d97"></span>0.75–0.90</span>
+        <span class="legend-item"><span class="swatch" style="background:#a8c9b4"></span>0.60–0.75</span>
+        <span class="legend-item"><span class="swatch" style="background:#dcb98a"></span>0.40–0.60</span>
+        <span class="legend-item"><span class="swatch" style="background:#d9a3a0"></span>&lt; 0.40</span>
+        <span class="legend-item"><span class="swatch" style="background:#fff; border:2px solid #171c22"></span>label in this answer key</span>
+      </div>
+    </div>
+
+    <div class="tab-bar" role="tablist" aria-label="Model outputs" id="model-tabs"></div>
+    <div id="model-panels"></div>
+
+    <div class="caveat-strip" style="margin-top: 16px;">
+      <strong>What is per-encounter here:</strong> the two prevalence baselines are exact for this row, and the 230M SLM was
+      actually run on this row. The five trained models normally produce their per-encounter vector in memory during
+      evaluation, so for them this page shows their <strong>held-out per-label</strong> behaviour on exactly the five tests
+      this encounter needed (plus a 38-cell competence grid), not a fabricated single-row prediction.
+    </div>
+  </section>
+
+  <!-- 6. RESULTS -->
+  <section id="results" class="doc-section">
+    <h2>Results</h2>
+    <p class="section-intro">
+      Held-out test split, 2,201 patients / 59,303 encounters at full scale. Everything is measured on the same
+      patient-disjoint split, so the numbers are comparable across rows.
+    </p>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <h3>The ladder: what counts as “learning something”</h3>
+      <div class="metric-row">
+        <div class="metric-head">
+          <span class="metric-name">Untrained model (constant output)</span>
+          <span class="metric-nums">Micro PR-AUC <strong>0.010</strong></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-base" style="width: 1%;"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-head">
+          <span class="metric-name">Global prevalence (train label rates only)</span>
+          <span class="metric-nums">Micro PR-AUC <strong>0.034</strong></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-base" style="width: 3.4%;"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-head">
+          <span class="metric-name">Prevalence per encounter class (one feature)</span>
+          <span class="metric-nums">Micro PR-AUC <strong>0.133</strong></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-base" style="width: 13.3%;"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-head">
+          <span class="metric-name">Best trained model (Tabular LightGBM)</span>
+          <span class="metric-nums">Micro PR-AUC <strong>0.917</strong></span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-teal" style="width: 91.7%;"></div></div>
+      </div>
+      <div class="metric-row">
+        <div class="metric-head">
+          <span class="metric-name">Zero-shot LFM2.5-230M (yes/no probe)</span>
+          <span class="metric-nums">Micro PR-AUC <strong>0.012</strong> · below a constant score</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill bar-rose" style="width: 1.2%;"></div></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-bottom: 16px;">
+      <div class="dumbbell-card-head">
+        <h3>Frozen baseline → current best</h3>
+        <span class="dumbbell-scale-hint">Scale 0–100%</span>
+      </div>
+      <div class="dumbbell-list">
+        <div class="dumbbell-row">
+          <div class="dumbbell-meta">
+            <span class="dumbbell-label is-best">Micro PR-AUC</span>
+            <span class="dumbbell-nums">70.15% → <strong>91.67%</strong> <span class="delta-pill">+21.5</span></span>
+          </div>
+          <div class="dumbbell-track">
+            <div class="dumbbell-range" style="left: 70.15%; width: 21.52%;"></div>
+            <div class="dumbbell-dot-base" style="left: 70.15%;"></div>
+            <div class="dumbbell-dot-ft" style="left: 91.67%;"></div>
+          </div>
+        </div>
+        <div class="dumbbell-row">
+          <div class="dumbbell-meta">
+            <span class="dumbbell-label is-best">Micro-F1</span>
+            <span class="dumbbell-nums">66.91% → <strong>83.26%</strong> <span class="delta-pill">+16.4</span></span>
+          </div>
+          <div class="dumbbell-track">
+            <div class="dumbbell-range" style="left: 66.91%; width: 16.35%;"></div>
+            <div class="dumbbell-dot-base" style="left: 66.91%;"></div>
+            <div class="dumbbell-dot-ft" style="left: 83.26%;"></div>
+          </div>
+        </div>
+        <div class="dumbbell-row">
+          <div class="dumbbell-meta">
+            <span class="dumbbell-label">Patient-weighted PR-AUC</span>
+            <span class="dumbbell-nums">84.51% → <strong>96.48%</strong> <span class="delta-pill">+12.0</span></span>
+          </div>
+          <div class="dumbbell-track">
+            <div class="dumbbell-range" style="left: 84.51%; width: 11.97%;"></div>
+            <div class="dumbbell-dot-base" style="left: 84.51%;"></div>
+            <div class="dumbbell-dot-ft" style="left: 96.48%;"></div>
+          </div>
+        </div>
+        <div class="dumbbell-row">
+          <div class="dumbbell-meta">
+            <span class="dumbbell-label">Macro PR-AUC</span>
+            <span class="dumbbell-nums">70.08% → <strong>87.21%</strong> <span class="delta-pill">+17.1</span></span>
+          </div>
+          <div class="dumbbell-track">
+            <div class="dumbbell-range" style="left: 70.08%; width: 17.13%;"></div>
+            <div class="dumbbell-dot-base" style="left: 70.08%;"></div>
+            <div class="dumbbell-dot-ft" style="left: 87.21%;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2" style="margin-bottom: 16px;">
+      <div class="card-soft">
+        <h4>Attribution, step 1 — features</h4>
+        <p style="font-size: 0.84rem; margin-bottom: 8px;">
+          Same 5,000 patients and splits, only the feature set and per-label early stopping change.
+        </p>
+        <div class="dumbbell-meta" style="margin-bottom: 4px;">
+          <span class="dumbbell-label">Micro PR-AUC</span>
+          <span class="dumbbell-nums">70.15% → <strong>83.48%</strong></span>
+        </div>
+        <div class="dumbbell-track" style="margin-bottom: 10px;">
+          <div class="dumbbell-range" style="left: 70.15%; width: 13.33%;"></div>
+          <div class="dumbbell-dot-base" style="left: 70.15%;"></div>
+          <div class="dumbbell-dot-ft" style="left: 83.48%;"></div>
+        </div>
+        <div class="dumbbell-meta" style="margin-bottom: 4px;">
+          <span class="dumbbell-label">Micro-F1</span>
+          <span class="dumbbell-nums">66.91% → <strong>71.84%</strong></span>
+        </div>
+        <div class="dumbbell-track">
+          <div class="dumbbell-range" style="left: 66.91%; width: 4.93%;"></div>
+          <div class="dumbbell-dot-base" style="left: 66.91%;"></div>
+          <div class="dumbbell-dot-ft" style="left: 71.84%;"></div>
+        </div>
+      </div>
+
+      <div class="card-soft">
+        <h4>Attribution, step 2 — data scale</h4>
+        <p style="font-size: 0.84rem; margin-bottom: 8px;">
+          Same recipe, 5,000 → 14,664 patients (99,631 → 304,917 training encounters).
+        </p>
+        <div class="dumbbell-meta" style="margin-bottom: 4px;">
+          <span class="dumbbell-label">Micro PR-AUC</span>
+          <span class="dumbbell-nums">83.48% → <strong>91.67%</strong></span>
+        </div>
+        <div class="dumbbell-track" style="margin-bottom: 10px;">
+          <div class="dumbbell-range" style="left: 83.48%; width: 8.19%;"></div>
+          <div class="dumbbell-dot-base" style="left: 83.48%;"></div>
+          <div class="dumbbell-dot-ft" style="left: 91.67%;"></div>
+        </div>
+        <div class="dumbbell-meta" style="margin-bottom: 4px;">
+          <span class="dumbbell-label">Micro-F1</span>
+          <span class="dumbbell-nums">71.84% → <strong>83.26%</strong></span>
+        </div>
+        <div class="dumbbell-track">
+          <div class="dumbbell-range" style="left: 71.84%; width: 11.42%;"></div>
+          <div class="dumbbell-dot-base" style="left: 71.84%;"></div>
+          <div class="dumbbell-dot-ft" style="left: 83.26%;"></div>
+        </div>
+      </div>
+    </div>
+
+    <h3 style="margin-top: 22px;">5,000-patient split — every model on the same rows</h3>
+    <p style="font-size: 0.85rem; margin-bottom: 10px;">
+      The only split the zero-shot SLM was evaluated on, so this is the one table where all eight models are comparable.
+    </p>
+    <div class="table-wrap" style="margin-bottom: 18px;">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th class="num">Micro-F1</th>
+            <th class="num">Patient-wtd F1</th>
+            <th class="num">Micro PR-AUC</th>
+            <th class="num">Patient-wtd PR-AUC</th>
+            <th class="num">Macro PR-AUC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Prevalence, global (no features)</td>
+            <td class="num">0.0000</td><td class="num">0.0000</td><td class="num">0.0400</td><td class="num">0.0359</td><td class="num">0.0105</td>
+          </tr>
+          <tr>
+            <td>Prevalence per encounter class</td>
+            <td class="num">0.2110</td><td class="num">0.3071</td><td class="num">0.1174</td><td class="num">0.1755</td><td class="num">0.0693</td>
+          </tr>
+          <tr>
+            <td>Tabular LogReg</td>
+            <td class="num">0.5778</td><td class="num">0.8382</td><td class="num">0.7245</td><td class="num">0.9212</td><td class="num">0.8010</td>
+          </tr>
+          <tr class="is-best">
+            <td>Tabular LightGBM</td>
+            <td class="num">0.7184</td><td class="num">0.8919</td><td class="num">0.8348</td><td class="num">0.9572</td><td class="num">0.8401</td>
+          </tr>
+          <tr>
+            <td>TF-IDF LogReg</td>
+            <td class="num">0.6222</td><td class="num">0.8113</td><td class="num">0.7137</td><td class="num">0.8999</td><td class="num">0.7491</td>
+          </tr>
+          <tr>
+            <td>Hybrid (tabular + TF-IDF) LogReg</td>
+            <td class="num">0.6116</td><td class="num">0.8621</td><td class="num">0.6978</td><td class="num">0.9411</td><td class="num">0.8100</td>
+          </tr>
+          <tr>
+            <td>Blend (mean of four)</td>
+            <td class="num">0.6316</td><td class="num">0.8729</td><td class="num">0.7810</td><td class="num">0.9508</td><td class="num">0.8370</td>
+          </tr>
+          <tr>
+            <td>Zero-shot LFM2.5-230M (yes/no probe)</td>
+            <td class="num">0.0230</td><td class="num">0.0212</td><td class="num">0.0122</td><td class="num">0.0119</td><td class="num">0.0196</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>Full data — 14,664 patients (headline numbers)</h3>
+    <p style="font-size: 0.85rem; margin-bottom: 10px;">
+      304,917 training / 72,113 validation / 59,303 test encounters. The SLM has no full-scale run.
+    </p>
+    <div class="table-wrap">
+      <table class="results-table">
+        <thead>
+          <tr>
+            <th>Model</th>
+            <th class="num">Micro-F1</th>
+            <th class="num">Patient-wtd F1</th>
+            <th class="num">Micro PR-AUC</th>
+            <th class="num">Patient-wtd PR-AUC</th>
+            <th class="num">Macro PR-AUC</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Prevalence, global (no features)</td>
+            <td class="num">0.0000</td><td class="num">0.0000</td><td class="num">0.0336</td><td class="num">0.0327</td><td class="num">0.0102</td>
+          </tr>
+          <tr>
+            <td>Prevalence per encounter class</td>
+            <td class="num">0.2373</td><td class="num">0.3244</td><td class="num">0.1326</td><td class="num">0.1924</td><td class="num">0.0809</td>
+          </tr>
+          <tr>
+            <td>Tabular LogReg</td>
+            <td class="num">0.7705</td><td class="num">0.8599</td><td class="num">0.8695</td><td class="num">0.9353</td><td class="num">0.8506</td>
+          </tr>
+          <tr class="is-best">
+            <td>Tabular LightGBM</td>
+            <td class="num">0.8326</td><td class="num">0.9032</td><td class="num">0.9167</td><td class="num">0.9648</td><td class="num">0.8721</td>
+          </tr>
+          <tr>
+            <td>TF-IDF LogReg</td>
+            <td class="num">0.7450</td><td class="num">0.8267</td><td class="num">0.8397</td><td class="num">0.9014</td><td class="num">0.7773</td>
+          </tr>
+          <tr>
+            <td>Hybrid (tabular + TF-IDF) LogReg</td>
+            <td class="num">0.7905</td><td class="num">0.8788</td><td class="num">0.8958</td><td class="num">0.9561</td><td class="num">0.8604</td>
+          </tr>
+          <tr>
+            <td>Blend (mean of four)</td>
+            <td class="num">0.8176</td><td class="num">0.8909</td><td class="num">0.9127</td><td class="num">0.9608</td><td class="num">0.8777</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid-2" style="margin-top: 18px;">
+      <div class="card">
+        <h3>What still fails</h3>
+        <ul class="comparison-card-list bad" style="font-size: 0.85rem;">
+          <li><strong>Social-safety screening</strong> — F1 0.011, PR-AUC 0.209: it predicts 7 of 346 positives.</li>
+          <li><strong>Anxiety</strong> 0.453 / 0.385, <strong>substance use</strong> 0.544 / 0.535, <strong>fall risk</strong> 0.576 / 0.506, <strong>depression</strong> 0.716 / 0.781.</li>
+          <li>These are Synthea's wellness-survey rows. The pattern looks like a label-recording artefact, so it needs an audit before more modelling.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What did not help</h3>
+        <ul class="comparison-card-list" style="font-size: 0.85rem;">
+          <li><strong>Blending</strong> four models: 0.9127 vs 0.9167 PR-AUC for LightGBM alone.</li>
+          <li><strong>Hybrid tab+text</strong> LogReg: 0.8958 — text adds nothing a tree cannot already infer from the reason.</li>
+          <li><strong>Threshold tuning:</strong> global 0.8369 vs per-label 0.8277 micro-F1 — the gain is features and data, not thresholds.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer class="doc-footer">
+    <div>
+      <strong style="color: var(--ink);">Footnote — what each metric means.</strong>
+      <dl class="glossary">
+        <dt>Micro-F1</dt>
+        <dd>One pooled precision/recall over all 38 labels × all encounters; a missed order and a false order cost the same.</dd>
+        <dt>Patient-weighted F1</dt>
+        <dd>Same F1, but each patient's encounters are weighted by 1/(their encounter count), so one high-utilisation patient cannot dominate.</dd>
+        <dt>Micro PR-AUC</dt>
+        <dd>Area under the pooled precision-recall curve — threshold-free ranking quality, where a constant or random score only reaches the positive rate (≈0.010).</dd>
+        <dt>Patient-weighted PR-AUC</dt>
+        <dd>The same ranking metric with the per-patient weighting.</dd>
+        <dt>Macro PR-AUC</dt>
+        <dd>PR-AUC averaged equally over the 38 labels, so a rare exam counts as much as a metabolic panel.</dd>
+      </dl>
+    </div>
+    <span>Synthea test-prediction · 38 labels · artifacts in <code>docs/test_prediction/</code></span>
+  </footer>
+
+</main>
+
+<script>
+const DATA = {"dataset_dir": "prepared_test_prediction\\synthea_5000_feat", "split": "test", "selection_rule": "test split · 4-5 ordered tests · 8-60 prior visits · non-empty visit reason · lowest encounter id", "num_labels": 38, "labels": ["exam_cervical_cytology", "exam_colonoscopy", "exam_hearing", "exam_obstetric", "exam_spirometry", "img_bone_density", "img_chest_ct", "img_chest_xray", "img_echocardiogram", "img_extremity_xray", "img_fetal_ultrasound", "img_mammography", "img_thoracic_ultrasound", "lab_bmp", "lab_cbc", "lab_coagulation", "lab_creatine_kinase", "lab_d_dimer", "lab_ferritin", "lab_hba1c", "lab_hepatic_panel", "lab_inflammatory", "lab_ldh", "lab_lipid_panel", "lab_pregnancy_test", "lab_prenatal_panel", "lab_procalcitonin", "lab_sti_hiv_panel", "lab_tb_screening", "lab_throat_culture", "lab_troponin", "lab_urinalysis", "lab_urine_culture", "screen_anxiety", "screen_depression", "screen_fall_risk", "screen_social_safety", "screen_substance_use"], "splits": {"train": 99631, "val": 21741, "test": 23460}, "example": {"encounter_id": "0aa9277e-45a3-4326-897c-4b36a4d59cf1", "patient_id": "83c686df-0a1e-4950-9a2b-c84da98a2652", "start": "2019-03-03T19:53:12Z", "age_years": 57.1, "gender": "F", "encounter_class": "ambulatory", "encounter_desc": "Follow-up encounter", "reason_desc": "Hyperlipidemia", "prior_encounter_count": 24, "prior_conditions": ["Hyperlipidemia", "Neuropathy due to type 2 diabetes mellitus (disorder)", "Metabolic syndrome X (disorder)", "Hypertriglyceridemia (disorder)", "Diabetes", "Miscarriage in first trimester"], "prior_medications": [], "prior_tests": [], "days_since_last_encounter": 365.0, "n_prior_test_events": 0, "n_prior_distinct_tests": 0, "clinical_text": "Patient: 57.1y F (50-59). Encounter: ambulatory - Follow-up encounter. Reason: Hyperlipidemia. Prior visits: 24. Active conditions: Hyperlipidemia, Neuropathy due to type 2 diabetes mellitus (disorder), Metabolic syndrome X (disorder), Hypertriglyceridemia (disorder), Diabetes, Miscarriage in first trimester. Active medications: none. Prior tests: none.", "target_labels": ["lab_bmp", "lab_cbc", "lab_hba1c", "lab_hepatic_panel", "lab_lipid_panel"], "recency": {"exam_cervical_cytology": {"days_since": -1.0, "n_prior": 0}, "exam_colonoscopy": {"days_since": -1.0, "n_prior": 0}, "exam_hearing": {"days_since": -1.0, "n_prior": 0}, "exam_obstetric": {"days_since": -1.0, "n_prior": 0}, "exam_spirometry": {"days_since": -1.0, "n_prior": 0}, "img_bone_density": {"days_since": -1.0, "n_prior": 0}, "img_chest_ct": {"days_since": -1.0, "n_prior": 0}, "img_chest_xray": {"days_since": -1.0, "n_prior": 0}, "img_echocardiogram": {"days_since": -1.0, "n_prior": 0}, "img_extremity_xray": {"days_since": -1.0, "n_prior": 0}, "img_fetal_ultrasound": {"days_since": -1.0, "n_prior": 0}, "img_mammography": {"days_since": -1.0, "n_prior": 0}, "img_thoracic_ultrasound": {"days_since": -1.0, "n_prior": 0}, "lab_bmp": {"days_since": -1.0, "n_prior": 0}, "lab_cbc": {"days_since": -1.0, "n_prior": 0}, "lab_coagulation": {"days_since": -1.0, "n_prior": 0}, "lab_creatine_kinase": {"days_since": -1.0, "n_prior": 0}, "lab_d_dimer": {"days_since": -1.0, "n_prior": 0}, "lab_ferritin": {"days_since": -1.0, "n_prior": 0}, "lab_hba1c": {"days_since": -1.0, "n_prior": 0}, "lab_hepatic_panel": {"days_since": -1.0, "n_prior": 0}, "lab_inflammatory": {"days_since": -1.0, "n_prior": 0}, "lab_ldh": {"days_since": -1.0, "n_prior": 0}, "lab_lipid_panel": {"days_since": -1.0, "n_prior": 0}, "lab_pregnancy_test": {"days_since": -1.0, "n_prior": 0}, "lab_prenatal_panel": {"days_since": -1.0, "n_prior": 0}, "lab_procalcitonin": {"days_since": -1.0, "n_prior": 0}, "lab_sti_hiv_panel": {"days_since": -1.0, "n_prior": 0}, "lab_tb_screening": {"days_since": -1.0, "n_prior": 0}, "lab_throat_culture": {"days_since": -1.0, "n_prior": 0}, "lab_troponin": {"days_since": -1.0, "n_prior": 0}, "lab_urinalysis": {"days_since": -1.0, "n_prior": 0}, "lab_urine_culture": {"days_since": -1.0, "n_prior": 0}, "screen_anxiety": {"days_since": -1.0, "n_prior": 0}, "screen_depression": {"days_since": -1.0, "n_prior": 0}, "screen_fall_risk": {"days_since": -1.0, "n_prior": 0}, "screen_social_safety": {"days_since": -1.0, "n_prior": 0}, "screen_substance_use": {"days_since": -1.0, "n_prior": 0}}}, "encoding": {"n_numeric_features": 81, "n_numeric_features_full": 81, "n_recency_features": 39, "slm_prompt_tokens": 100, "slm_prompt_token_sample": ["Patient", "·encounter", "·note", ":Ċ", "Patient", ":", "·", "57", ".", "1", "y", "·F", "·(", "50", "-", "59", ").", "·Enc", "ounter", ":", "·amb", "ulatory", "·-", "·Follow", "-up", "·encounter", ".", "·Reason", ":", "·Hyper", "lip", "id", "emia", ".", "·Prior", "·visits", ":", "·", "24", ".", "·Active", "·conditions", ":", "·Hyper", "lip", "id", "emia", ",", "·Neuro", "pathy", "·due", "·to", "·type", "·", "2", "·diabetes", "·mellitus", "·(", "dis", "order", "),", "·Met", "abolic", "·syndrome", "·X", "·(", "dis", "order", "),", "·Hyper", "tr", "ig", "lycer", "id", "emia", "·(", "dis", "order", "),", "·Diabetes", ",", "·M", "isc", "ar", "riage", "·in", "·first", "·trim", "ester", ".", "·Active", "·medications", ":", "·none", ".", "·Prior", "·tests", ":", "·none", "."], "slm_label_lines": ["1. cervical cytology (Pap smear):", "2. colonoscopy:", "3. hearing examination:", "4. obstetric exam (fundal height, fetal heart auscultation):", "5. spirometry / pulmonary function test:", "6. bone density scan (DEXA):", "7. chest CT:", "8. chest X-ray:", "9. echocardiogram:", "10. extremity X-ray (arm, wrist, ankle, knee, clavicle):", "11. fetal ultrasound:", "12. mammography:", "13. thoracic ultrasound:", "14. basic metabolic panel (BMP, electrolytes, renal function):", "15. complete blood count (CBC):", "16. coagulation panel (PT/INR):", "17. creatine kinase (CK):", "18. D-dimer:", "19. ferritin:", "20. hemoglobin A1c:", "21. hepatic function panel (LFTs):", "22. C-reactive protein (CRP):", "23. lactate dehydrogenase (LDH):", "24. lipid panel (cholesterol, triglycerides, LDL, HDL):", "25. pregnancy test:", "26. prenatal screening panel (rubella, blood type, AFP, aneuploidy):", "27. procalcitonin:", "28. STI panel (HIV, hepatitis B/C, syphilis, chlamydia, gonorrhea):", "29. tuberculosis skin test:", "30. throat culture:", "31. troponin:", "32. urinalysis:", "33. urine culture:", "34. anxiety screening:", "35. depression screening (PHQ-2/PHQ-9):", "36. fall risk screening (Morse Fall Scale):", "37. domestic abuse screening:", "38. substance use screening (AUDIT-C, drug abuse):"]}, "example_models": {"prevalence_global": {"source": "exact prevalence from the 5,000-patient train split", "scores": [0.0019, 0.0043, 0.0053, 0.0167, 0.005, 0.0009, 0.0054, 0.0092, 0.0052, 0.0018, 0.0047, 0.0015, 0.0042, 0.0612, 0.0322, 0.0056, 0.0056, 0.0056, 0.006, 0.0366, 0.0235, 0.0056, 0.0056, 0.0412, 0.0029, 0.0073, 0.0056, 0.0019, 0.0019, 0.0025, 0.006, 0.0101, 0.0019, 0.0112, 0.0208, 0.0047, 0.0062, 0.0139], "thresholds": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1], "predicted": [], "true_positives": 0}, "prevalence_by_encounter_class": {"source": "exact prevalence from the 5,000-patient train split", "scores": [0.0069, 0.0156, 0.0, 0.0604, 0.0078, 0.0006, 0.0, 0.001, 0.0075, 0.0, 0.0171, 0.0, 0.0088, 0.0482, 0.0207, 0.0003, 0.0003, 0.0003, 0.0007, 0.0097, 0.0374, 0.0003, 0.0003, 0.0362, 0.0106, 0.0266, 0.0003, 0.0069, 0.0069, 0.009, 0.0007, 0.017, 0.0069, 0.0032, 0.016, 0.0014, 0.0019, 0.0043], "thresholds": [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1], "predicted": [], "true_positives": 0}, "slm_zeroshot_lfm25_230m": {"source": "one CPU forward pass, P(yes) vs P(no) at each of the 38 slots", "scores": [0.0585, 0.2824, 0.1611, 0.1537, 0.1007, 0.2624, 0.1224, 0.2856, 0.1356, 0.1688, 0.2579, 0.3642, 0.1868, 0.2497, 0.1786, 0.0603, 0.0868, 0.0276, 0.05, 0.0968, 0.1471, 0.0981, 0.038, 0.086, 0.2515, 0.0832, 0.0375, 0.0922, 0.2971, 0.0662, 0.0654, 0.0642, 0.0236, 0.0288, 0.0533, 0.086, 0.0355, 0.0691], "thresholds": [0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25, 0.25], "predicted": ["exam_colonoscopy", "img_bone_density", "img_chest_xray", "img_fetal_ultrasound", "img_mammography", "lab_pregnancy_test", "lab_tb_screening"], "true_positives": 0}}, "per_label_metrics": {"5k": {"tabular_logreg": {"screen_fall_risk": {"label": "screen_fall_risk", "support": 96, "predicted_pos": 18, "f1": 0.1228, "pr_auc": 0.225}, "screen_social_safety": {"label": "screen_social_safety", "support": 140, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.2317}, "screen_anxiety": {"label": "screen_anxiety", "support": 279, "predicted_pos": 46, "f1": 0.1354, "pr_auc": 0.3801}, "lab_lipid_panel": {"label": "lab_lipid_panel", "support": 997, "predicted_pos": 2308, "f1": 0.3746, "pr_auc": 0.4762}, "screen_substance_use": {"label": "screen_substance_use", "support": 347, "predicted_pos": 351, "f1": 0.5301, "pr_auc": 0.5243}, "img_bone_density": {"label": "img_bone_density", "support": 20, "predicted_pos": 13, "f1": 0.4848, "pr_auc": 0.5361}, "exam_spirometry": {"label": "exam_spirometry", "support": 99, "predicted_pos": 143, "f1": 0.5455, "pr_auc": 0.5929}, "lab_hba1c": {"label": "lab_hba1c", "support": 896, "predicted_pos": 2526, "f1": 0.4243, "pr_auc": 0.6027}, "lab_urinalysis": {"label": "lab_urinalysis", "support": 343, "predicted_pos": 1458, "f1": 0.322, "pr_auc": 0.6179}, "screen_depression": {"label": "screen_depression", "support": 481, "predicted_pos": 389, "f1": 0.5954, "pr_auc": 0.6615}, "lab_bmp": {"label": "lab_bmp", "support": 1596, "predicted_pos": 3517, "f1": 0.5465, "pr_auc": 0.6708}, "lab_throat_culture": {"label": "lab_throat_culture", "support": 57, "predicted_pos": 60, "f1": 0.6325, "pr_auc": 0.7279}, "lab_cbc": {"label": "lab_cbc", "support": 721, "predicted_pos": 534, "f1": 0.7012, "pr_auc": 0.7518}, "lab_prenatal_panel": {"label": "lab_prenatal_panel", "support": 145, "predicted_pos": 129, "f1": 0.6277, "pr_auc": 0.7697}, "img_fetal_ultrasound": {"label": "img_fetal_ultrasound", "support": 89, "predicted_pos": 65, "f1": 0.7792, "pr_auc": 0.8032}, "lab_hepatic_panel": {"label": "lab_hepatic_panel", "support": 698, "predicted_pos": 960, "f1": 0.6634, "pr_auc": 0.8099}, "exam_cervical_cytology": {"label": "exam_cervical_cytology", "support": 38, "predicted_pos": 37, "f1": 0.8, "pr_auc": 0.8632}, "lab_sti_hiv_panel": {"label": "lab_sti_hiv_panel", "support": 38, "predicted_pos": 37, "f1": 0.8, "pr_auc": 0.8632}, "lab_tb_screening": {"label": "lab_tb_screening", "support": 38, "predicted_pos": 37, "f1": 0.8, "pr_auc": 0.8632}, "lab_urine_culture": {"label": "lab_urine_culture", "support": 38, "predicted_pos": 37, "f1": 0.8, "pr_auc": 0.8632}, "img_mammography": {"label": "img_mammography", "support": 19, "predicted_pos": 19, "f1": 0.8947, "pr_auc": 0.9183}, "lab_pregnancy_test": {"label": "lab_pregnancy_test", "support": 53, "predicted_pos": 52, "f1": 0.9143, "pr_auc": 0.9285}, "img_echocardiogram": {"label": "img_echocardiogram", "support": 91, "predicted_pos": 94, "f1": 0.8973, "pr_auc": 0.9448}, "img_extremity_xray": {"label": "img_extremity_xray", "support": 55, "predicted_pos": 47, "f1": 0.902, "pr_auc": 0.9569}, "img_chest_xray": {"label": "img_chest_xray", "support": 213, "predicted_pos": 197, "f1": 0.9561, "pr_auc": 0.974}, "exam_colonoscopy": {"label": "exam_colonoscopy", "support": 112, "predicted_pos": 114, "f1": 0.9115, "pr_auc": 0.9754}, "img_thoracic_ultrasound": {"label": "img_thoracic_ultrasound", "support": 80, "predicted_pos": 88, "f1": 0.9405, "pr_auc": 0.9855}, "lab_ferritin": {"label": "lab_ferritin", "support": 142, "predicted_pos": 147, "f1": 0.9481, "pr_auc": 0.9895}, "lab_troponin": {"label": "lab_troponin", "support": 142, "predicted_pos": 147, "f1": 0.9481, "pr_auc": 0.9895}, "exam_obstetric": {"label": "exam_obstetric", "support": 330, "predicted_pos": 341, "f1": 0.9657, "pr_auc": 0.9924}, "lab_coagulation": {"label": "lab_coagulation", "support": 129, "predicted_pos": 130, "f1": 0.973, "pr_auc": 0.993}, "lab_creatine_kinase": {"label": "lab_creatine_kinase", "support": 129, "predicted_pos": 130, "f1": 0.973, "pr_auc": 0.993}, "lab_d_dimer": {"label": "lab_d_dimer", "support": 129, "predicted_pos": 130, "f1": 0.973, "pr_auc": 0.993}, "lab_inflammatory": {"label": "lab_inflammatory", "support": 129, "predicted_pos": 130, "f1": 0.973, "pr_auc": 0.993}, "lab_ldh": {"label": "lab_ldh", "support": 129, "predicted_pos": 130, "f1": 0.973, "pr_auc": 0.993}, "lab_procalcitonin": {"label": "lab_procalcitonin", "support": 129, "predicted_pos": 130, "f1": 0.973, "pr_auc": 0.993}, "exam_hearing": {"label": "exam_hearing", "support": 117, "predicted_pos": 117, "f1": 0.9829, "pr_auc": 0.9935}, "img_chest_ct": {"label": "img_chest_ct", "support": 118, "predicted_pos": 117, "f1": 0.9787, "pr_auc": 0.9985}}, "tabular_lightgbm": {"screen_social_safety": {"label": "screen_social_safety", "support": 140, "predicted_pos": 26, "f1": 0.0723, "pr_auc": 0.23}, "screen_anxiety": {"label": "screen_anxiety", "support": 279, "predicted_pos": 19, "f1": 0.047, "pr_auc": 0.3804}, "img_bone_density": {"label": "img_bone_density", "support": 20, "predicted_pos": 38, "f1": 0.3793, "pr_auc": 0.4213}, "screen_fall_risk": {"label": "screen_fall_risk", "support": 96, "predicted_pos": 124, "f1": 0.5, "pr_auc": 0.4789}, "screen_substance_use": {"label": "screen_substance_use", "support": 347, "predicted_pos": 450, "f1": 0.6048, "pr_auc": 0.5464}, "lab_urinalysis": {"label": "lab_urinalysis", "support": 343, "predicted_pos": 204, "f1": 0.6289, "pr_auc": 0.5812}, "screen_depression": {"label": "screen_depression", "support": 481, "predicted_pos": 581, "f1": 0.6648, "pr_auc": 0.7116}, "exam_spirometry": {"label": "exam_spirometry", "support": 99, "predicted_pos": 174, "f1": 0.6667, "pr_auc": 0.7242}, "lab_lipid_panel": {"label": "lab_lipid_panel", "support": 997, "predicted_pos": 1642, "f1": 0.6055, "pr_auc": 0.7426}, "lab_hba1c": {"label": "lab_hba1c", "support": 896, "predicted_pos": 1081, "f1": 0.7061, "pr_auc": 0.7972}, "img_fetal_ultrasound": {"label": "img_fetal_ultrasound", "support": 89, "predicted_pos": 64, "f1": 0.7712, "pr_auc": 0.8076}, "lab_prenatal_panel": {"label": "lab_prenatal_panel", "support": 145, "predicted_pos": 193, "f1": 0.7041, "pr_auc": 0.8166}, "lab_bmp": {"label": "lab_bmp", "support": 1596, "predicted_pos": 3287, "f1": 0.6119, "pr_auc": 0.827}, "lab_hepatic_panel": {"label": "lab_hepatic_panel", "support": 698, "predicted_pos": 697, "f1": 0.7814, "pr_auc": 0.8311}, "lab_throat_culture": {"label": "lab_throat_culture", "support": 57, "predicted_pos": 58, "f1": 0.7478, "pr_auc": 0.8374}, "exam_cervical_cytology": {"label": "exam_cervical_cytology", "support": 38, "predicted_pos": 32, "f1": 0.8286, "pr_auc": 0.8653}, "lab_sti_hiv_panel": {"label": "lab_sti_hiv_panel", "support": 38, "predicted_pos": 32, "f1": 0.8286, "pr_auc": 0.8653}, "lab_tb_screening": {"label": "lab_tb_screening", "support": 38, "predicted_pos": 32, "f1": 0.8286, "pr_auc": 0.8653}, "lab_urine_culture": {"label": "lab_urine_culture", "support": 38, "predicted_pos": 32, "f1": 0.8286, "pr_auc": 0.8653}, "lab_cbc": {"label": "lab_cbc", "support": 721, "predicted_pos": 648, "f1": 0.8488, "pr_auc": 0.9179}, "img_extremity_xray": {"label": "img_extremity_xray", "support": 55, "predicted_pos": 51, "f1": 0.9245, "pr_auc": 0.9383}, "lab_pregnancy_test": {"label": "lab_pregnancy_test", "support": 53, "predicted_pos": 57, "f1": 0.8909, "pr_auc": 0.9665}, "img_chest_ct": {"label": "img_chest_ct", "support": 118, "predicted_pos": 116, "f1": 0.9658, "pr_auc": 0.9726}, "img_echocardiogram": {"label": "img_echocardiogram", "support": 91, "predicted_pos": 93, "f1": 0.9239, "pr_auc": 0.9768}, "img_chest_xray": {"label": "img_chest_xray", "support": 213, "predicted_pos": 203, "f1": 0.9663, "pr_auc": 0.9871}, "exam_colonoscopy": {"label": "exam_colonoscopy", "support": 112, "predicted_pos": 118, "f1": 0.9478, "pr_auc": 0.9888}, "exam_obstetric": {"label": "exam_obstetric", "support": 330, "predicted_pos": 329, "f1": 0.9712, "pr_auc": 0.9897}, "exam_hearing": {"label": "exam_hearing", "support": 117, "predicted_pos": 113, "f1": 0.9565, "pr_auc": 0.998}, "lab_ferritin": {"label": "lab_ferritin", "support": 142, "predicted_pos": 144, "f1": 0.972, "pr_auc": 0.998}, "lab_troponin": {"label": "lab_troponin", "support": 142, "predicted_pos": 144, "f1": 0.972, "pr_auc": 0.998}, "lab_coagulation": {"label": "lab_coagulation", "support": 129, "predicted_pos": 132, "f1": 0.9808, "pr_auc": 0.9994}, "lab_creatine_kinase": {"label": "lab_creatine_kinase", "support": 129, "predicted_pos": 132, "f1": 0.9808, "pr_auc": 0.9994}, "lab_d_dimer": {"label": "lab_d_dimer", "support": 129, "predicted_pos": 132, "f1": 0.9808, "pr_auc": 0.9994}, "lab_inflammatory": {"label": "lab_inflammatory", "support": 129, "predicted_pos": 132, "f1": 0.9808, "pr_auc": 0.9994}, "lab_ldh": {"label": "lab_ldh", "support": 129, "predicted_pos": 132, "f1": 0.9808, "pr_auc": 0.9994}, "lab_procalcitonin": {"label": "lab_procalcitonin", "support": 129, "predicted_pos": 132, "f1": 0.9808, "pr_auc": 0.9994}, "img_thoracic_ultrasound": {"label": "img_thoracic_ultrasound", "support": 80, "predicted_pos": 82, "f1": 0.9877, "pr_auc": 0.9997}, "img_mammography": {"label": "img_mammography", "support": 19, "predicted_pos": 19, "f1": 1.0, "pr_auc": 1.0}}, "nlp_tfidf_logreg": {"img_bone_density": {"label": "img_bone_density", "support": 20, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0531}, "screen_social_safety": {"label": "screen_social_safety", "support": 140, "predicted_pos": 11, "f1": 0.053, "pr_auc": 0.2202}, "screen_anxiety": {"label": "screen_anxiety", "support": 279, "predicted_pos": 13, "f1": 0.0479, "pr_auc": 0.3452}, "screen_fall_risk": {"label": "screen_fall_risk", "support": 96, "predicted_pos": 28, "f1": 0.1935, "pr_auc": 0.4038}, "screen_substance_use": {"label": "screen_substance_use", "support": 347, "predicted_pos": 164, "f1": 0.3718, "pr_auc": 0.4649}, "exam_spirometry": {"label": "exam_spirometry", "support": 99, "predicted_pos": 138, "f1": 0.5316, "pr_auc": 0.4668}, "lab_throat_culture": {"label": "lab_throat_culture", "support": 57, "predicted_pos": 62, "f1": 0.4706, "pr_auc": 0.4709}, "lab_lipid_panel": {"label": "lab_lipid_panel", "support": 997, "predicted_pos": 1773, "f1": 0.4448, "pr_auc": 0.5045}, "lab_urinalysis": {"label": "lab_urinalysis", "support": 343, "predicted_pos": 238, "f1": 0.599, "pr_auc": 0.5603}, "lab_hba1c": {"label": "lab_hba1c", "support": 896, "predicted_pos": 1786, "f1": 0.4683, "pr_auc": 0.573}, "screen_depression": {"label": "screen_depression", "support": 481, "predicted_pos": 407, "f1": 0.5653, "pr_auc": 0.614}, "lab_bmp": {"label": "lab_bmp", "support": 1596, "predicted_pos": 2791, "f1": 0.5854, "pr_auc": 0.6814}, "img_fetal_ultrasound": {"label": "img_fetal_ultrasound", "support": 89, "predicted_pos": 99, "f1": 0.6489, "pr_auc": 0.6955}, "lab_prenatal_panel": {"label": "lab_prenatal_panel", "support": 145, "predicted_pos": 136, "f1": 0.5694, "pr_auc": 0.7019}, "exam_cervical_cytology": {"label": "exam_cervical_cytology", "support": 38, "predicted_pos": 72, "f1": 0.6364, "pr_auc": 0.7262}, "lab_sti_hiv_panel": {"label": "lab_sti_hiv_panel", "support": 38, "predicted_pos": 72, "f1": 0.6364, "pr_auc": 0.7262}, "lab_tb_screening": {"label": "lab_tb_screening", "support": 38, "predicted_pos": 72, "f1": 0.6364, "pr_auc": 0.7262}, "lab_urine_culture": {"label": "lab_urine_culture", "support": 38, "predicted_pos": 72, "f1": 0.6364, "pr_auc": 0.7262}, "lab_hepatic_panel": {"label": "lab_hepatic_panel", "support": 698, "predicted_pos": 711, "f1": 0.6884, "pr_auc": 0.7771}, "lab_cbc": {"label": "lab_cbc", "support": 721, "predicted_pos": 576, "f1": 0.7355, "pr_auc": 0.8054}, "lab_pregnancy_test": {"label": "lab_pregnancy_test", "support": 53, "predicted_pos": 76, "f1": 0.7597, "pr_auc": 0.8316}, "img_extremity_xray": {"label": "img_extremity_xray", "support": 55, "predicted_pos": 54, "f1": 0.8257, "pr_auc": 0.8504}, "img_echocardiogram": {"label": "img_echocardiogram", "support": 91, "predicted_pos": 80, "f1": 0.7953, "pr_auc": 0.8997}, "exam_colonoscopy": {"label": "exam_colonoscopy", "support": 112, "predicted_pos": 123, "f1": 0.8511, "pr_auc": 0.9172}, "img_chest_xray": {"label": "img_chest_xray", "support": 213, "predicted_pos": 202, "f1": 0.9301, "pr_auc": 0.9377}, "lab_ferritin": {"label": "lab_ferritin", "support": 142, "predicted_pos": 132, "f1": 0.9343, "pr_auc": 0.9691}, "lab_troponin": {"label": "lab_troponin", "support": 142, "predicted_pos": 132, "f1": 0.9343, "pr_auc": 0.9691}, "img_thoracic_ultrasound": {"label": "img_thoracic_ultrasound", "support": 80, "predicted_pos": 80, "f1": 0.9125, "pr_auc": 0.9786}, "lab_coagulation": {"label": "lab_coagulation", "support": 129, "predicted_pos": 128, "f1": 0.9572, "pr_auc": 0.9833}, "lab_creatine_kinase": {"label": "lab_creatine_kinase", "support": 129, "predicted_pos": 128, "f1": 0.9572, "pr_auc": 0.9833}, "lab_d_dimer": {"label": "lab_d_dimer", "support": 129, "predicted_pos": 128, "f1": 0.9572, "pr_auc": 0.9833}, "lab_inflammatory": {"label": "lab_inflammatory", "support": 129, "predicted_pos": 128, "f1": 0.9572, "pr_auc": 0.9833}, "lab_ldh": {"label": "lab_ldh", "support": 129, "predicted_pos": 128, "f1": 0.9572, "pr_auc": 0.9833}, "lab_procalcitonin": {"label": "lab_procalcitonin", "support": 129, "predicted_pos": 128, "f1": 0.9572, "pr_auc": 0.9833}, "exam_obstetric": {"label": "exam_obstetric", "support": 330, "predicted_pos": 364, "f1": 0.9337, "pr_auc": 0.9889}, "exam_hearing": {"label": "exam_hearing", "support": 117, "predicted_pos": 120, "f1": 0.9705, "pr_auc": 0.9908}, "img_mammography": {"label": "img_mammography", "support": 19, "predicted_pos": 18, "f1": 0.973, "pr_auc": 0.995}, "img_chest_ct": {"label": "img_chest_ct", "support": 118, "predicted_pos": 122, "f1": 0.9667, "pr_auc": 0.9953}}, "hybrid_logreg": {"screen_social_safety": {"label": "screen_social_safety", "support": 140, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.2335}, "screen_fall_risk": {"label": "screen_fall_risk", "support": 96, "predicted_pos": 32, "f1": 0.2188, "pr_auc": 0.3077}, "screen_anxiety": {"label": "screen_anxiety", "support": 279, "predicted_pos": 10, "f1": 0.0346, "pr_auc": 0.3655}, "lab_lipid_panel": {"label": "lab_lipid_panel", "support": 997, "predicted_pos": 2476, "f1": 0.4164, "pr_auc": 0.3973}, "lab_hba1c": {"label": "lab_hba1c", "support": 896, "predicted_pos": 2451, "f1": 0.4368, "pr_auc": 0.4988}, "screen_substance_use": {"label": "screen_substance_use", "support": 347, "predicted_pos": 377, "f1": 0.5497, "pr_auc": 0.5311}, "exam_spirometry": {"label": "exam_spirometry", "support": 99, "predicted_pos": 144, "f1": 0.5679, "pr_auc": 0.6033}, "img_bone_density": {"label": "img_bone_density", "support": 20, "predicted_pos": 8, "f1": 0.5, "pr_auc": 0.6107}, "lab_urinalysis": {"label": "lab_urinalysis", "support": 343, "predicted_pos": 375, "f1": 0.5376, "pr_auc": 0.6242}, "lab_bmp": {"label": "lab_bmp", "support": 1596, "predicted_pos": 3282, "f1": 0.5752, "pr_auc": 0.626}, "screen_depression": {"label": "screen_depression", "support": 481, "predicted_pos": 377, "f1": 0.5758, "pr_auc": 0.6697}, "lab_throat_culture": {"label": "lab_throat_culture", "support": 57, "predicted_pos": 63, "f1": 0.6333, "pr_auc": 0.7246}, "lab_prenatal_panel": {"label": "lab_prenatal_panel", "support": 145, "predicted_pos": 95, "f1": 0.6333, "pr_auc": 0.7778}, "img_fetal_ultrasound": {"label": "img_fetal_ultrasound", "support": 89, "predicted_pos": 63, "f1": 0.7763, "pr_auc": 0.7998}, "lab_hepatic_panel": {"label": "lab_hepatic_panel", "support": 698, "predicted_pos": 1173, "f1": 0.6168, "pr_auc": 0.825}, "lab_cbc": {"label": "lab_cbc", "support": 721, "predicted_pos": 590, "f1": 0.775, "pr_auc": 0.8481}, "exam_cervical_cytology": {"label": "exam_cervical_cytology", "support": 38, "predicted_pos": 39, "f1": 0.8571, "pr_auc": 0.9188}, "lab_sti_hiv_panel": {"label": "lab_sti_hiv_panel", "support": 38, "predicted_pos": 39, "f1": 0.8571, "pr_auc": 0.9188}, "lab_tb_screening": {"label": "lab_tb_screening", "support": 38, "predicted_pos": 39, "f1": 0.8571, "pr_auc": 0.9188}, "lab_urine_culture": {"label": "lab_urine_culture", "support": 38, "predicted_pos": 39, "f1": 0.8571, "pr_auc": 0.9188}, "img_mammography": {"label": "img_mammography", "support": 19, "predicted_pos": 18, "f1": 0.9189, "pr_auc": 0.9399}, "img_echocardiogram": {"label": "img_echocardiogram", "support": 91, "predicted_pos": 98, "f1": 0.8783, "pr_auc": 0.9406}, "img_extremity_xray": {"label": "img_extremity_xray", "support": 55, "predicted_pos": 66, "f1": 0.8595, "pr_auc": 0.9551}, "lab_pregnancy_test": {"label": "lab_pregnancy_test", "support": 53, "predicted_pos": 50, "f1": 0.9126, "pr_auc": 0.9709}, "exam_colonoscopy": {"label": "exam_colonoscopy", "support": 112, "predicted_pos": 102, "f1": 0.8879, "pr_auc": 0.9719}, "img_chest_xray": {"label": "img_chest_xray", "support": 213, "predicted_pos": 197, "f1": 0.9561, "pr_auc": 0.9724}, "img_thoracic_ultrasound": {"label": "img_thoracic_ultrasound", "support": 80, "predicted_pos": 85, "f1": 0.9455, "pr_auc": 0.9858}, "lab_ferritin": {"label": "lab_ferritin", "support": 142, "predicted_pos": 139, "f1": 0.9609, "pr_auc": 0.9899}, "lab_troponin": {"label": "lab_troponin", "support": 142, "predicted_pos": 139, "f1": 0.9609, "pr_auc": 0.9899}, "lab_coagulation": {"label": "lab_coagulation", "support": 129, "predicted_pos": 128, "f1": 0.9805, "pr_auc": 0.9929}, "lab_creatine_kinase": {"label": "lab_creatine_kinase", "support": 129, "predicted_pos": 128, "f1": 0.9805, "pr_auc": 0.9929}, "lab_d_dimer": {"label": "lab_d_dimer", "support": 129, "predicted_pos": 128, "f1": 0.9805, "pr_auc": 0.9929}, "lab_inflammatory": {"label": "lab_inflammatory", "support": 129, "predicted_pos": 128, "f1": 0.9805, "pr_auc": 0.9929}, "lab_ldh": {"label": "lab_ldh", "support": 129, "predicted_pos": 128, "f1": 0.9805, "pr_auc": 0.9929}, "lab_procalcitonin": {"label": "lab_procalcitonin", "support": 129, "predicted_pos": 128, "f1": 0.9805, "pr_auc": 0.9929}, "exam_obstetric": {"label": "exam_obstetric", "support": 330, "predicted_pos": 343, "f1": 0.9658, "pr_auc": 0.9941}, "exam_hearing": {"label": "exam_hearing", "support": 117, "predicted_pos": 116, "f1": 0.9785, "pr_auc": 0.9953}, "img_chest_ct": {"label": "img_chest_ct", "support": 118, "predicted_pos": 115, "f1": 0.9785, "pr_auc": 0.9987}}, "blend_prob_avg": {"screen_social_safety": {"label": "screen_social_safety", "support": 140, "predicted_pos": 1, "f1": 0.0142, "pr_auc": 0.2508}, "screen_anxiety": {"label": "screen_anxiety", "support": 279, "predicted_pos": 3, "f1": 0.0142, "pr_auc": 0.3863}, "screen_fall_risk": {"label": "screen_fall_risk", "support": 96, "predicted_pos": 64, "f1": 0.4875, "pr_auc": 0.4287}, "screen_substance_use": {"label": "screen_substance_use", "support": 347, "predicted_pos": 282, "f1": 0.5246, "pr_auc": 0.5533}, "lab_lipid_panel": {"label": "lab_lipid_panel", "support": 997, "predicted_pos": 2439, "f1": 0.4144, "pr_auc": 0.5556}, "img_bone_density": {"label": "img_bone_density", "support": 20, "predicted_pos": 6, "f1": 0.4615, "pr_auc": 0.5703}, "exam_spirometry": {"label": "exam_spirometry", "support": 99, "predicted_pos": 146, "f1": 0.6612, "pr_auc": 0.6393}, "lab_urinalysis": {"label": "lab_urinalysis", "support": 343, "predicted_pos": 389, "f1": 0.5328, "pr_auc": 0.6521}, "screen_depression": {"label": "screen_depression", "support": 481, "predicted_pos": 472, "f1": 0.6485, "pr_auc": 0.6926}, "lab_hba1c": {"label": "lab_hba1c", "support": 896, "predicted_pos": 2532, "f1": 0.4615, "pr_auc": 0.6959}, "lab_bmp": {"label": "lab_bmp", "support": 1596, "predicted_pos": 3484, "f1": 0.5795, "pr_auc": 0.7267}, "lab_throat_culture": {"label": "lab_throat_culture", "support": 57, "predicted_pos": 54, "f1": 0.6667, "pr_auc": 0.7973}, "img_fetal_ultrasound": {"label": "img_fetal_ultrasound", "support": 89, "predicted_pos": 70, "f1": 0.7799, "pr_auc": 0.8171}, "lab_prenatal_panel": {"label": "lab_prenatal_panel", "support": 145, "predicted_pos": 85, "f1": 0.6348, "pr_auc": 0.8239}, "lab_hepatic_panel": {"label": "lab_hepatic_panel", "support": 698, "predicted_pos": 815, "f1": 0.7217, "pr_auc": 0.8373}, "lab_cbc": {"label": "lab_cbc", "support": 721, "predicted_pos": 647, "f1": 0.8187, "pr_auc": 0.8883}, "exam_cervical_cytology": {"label": "exam_cervical_cytology", "support": 38, "predicted_pos": 40, "f1": 0.8462, "pr_auc": 0.9184}, "lab_sti_hiv_panel": {"label": "lab_sti_hiv_panel", "support": 38, "predicted_pos": 40, "f1": 0.8462, "pr_auc": 0.9184}, "lab_tb_screening": {"label": "lab_tb_screening", "support": 38, "predicted_pos": 40, "f1": 0.8462, "pr_auc": 0.9184}, "lab_urine_culture": {"label": "lab_urine_culture", "support": 38, "predicted_pos": 40, "f1": 0.8462, "pr_auc": 0.9184}, "img_extremity_xray": {"label": "img_extremity_xray", "support": 55, "predicted_pos": 50, "f1": 0.9333, "pr_auc": 0.9522}, "img_echocardiogram": {"label": "img_echocardiogram", "support": 91, "predicted_pos": 83, "f1": 0.931, "pr_auc": 0.9653}, "lab_pregnancy_test": {"label": "lab_pregnancy_test", "support": 53, "predicted_pos": 55, "f1": 0.9259, "pr_auc": 0.9706}, "img_chest_xray": {"label": "img_chest_xray", "support": 213, "predicted_pos": 196, "f1": 0.9584, "pr_auc": 0.9776}, "exam_colonoscopy": {"label": "exam_colonoscopy", "support": 112, "predicted_pos": 118, "f1": 0.9304, "pr_auc": 0.9856}, "lab_ferritin": {"label": "lab_ferritin", "support": 142, "predicted_pos": 141, "f1": 0.9682, "pr_auc": 0.9933}, "lab_troponin": {"label": "lab_troponin", "support": 142, "predicted_pos": 141, "f1": 0.9682, "pr_auc": 0.9933}, "exam_obstetric": {"label": "exam_obstetric", "support": 330, "predicted_pos": 339, "f1": 0.9716, "pr_auc": 0.9954}, "lab_coagulation": {"label": "lab_coagulation", "support": 129, "predicted_pos": 128, "f1": 0.9883, "pr_auc": 0.9976}, "lab_creatine_kinase": {"label": "lab_creatine_kinase", "support": 129, "predicted_pos": 128, "f1": 0.9883, "pr_auc": 0.9976}, "lab_d_dimer": {"label": "lab_d_dimer", "support": 129, "predicted_pos": 128, "f1": 0.9883, "pr_auc": 0.9976}, "lab_inflammatory": {"label": "lab_inflammatory", "support": 129, "predicted_pos": 128, "f1": 0.9883, "pr_auc": 0.9976}, "lab_ldh": {"label": "lab_ldh", "support": 129, "predicted_pos": 128, "f1": 0.9883, "pr_auc": 0.9976}, "lab_procalcitonin": {"label": "lab_procalcitonin", "support": 129, "predicted_pos": 128, "f1": 0.9883, "pr_auc": 0.9976}, "img_thoracic_ultrasound": {"label": "img_thoracic_ultrasound", "support": 80, "predicted_pos": 83, "f1": 0.9693, "pr_auc": 0.9986}, "exam_hearing": {"label": "exam_hearing", "support": 117, "predicted_pos": 109, "f1": 0.9558, "pr_auc": 0.9993}, "img_chest_ct": {"label": "img_chest_ct", "support": 118, "predicted_pos": 115, "f1": 0.9871, "pr_auc": 1.0}, "img_mammography": {"label": "img_mammography", "support": 19, "predicted_pos": 19, "f1": 1.0, "pr_auc": 1.0}}, "slm_zeroshot_lfm25_230m": {"img_bone_density": {"label": "img_bone_density", "support": 20, "predicted_pos": 10708, "f1": 0.0021, "pr_auc": 0.0009}, "img_mammography": {"label": "img_mammography", "support": 19, "predicted_pos": 7785, "f1": 0.0023, "pr_auc": 0.001}, "exam_cervical_cytology": {"label": "exam_cervical_cytology", "support": 38, "predicted_pos": 4294, "f1": 0.0042, "pr_auc": 0.0023}, "img_chest_ct": {"label": "img_chest_ct", "support": 118, "predicted_pos": 852, "f1": 0.0, "pr_auc": 0.0031}, "img_thoracic_ultrasound": {"label": "img_thoracic_ultrasound", "support": 80, "predicted_pos": 48, "f1": 0.0, "pr_auc": 0.0032}, "lab_d_dimer": {"label": "lab_d_dimer", "support": 129, "predicted_pos": 3, "f1": 0.0, "pr_auc": 0.0033}, "lab_creatine_kinase": {"label": "lab_creatine_kinase", "support": 129, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0034}, "img_extremity_xray": {"label": "img_extremity_xray", "support": 55, "predicted_pos": 219, "f1": 0.0219, "pr_auc": 0.0037}, "lab_procalcitonin": {"label": "lab_procalcitonin", "support": 129, "predicted_pos": 1, "f1": 0.0, "pr_auc": 0.0038}, "lab_ldh": {"label": "lab_ldh", "support": 129, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0045}, "lab_troponin": {"label": "lab_troponin", "support": 142, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0045}, "lab_throat_culture": {"label": "lab_throat_culture", "support": 57, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0046}, "lab_sti_hiv_panel": {"label": "lab_sti_hiv_panel", "support": 38, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0048}, "exam_spirometry": {"label": "exam_spirometry", "support": 99, "predicted_pos": 1421, "f1": 0.0118, "pr_auc": 0.0048}, "screen_fall_risk": {"label": "screen_fall_risk", "support": 96, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0049}, "exam_colonoscopy": {"label": "exam_colonoscopy", "support": 112, "predicted_pos": 9124, "f1": 0.0132, "pr_auc": 0.0058}, "img_echocardiogram": {"label": "img_echocardiogram", "support": 91, "predicted_pos": 213, "f1": 0.0, "pr_auc": 0.0062}, "lab_tb_screening": {"label": "lab_tb_screening", "support": 38, "predicted_pos": 12722, "f1": 0.0053, "pr_auc": 0.0062}, "img_chest_xray": {"label": "img_chest_xray", "support": 213, "predicted_pos": 14850, "f1": 0.019, "pr_auc": 0.0078}, "exam_hearing": {"label": "exam_hearing", "support": 117, "predicted_pos": 1005, "f1": 0.0, "pr_auc": 0.0082}, "lab_prenatal_panel": {"label": "lab_prenatal_panel", "support": 145, "predicted_pos": 25, "f1": 0.0, "pr_auc": 0.0088}, "lab_pregnancy_test": {"label": "lab_pregnancy_test", "support": 53, "predicted_pos": 393, "f1": 0.0179, "pr_auc": 0.0107}, "lab_coagulation": {"label": "lab_coagulation", "support": 129, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0192}, "screen_social_safety": {"label": "screen_social_safety", "support": 140, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0221}, "lab_urinalysis": {"label": "lab_urinalysis", "support": 343, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0232}, "lab_ferritin": {"label": "lab_ferritin", "support": 142, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0235}, "screen_anxiety": {"label": "screen_anxiety", "support": 279, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0245}, "lab_urine_culture": {"label": "lab_urine_culture", "support": 38, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0274}, "screen_substance_use": {"label": "screen_substance_use", "support": 347, "predicted_pos": 3, "f1": 0.0, "pr_auc": 0.0295}, "exam_obstetric": {"label": "exam_obstetric", "support": 330, "predicted_pos": 2794, "f1": 0.0659, "pr_auc": 0.0347}, "screen_depression": {"label": "screen_depression", "support": 481, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0376}, "img_fetal_ultrasound": {"label": "img_fetal_ultrasound", "support": 89, "predicted_pos": 6861, "f1": 0.0178, "pr_auc": 0.0418}, "lab_cbc": {"label": "lab_cbc", "support": 721, "predicted_pos": 353, "f1": 0.0633, "pr_auc": 0.0418}, "lab_bmp": {"label": "lab_bmp", "support": 1596, "predicted_pos": 10107, "f1": 0.1008, "pr_auc": 0.0564}, "lab_hba1c": {"label": "lab_hba1c", "support": 896, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0593}, "lab_hepatic_panel": {"label": "lab_hepatic_panel", "support": 698, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0596}, "lab_lipid_panel": {"label": "lab_lipid_panel", "support": 997, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0623}, "lab_inflammatory": {"label": "lab_inflammatory", "support": 129, "predicted_pos": 4, "f1": 0.0, "pr_auc": 0.0745}}}, "full": {"tabular_logreg": {"screen_social_safety": {"label": "screen_social_safety", "support": 346, "predicted_pos": 2, "f1": 0.0, "pr_auc": 0.2116}, "screen_anxiety": {"label": "screen_anxiety", "support": 618, "predicted_pos": 503, "f1": 0.3426, "pr_auc": 0.3227}, "screen_fall_risk": {"label": "screen_fall_risk", "support": 164, "predicted_pos": 162, "f1": 0.5153, "pr_auc": 0.4638}, "screen_substance_use": {"label": "screen_substance_use", "support": 822, "predicted_pos": 764, "f1": 0.5057, "pr_auc": 0.4645}, "screen_depression": {"label": "screen_depression", "support": 1229, "predicted_pos": 1173, "f1": 0.6461, "pr_auc": 0.7016}, "lab_throat_culture": {"label": "lab_throat_culture", "support": 148, "predicted_pos": 186, "f1": 0.6707, "pr_auc": 0.7365}, "lab_cbc": {"label": "lab_cbc", "support": 1921, "predicted_pos": 1244, "f1": 0.7147, "pr_auc": 0.7649}, "lab_prenatal_panel": {"label": "lab_prenatal_panel", "support": 527, "predicted_pos": 820, "f1": 0.6518, "pr_auc": 0.7692}, "img_bone_density": {"label": "img_bone_density", "support": 45, "predicted_pos": 39, "f1": 0.6905, "pr_auc": 0.7721}, "lab_lipid_panel": {"label": "lab_lipid_panel", "support": 2204, "predicted_pos": 1683, "f1": 0.6771, "pr_auc": 0.773}, "lab_urinalysis": {"label": "lab_urinalysis", "support": 570, "predicted_pos": 566, "f1": 0.7588, "pr_auc": 0.7793}, "lab_hba1c": {"label": "lab_hba1c", "support": 2011, "predicted_pos": 1125, "f1": 0.6384, "pr_auc": 0.8008}, "exam_spirometry": {"label": "exam_spirometry", "support": 272, "predicted_pos": 315, "f1": 0.7632, "pr_auc": 0.8277}, "img_fetal_ultrasound": {"label": "img_fetal_ultrasound", "support": 339, "predicted_pos": 271, "f1": 0.7902, "pr_auc": 0.8431}, "lab_bmp": {"label": "lab_bmp", "support": 3381, "predicted_pos": 3233, "f1": 0.7777, "pr_auc": 0.8717}, "exam_cervical_cytology": {"label": "exam_cervical_cytology", "support": 137, "predicted_pos": 184, "f1": 0.7788, "pr_auc": 0.8759}, "lab_sti_hiv_panel": {"label": "lab_sti_hiv_panel", "support": 137, "predicted_pos": 184, "f1": 0.7788, "pr_auc": 0.8759}, "lab_tb_screening": {"label": "lab_tb_screening", "support": 137, "predicted_pos": 184, "f1": 0.7788, "pr_auc": 0.8759}, "lab_urine_culture": {"label": "lab_urine_culture", "support": 137, "predicted_pos": 184, "f1": 0.7788, "pr_auc": 0.8759}, "lab_hepatic_panel": {"label": "lab_hepatic_panel", "support": 1324, "predicted_pos": 1193, "f1": 0.8367, "pr_auc": 0.9378}, "exam_hearing": {"label": "exam_hearing", "support": 219, "predicted_pos": 216, "f1": 0.9517, "pr_auc": 0.9651}, "img_chest_ct": {"label": "img_chest_ct", "support": 219, "predicted_pos": 219, "f1": 0.9452, "pr_auc": 0.971}, "lab_pregnancy_test": {"label": "lab_pregnancy_test", "support": 207, "predicted_pos": 207, "f1": 0.9227, "pr_auc": 0.9822}, "exam_colonoscopy": {"label": "exam_colonoscopy", "support": 255, "predicted_pos": 288, "f1": 0.9245, "pr_auc": 0.9876}, "img_echocardiogram": {"label": "img_echocardiogram", "support": 261, "predicted_pos": 267, "f1": 0.9508, "pr_auc": 0.9877}, "lab_coagulation": {"label": "lab_coagulation", "support": 397, "predicted_pos": 385, "f1": 0.9591, "pr_auc": 0.9883}, "lab_creatine_kinase": {"label": "lab_creatine_kinase", "support": 397, "predicted_pos": 385, "f1": 0.9591, "pr_auc": 0.9883}, "lab_d_dimer": {"label": "lab_d_dimer", "support": 397, "predicted_pos": 385, "f1": 0.9591, "pr_auc": 0.9883}, "lab_inflammatory": {"label": "lab_inflammatory", "support": 397, "predicted_pos": 385, "f1": 0.9591, "pr_auc": 0.9883}, "lab_ldh": {"label": "lab_ldh", "support": 397, "predicted_pos": 385, "f1": 0.9591, "pr_auc": 0.9883}, "lab_procalcitonin": {"label": "lab_procalcitonin", "support": 397, "predicted_pos": 385, "f1": 0.9591, "pr_auc": 0.9883}, "lab_ferritin": {"label": "lab_ferritin", "support": 410, "predicted_pos": 394, "f1": 0.9627, "pr_auc": 0.9887}, "lab_troponin": {"label": "lab_troponin", "support": 410, "predicted_pos": 394, "f1": 0.9627, "pr_auc": 0.9887}, "img_extremity_xray": {"label": "img_extremity_xray", "support": 119, "predicted_pos": 117, "f1": 0.9576, "pr_auc": 0.9921}, "img_mammography": {"label": "img_mammography", "support": 45, "predicted_pos": 42, "f1": 0.9655, "pr_auc": 0.9946}, "img_chest_xray": {"label": "img_chest_xray", "support": 603, "predicted_pos": 593, "f1": 0.9799, "pr_auc": 0.9965}, "exam_obstetric": {"label": "exam_obstetric", "support": 1187, "predicted_pos": 1243, "f1": 0.9695, "pr_auc": 0.9968}, "img_thoracic_ultrasound": {"label": "img_thoracic_ultrasound", "support": 246, "predicted_pos": 233, "f1": 0.9729, "pr_auc": 0.9989}}, "tabular_lightgbm": {"screen_social_safety": {"label": "screen_social_safety", "support": 346, "predicted_pos": 7, "f1": 0.0113, "pr_auc": 0.209}, "screen_anxiety": {"label": "screen_anxiety", "support": 618, "predicted_pos": 817, "f1": 0.453, "pr_auc": 0.3845}, "screen_fall_risk": {"label": "screen_fall_risk", "support": 164, "predicted_pos": 256, "f1": 0.5762, "pr_auc": 0.506}, "screen_substance_use": {"label": "screen_substance_use", "support": 822, "predicted_pos": 773, "f1": 0.5442, "pr_auc": 0.5347}, "img_bone_density": {"label": "img_bone_density", "support": 45, "predicted_pos": 54, "f1": 0.6869, "pr_auc": 0.7096}, "screen_depression": {"label": "screen_depression", "support": 1229, "predicted_pos": 1213, "f1": 0.7158, "pr_auc": 0.7812}, "lab_prenatal_panel": {"label": "lab_prenatal_panel", "support": 527, "predicted_pos": 893, "f1": 0.7085, "pr_auc": 0.8076}, "lab_throat_culture": {"label": "lab_throat_culture", "support": 148, "predicted_pos": 149, "f1": 0.7407, "pr_auc": 0.8184}, "exam_cervical_cytology": {"label": "exam_cervical_cytology", "support": 137, "predicted_pos": 171, "f1": 0.7792, "pr_auc": 0.8591}, "lab_sti_hiv_panel": {"label": "lab_sti_hiv_panel", "support": 137, "predicted_pos": 171, "f1": 0.7792, "pr_auc": 0.8591}, "lab_tb_screening": {"label": "lab_tb_screening", "support": 137, "predicted_pos": 171, "f1": 0.7792, "pr_auc": 0.8591}, "lab_urine_culture": {"label": "lab_urine_culture", "support": 137, "predicted_pos": 171, "f1": 0.7792, "pr_auc": 0.8591}, "exam_hearing": {"label": "exam_hearing", "support": 219, "predicted_pos": 219, "f1": 0.9224, "pr_auc": 0.8653}, "img_fetal_ultrasound": {"label": "img_fetal_ultrasound", "support": 339, "predicted_pos": 258, "f1": 0.8141, "pr_auc": 0.8662}, "lab_lipid_panel": {"label": "lab_lipid_panel", "support": 2204, "predicted_pos": 1462, "f1": 0.7245, "pr_auc": 0.8689}, "exam_spirometry": {"label": "exam_spirometry", "support": 272, "predicted_pos": 327, "f1": 0.8013, "pr_auc": 0.8796}, "lab_urinalysis": {"label": "lab_urinalysis", "support": 570, "predicted_pos": 642, "f1": 0.7789, "pr_auc": 0.8803}, "lab_hba1c": {"label": "lab_hba1c", "support": 2011, "predicted_pos": 1710, "f1": 0.8299, "pr_auc": 0.911}, "lab_cbc": {"label": "lab_cbc", "support": 1921, "predicted_pos": 1876, "f1": 0.857, "pr_auc": 0.9281}, "img_chest_ct": {"label": "img_chest_ct", "support": 219, "predicted_pos": 236, "f1": 0.9626, "pr_auc": 0.9474}, "lab_bmp": {"label": "lab_bmp", "support": 3381, "predicted_pos": 3092, "f1": 0.8732, "pr_auc": 0.9484}, "img_mammography": {"label": "img_mammography", "support": 45, "predicted_pos": 54, "f1": 0.9091, "pr_auc": 0.9583}, "lab_hepatic_panel": {"label": "lab_hepatic_panel", "support": 1324, "predicted_pos": 1546, "f1": 0.9017, "pr_auc": 0.9764}, "lab_pregnancy_test": {"label": "lab_pregnancy_test", "support": 207, "predicted_pos": 210, "f1": 0.9496, "pr_auc": 0.9806}, "img_extremity_xray": {"label": "img_extremity_xray", "support": 119, "predicted_pos": 118, "f1": 0.9705, "pr_auc": 0.9922}, "lab_ferritin": {"label": "lab_ferritin", "support": 410, "predicted_pos": 404, "f1": 0.9828, "pr_auc": 0.995}, "lab_troponin": {"label": "lab_troponin", "support": 410, "predicted_pos": 404, "f1": 0.9828, "pr_auc": 0.995}, "img_echocardiogram": {"label": "img_echocardiogram", "support": 261, "predicted_pos": 274, "f1": 0.9495, "pr_auc": 0.9951}, "lab_coagulation": {"label": "lab_coagulation", "support": 397, "predicted_pos": 396, "f1": 0.9887, "pr_auc": 0.9955}, "lab_creatine_kinase": {"label": "lab_creatine_kinase", "support": 397, "predicted_pos": 396, "f1": 0.9887, "pr_auc": 0.9955}, "lab_d_dimer": {"label": "lab_d_dimer", "support": 397, "predicted_pos": 396, "f1": 0.9887, "pr_auc": 0.9955}, "lab_inflammatory": {"label": "lab_inflammatory", "support": 397, "predicted_pos": 396, "f1": 0.9887, "pr_auc": 0.9955}, "lab_ldh": {"label": "lab_ldh", "support": 397, "predicted_pos": 396, "f1": 0.9887, "pr_auc": 0.9955}, "lab_procalcitonin": {"label": "lab_procalcitonin", "support": 397, "predicted_pos": 396, "f1": 0.9887, "pr_auc": 0.9955}, "exam_obstetric": {"label": "exam_obstetric", "support": 1187, "predicted_pos": 1246, "f1": 0.9758, "pr_auc": 0.9966}, "exam_colonoscopy": {"label": "exam_colonoscopy", "support": 255, "predicted_pos": 262, "f1": 0.971, "pr_auc": 0.9972}, "img_thoracic_ultrasound": {"label": "img_thoracic_ultrasound", "support": 246, "predicted_pos": 235, "f1": 0.9771, "pr_auc": 0.9976}, "img_chest_xray": {"label": "img_chest_xray", "support": 603, "predicted_pos": 600, "f1": 0.9909, "pr_auc": 0.9988}}, "nlp_tfidf_logreg": {"img_bone_density": {"label": "img_bone_density", "support": 45, "predicted_pos": 0, "f1": 0.0, "pr_auc": 0.0423}, "screen_fall_risk": {"label": "screen_fall_risk", "support": 164, "predicted_pos": 1, "f1": 0.0, "pr_auc": 0.0894}, "screen_social_safety": {"label": "screen_social_safety", "support": 346, "predicted_pos": 2, "f1": 0.0, "pr_auc": 0.1915}, "screen_anxiety": {"label": "screen_anxiety", "support": 618, "predicted_pos": 748, "f1": 0.3719, "pr_auc": 0.3099}, "screen_substance_use": {"label": "screen_substance_use", "support": 822, "predicted_pos": 751, "f1": 0.4565, "pr_auc": 0.4313}, "lab_throat_culture": {"label": "lab_throat_culture", "support": 148, "predicted_pos": 262, "f1": 0.6146, "pr_auc": 0.5909}, "screen_depression": {"label": "screen_depression", "support": 1229, "predicted_pos": 1361, "f1": 0.5676, "pr_auc": 0.6267}, "exam_spirometry": {"label": "exam_spirometry", "support": 272, "predicted_pos": 310, "f1": 0.6323, "pr_auc": 0.6777}, "lab_prenatal_panel": {"label": "lab_prenatal_panel", "support": 527, "predicted_pos": 952, "f1": 0.6234, "pr_auc": 0.6856}, "exam_cervical_cytology": {"label": "exam_cervical_cytology", "support": 137, "predicted_pos": 210, "f1": 0.7205, "pr_auc": 0.7642}, "lab_sti_hiv_panel": {"label": "lab_sti_hiv_panel", "support": 137, "predicted_pos": 210, "f1": 0.7205, "pr_auc": 0.7642}, "lab_tb_screening": {"label": "lab_tb_screening", "support": 137, "predicted_pos": 210, "f1": 0.7205, "pr_auc": 0.7642}, "lab_urine_culture": {"label": "lab_urine_culture", "support": 137, "predicted_pos": 210, "f1": 0.7205, "pr_auc": 0.7642}, "lab_urinalysis": {"label": "lab_urinalysis", "support": 570, "predicted_pos": 532, "f1": 0.7477, "pr_auc": 0.7816}, "img_fetal_ultrasound": {"label": "img_fetal_ultrasound", "support": 339, "predicted_pos": 273, "f1": 0.7124, "pr_auc": 0.7886}, "lab_hba1c": {"label": "lab_hba1c", "support": 2011, "predicted_pos": 1324, "f1": 0.6663, "pr_auc": 0.789}, "lab_lipid_panel": {"label": "lab_lipid_panel", "support": 2204, "predicted_pos": 1206, "f1": 0.624, "pr_auc": 0.81}, "lab_cbc": {"label": "lab_cbc", "support": 1921, "predicted_pos": 1587, "f1": 0.7503, "pr_auc": 0.8222}, "exam_colonoscopy": {"label": "exam_colonoscopy", "support": 255, "predicted_pos": 302, "f1": 0.8223, "pr_auc": 0.8644}, "lab_pregnancy_test": {"label": "lab_pregnancy_test", "support": 207, "predicted_pos": 261, "f1": 0.812, "pr_auc": 0.8672}, "lab_bmp": {"label": "lab_bmp", "support": 3381, "predicted_pos": 3321, "f1": 0.7825, "pr_auc": 0.8686}, "img_extremity_xray": {"label": "img_extremity_xray", "support": 119, "predicted_pos": 130, "f1": 0.8434, "pr_auc": 0.9148}, "lab_hepatic_panel": {"label": "lab_hepatic_panel", "support": 1324, "predicted_pos": 1484, "f1": 0.8469, "pr_auc": 0.9184}, "img_echocardiogram": {"label": "img_echocardiogram", "support": 261, "predicted_pos": 231, "f1": 0.8537, "pr_auc": 0.9373}, "img_mammography": {"label": "img_mammography", "support": 45, "predicted_pos": 42, "f1": 0.8506, "pr_auc": 0.9431}, "img_thoracic_ultrasound": {"label": "img_thoracic_ultrasound", "support": 246, "predicted_pos": 246, "f1": 0.8699, "pr_auc": 0.9453}, "lab_ferritin": {"label": "lab_ferritin", "support": 410, "predicted_pos": 385, "f1": 0.9434, "pr_auc": 0.9535}, "lab_troponin": {"label": "lab_troponin", "support": 410, "predicted_pos": 385, "f1": 0.9434, "pr_auc": 0.9535}, "lab_coagulation": {"label": "lab_coagulation", "support": 397, "predicted_pos": 387, "f1": 0.9464, "pr_auc": 0.9615}, "lab_creatine_kinase": {"label": "lab_creatine_kinase", "support": 397, "predicted_pos": 387, "f1": 0.9464, "pr_auc": 0.9615}, "lab_d_dimer": {"label": "lab_d_dimer", "support": 397, "predicted_pos": 387, "f1": 0.9464, "pr_auc": 0.9615}, "lab_inflammatory": {"label": "lab_inflammatory", "support": 397, "predicted_pos": 387, "f1": 0.9464, "pr_auc": 0.9615}, "lab_ldh": {"label": "lab_ldh", "support": 397, "predicted_pos": 387, "f1": 0.9464, "pr_auc": 0.9615}, "lab_procalcitonin": {"label": "lab_procalcitonin", "support": 397, "predicted_pos": 387, "f1": 0.9464, "pr_auc": 0.9615}, "img_chest_ct": {"label": "img_chest_ct", "support": 219, "predicted_pos": 194, "f1": 0.9007, "pr_auc": 0.9675}, "exam_hearing": {"label": "exam_hearing", "support": 219, "predicted_pos": 196, "f1": 0.8964, "pr_auc": 0.9727}, "img_chest_xray": {"label": "img_chest_xray", "support": 603, "predicted_pos": 581, "f1": 0.9375, "pr_auc": 0.9803}, "exam_obstetric": {"label": "exam_obstetric", "support": 1187, "predicted_pos": 1252, "f1": 0.9364, "pr_auc": 0.9879}}, "hybrid_logreg": {"screen_social_safety": {"label": "screen_social_safety", "support": 346, "predicted_pos": 5, "f1": 0.0, "pr_auc": 0.2086}, "screen_anxiety": {"label": "screen_anxiety", "support": 618, "predicted_pos": 562, "f1": 0.3729, "pr_auc": 0.3581}, "screen_fall_risk": {"label": "screen_fall_risk", "support": 164, "predicted_pos": 187, "f1": 0.547, "pr_auc": 0.4973}, "screen_substance_use": {"label": "screen_substance_use", "support": 822, "predicted_pos": 790, "f1": 0.5236, "pr_auc": 0.5087}, "screen_depression": {"label": "screen_depression", "support": 1229, "predicted_pos": 1315, "f1": 0.6737, "pr_auc": 0.7266}, "lab_throat_culture": {"label": "lab_throat_culture", "support": 148, "predicted_pos": 180, "f1": 0.6524, "pr_auc": 0.7324}, "lab_prenatal_panel": {"label": "lab_prenatal_panel", "support": 527, "predicted_pos": 884, "f1": 0.6534, "pr_auc": 0.7789}, "img_bone_density": {"label": "img_bone_density", "support": 45, "predicted_pos": 46, "f1": 0.7253, "pr_auc": 0.7837}, "lab_urinalysis": {"label": "lab_urinalysis", "support": 570, "predicted_pos": 548, "f1": 0.7728, "pr_auc": 0.7925}, "lab_hba1c": {"label": "lab_hba1c", "support": 2011, "predicted_pos": 1246, "f1": 0.6994, "pr_auc": 0.8421}, "exam_spirometry": {"label": "exam_spirometry", "support": 272, "predicted_pos": 322, "f1": 0.7677, "pr_auc": 0.8426}, "lab_lipid_panel": {"label": "lab_lipid_panel", "support": 2204, "predicted_pos": 1288, "f1": 0.6707, "pr_auc": 0.8465}, "img_fetal_ultrasound": {"label": "img_fetal_ultrasound", "support": 339, "predicted_pos": 254, "f1": 0.8128, "pr_auc": 0.8474}, "exam_cervical_cytology": {"label": "exam_cervical_cytology", "support": 137, "predicted_pos": 162, "f1": 0.7893, "pr_auc": 0.8636}, "lab_sti_hiv_panel": {"label": "lab_sti_hiv_panel", "support": 137, "predicted_pos": 162, "f1": 0.7893, "pr_auc": 0.8636}, "lab_tb_screening": {"label": "lab_tb_screening", "support": 137, "predicted_pos": 162, "f1": 0.7893, "pr_auc": 0.8636}, "lab_urine_culture": {"label": "lab_urine_culture", "support": 137, "predicted_pos": 162, "f1": 0.7893, "pr_auc": 0.8636}, "lab_cbc": {"label": "lab_cbc", "support": 1921, "predicted_pos": 1712, "f1": 0.8032, "pr_auc": 0.8752}, "lab_bmp": {"label": "lab_bmp", "support": 3381, "predicted_pos": 3448, "f1": 0.8133, "pr_auc": 0.9024}, "lab_hepatic_panel": {"label": "lab_hepatic_panel", "support": 1324, "predicted_pos": 1138, "f1": 0.8335, "pr_auc": 0.945}, "img_chest_ct": {"label": "img_chest_ct", "support": 219, "predicted_pos": 214, "f1": 0.9469, "pr_auc": 0.9603}, "exam_hearing": {"label": "exam_hearing", "support": 219, "predicted_pos": 214, "f1": 0.9469, "pr_auc": 0.9656}, "img_mammography": {"label": "img_mammography", "support": 45, "predicted_pos": 41, "f1": 0.9535, "pr_auc": 0.9677}, "lab_pregnancy_test": {"label": "lab_pregnancy_test", "support": 207, "predicted_pos": 201, "f1": 0.9167, "pr_auc": 0.982}, "img_echocardiogram": {"label": "img_echocardiogram", "support": 261, "predicted_pos": 239, "f1": 0.932, "pr_auc": 0.9841}, "lab_ferritin": {"label": "lab_ferritin", "support": 410, "predicted_pos": 393, "f1": 0.9614, "pr_auc": 0.9867}, "lab_troponin": {"label": "lab_troponin", "support": 410, "predicted_pos": 393, "f1": 0.9614, "pr_auc": 0.9867}, "exam_colonoscopy": {"label": "exam_colonoscopy", "support": 255, "predicted_pos": 265, "f1": 0.9423, "pr_auc": 0.9874}, "lab_coagulation": {"label": "lab_coagulation", "support": 397, "predicted_pos": 402, "f1": 0.9687, "pr_auc": 0.9912}, "lab_creatine_kinase": {"label": "lab_creatine_kinase", "support": 397, "predicted_pos": 402, "f1": 0.9687, "pr_auc": 0.9912}, "lab_d_dimer": {"label": "lab_d_dimer", "support": 397, "predicted_pos": 402, "f1": 0.9687, "pr_auc": 0.9912}, "lab_inflammatory": {"label": "lab_inflammatory", "support": 397, "predicted_pos": 402, "f1": 0.9687, "pr_auc": 0.9912}, "lab_ldh": {"label": "lab_ldh", "support": 397, "predicted_pos": 402, "f1": 0.9687, "pr_auc": 0.9912}, "lab_procalcitonin": {"label": "lab_procalcitonin", "support": 397, "predicted_pos": 402, "f1": 0.9687, "pr_auc": 0.9912}, "img_extremity_xray": {"label": "img_extremity_xray", "support": 119, "predicted_pos": 132, "f1": 0.9243, "pr_auc": 0.9947}, "img_chest_xray": {"label": "img_chest_xray", "support": 603, "predicted_pos": 602, "f1": 0.9726, "pr_auc": 0.9956}, "exam_obstetric": {"label": "exam_obstetric", "support": 1187, "predicted_pos": 1231, "f1": 0.9719, "pr_auc": 0.9965}, "img_thoracic_ultrasound": {"label": "img_thoracic_ultrasound", "support": 246, "predicted_pos": 234, "f1": 0.9708, "pr_auc": 0.9989}}, "blend_prob_avg": {"screen_social_safety": {"label": "screen_social_safety", "support": 346, "predicted_pos": 1, "f1": 0.0, "pr_auc": 0.213}, "screen_anxiety": {"label": "screen_anxiety", "support": 618, "predicted_pos": 548, "f1": 0.3842, "pr_auc": 0.3657}, "screen_substance_use": {"label": "screen_substance_use", "support": 822, "predicted_pos": 927, "f1": 0.558, "pr_auc": 0.5158}, "screen_fall_risk": {"label": "screen_fall_risk", "support": 164, "predicted_pos": 202, "f1": 0.5683, "pr_auc": 0.5208}, "screen_depression": {"label": "screen_depression", "support": 1229, "predicted_pos": 1379, "f1": 0.681, "pr_auc": 0.7483}, "lab_prenatal_panel": {"label": "lab_prenatal_panel", "support": 527, "predicted_pos": 626, "f1": 0.6834, "pr_auc": 0.8022}, "img_bone_density": {"label": "img_bone_density", "support": 45, "predicted_pos": 42, "f1": 0.7816, "pr_auc": 0.8098}, "lab_throat_culture": {"label": "lab_throat_culture", "support": 148, "predicted_pos": 196, "f1": 0.7442, "pr_auc": 0.8201}, "lab_urinalysis": {"label": "lab_urinalysis", "support": 570, "predicted_pos": 543, "f1": 0.7907, "pr_auc": 0.8463}, "img_fetal_ultrasound": {"label": "img_fetal_ultrasound", "support": 339, "predicted_pos": 266, "f1": 0.8165, "pr_auc": 0.8516}, "lab_lipid_panel": {"label": "lab_lipid_panel", "support": 2204, "predicted_pos": 1704, "f1": 0.74, "pr_auc": 0.8619}, "exam_spirometry": {"label": "exam_spirometry", "support": 272, "predicted_pos": 333, "f1": 0.7901, "pr_auc": 0.8682}, "lab_hba1c": {"label": "lab_hba1c", "support": 2011, "predicted_pos": 1428, "f1": 0.7537, "pr_auc": 0.8845}, "exam_cervical_cytology": {"label": "exam_cervical_cytology", "support": 137, "predicted_pos": 161, "f1": 0.8121, "pr_auc": 0.8909}, "lab_sti_hiv_panel": {"label": "lab_sti_hiv_panel", "support": 137, "predicted_pos": 161, "f1": 0.8121, "pr_auc": 0.8909}, "lab_tb_screening": {"label": "lab_tb_screening", "support": 137, "predicted_pos": 161, "f1": 0.8121, "pr_auc": 0.8909}, "lab_urine_culture": {"label": "lab_urine_culture", "support": 137, "predicted_pos": 161, "f1": 0.8121, "pr_auc": 0.8909}, "lab_cbc": {"label": "lab_cbc", "support": 1921, "predicted_pos": 1670, "f1": 0.831, "pr_auc": 0.9007}, "lab_bmp": {"label": "lab_bmp", "support": 3381, "predicted_pos": 3128, "f1": 0.833, "pr_auc": 0.9266}, "lab_hepatic_panel": {"label": "lab_hepatic_panel", "support": 1324, "predicted_pos": 1390, "f1": 0.8924, "pr_auc": 0.9608}, "lab_pregnancy_test": {"label": "lab_pregnancy_test", "support": 207, "predicted_pos": 217, "f1": 0.9481, "pr_auc": 0.9866}, "lab_ferritin": {"label": "lab_ferritin", "support": 410, "predicted_pos": 415, "f1": 0.9794, "pr_auc": 0.9888}, "lab_troponin": {"label": "lab_troponin", "support": 410, "predicted_pos": 415, "f1": 0.9794, "pr_auc": 0.9888}, "exam_colonoscopy": {"label": "exam_colonoscopy", "support": 255, "predicted_pos": 275, "f1": 0.9585, "pr_auc": 0.9917}, "img_echocardiogram": {"label": "img_echocardiogram", "support": 261, "predicted_pos": 263, "f1": 0.9542, "pr_auc": 0.9919}, "img_extremity_xray": {"label": "img_extremity_xray", "support": 119, "predicted_pos": 121, "f1": 0.9583, "pr_auc": 0.9937}, "lab_coagulation": {"label": "lab_coagulation", "support": 397, "predicted_pos": 406, "f1": 0.9813, "pr_auc": 0.9937}, "lab_creatine_kinase": {"label": "lab_creatine_kinase", "support": 397, "predicted_pos": 406, "f1": 0.9813, "pr_auc": 0.9937}, "lab_d_dimer": {"label": "lab_d_dimer", "support": 397, "predicted_pos": 406, "f1": 0.9813, "pr_auc": 0.9937}, "lab_inflammatory": {"label": "lab_inflammatory", "support": 397, "predicted_pos": 406, "f1": 0.9813, "pr_auc": 0.9937}, "lab_ldh": {"label": "lab_ldh", "support": 397, "predicted_pos": 406, "f1": 0.9813, "pr_auc": 0.9937}, "lab_procalcitonin": {"label": "lab_procalcitonin", "support": 397, "predicted_pos": 406, "f1": 0.9813, "pr_auc": 0.9937}, "exam_hearing": {"label": "exam_hearing", "support": 219, "predicted_pos": 236, "f1": 0.9626, "pr_auc": 0.9967}, "img_chest_ct": {"label": "img_chest_ct", "support": 219, "predicted_pos": 235, "f1": 0.9648, "pr_auc": 0.9969}, "img_chest_xray": {"label": "img_chest_xray", "support": 603, "predicted_pos": 585, "f1": 0.9848, "pr_auc": 0.9971}, "exam_obstetric": {"label": "exam_obstetric", "support": 1187, "predicted_pos": 1231, "f1": 0.9752, "pr_auc": 0.9977}, "img_thoracic_ultrasound": {"label": "img_thoracic_ultrasound", "support": 246, "predicted_pos": 248, "f1": 0.9838, "pr_auc": 0.9994}, "img_mammography": {"label": "img_mammography", "support": 45, "predicted_pos": 42, "f1": 0.9655, "pr_auc": 1.0}}}}};
+
+const SHORT = {
+  lab_bmp: 'BMP', lab_cbc: 'CBC', lab_hba1c: 'HbA1c', lab_ldh: 'LDH', lab_d_dimer: 'D-dimer',
+  lab_urinalysis: 'urinalysis', lab_lipid_panel: 'lipid panel', lab_hepatic_panel: 'hepatic panel',
+  lab_coagulation: 'coagulation', lab_creatine_kinase: 'CK', lab_inflammatory: 'CRP',
+  lab_procalcitonin: 'procalcitonin', lab_ferritin: 'ferritin', lab_pregnancy_test: 'pregnancy test',
+  lab_prenatal_panel: 'prenatal panel', lab_sti_hiv_panel: 'STI/HIV', lab_tb_screening: 'TB screen',
+  lab_throat_culture: 'throat culture', lab_urine_culture: 'urine culture', lab_troponin: 'troponin',
+  img_chest_ct: 'chest CT', img_chest_xray: 'chest X-ray', img_echocardiogram: 'echo',
+  img_bone_density: 'bone density', img_extremity_xray: 'extremity X-ray', img_fetal_ultrasound: 'fetal US',
+  img_mammography: 'mammography', img_thoracic_ultrasound: 'thoracic US',
+  exam_cervical_cytology: 'cervical cytology', exam_colonoscopy: 'colonoscopy', exam_hearing: 'hearing',
+  exam_obstetric: 'obstetric', exam_spirometry: 'spirometry',
+  screen_anxiety: 'anxiety', screen_depression: 'depression', screen_fall_risk: 'fall risk',
+  screen_social_safety: 'social safety', screen_substance_use: 'substance use',
+  slm_zeroshot_lfm25_230m: 'SLM · LFM2.5-230M'
+};
+
+const MODELS = [
+  { id: 'prevalence_global', name: 'Global prevalence', tone: 'slate', kind: 'baseline',
+    desc: 'No learning: all 38 scores are the test prevalences measured on the training split.' },
+  { id: 'prevalence_by_encounter_class', name: 'Class prevalence', tone: 'slate', kind: 'baseline',
+    desc: 'One lookup table: prevalences computed separately per encounter class (ambulatory, wellness, inpatient, …).' },
+  { id: 'tabular_logreg', name: 'Tabular LogReg', tone: 'teal', kind: 'trained',
+    desc: '38 one-vs-rest logistic regressions over the 575-column tabular vector.' },
+  { id: 'tabular_lightgbm', name: 'Tabular LightGBM · best', tone: 'teal', kind: 'trained',
+    desc: '38 gradient-boosted trees, early-stopped per label on validation PR-AUC (mean 131 of 400 trees used).' },
+  { id: 'nlp_tfidf_logreg', name: 'TF-IDF LogReg', tone: 'teal', kind: 'trained',
+    desc: 'Word 1–2 gram TF-IDF of the same note text, 38 logistic regressions (C=2).' },
+  { id: 'hybrid_logreg', name: 'Hybrid LogReg', tone: 'teal', kind: 'trained',
+    desc: 'Tabular vector and TF-IDF vector concatenated, then 38 logistic regressions.' },
+  { id: 'blend_prob_avg', name: 'Blend (mean of four)', tone: 'terra', kind: 'trained',
+    desc: 'Equal-weight average of the four trained models\u2019 probability vectors.' },
+  { id: 'slm_zeroshot_lfm25_230m', name: 'SLM · LFM2.5-230M (zero-shot)', tone: 'rose', kind: 'slm',
+    desc: 'Untuned 230M base model: the note plus 38 \u201ctest:\u201d lines, one forward pass, P(yes) read at each slot.' }
+];
+
+const short = (l) => SHORT[l] || l.replace(/^(lab|img|exam|screen)_/, '').replace(/_/g, ' ');
+const family = (l) => l.split('_')[0];
+const fmt = (v, d = 3) => Number(v).toFixed(d);
+const TARGETS = new Set(DATA.example.target_labels);
+
+function chip(label, extra = '') {
+  const isTrue = TARGETS.has(label) ? ' is-true' : '';
+  return '<span class="label-chip' + isTrue + extra + '" data-family="' + family(label) +
+    '" title="' + label + '">' + short(label) + '</span>';
+}
+
+/* ---------- input ---------- */
+document.getElementById('note-text').textContent = DATA.example.clinical_text;
+
+(function renderRecord() {
+  const e = DATA.example;
+  const tag = (t) => '<span class="tag dim">' + t + '</span>';
+  const rows = [
+    ['Patient', e.age_years + ' y · ' + e.gender],
+    ['Encounter', e.encounter_class + ' · ' + e.encounter_desc],
+    ['Visit reason', e.reason_desc || '(none recorded)'],
+    ['Prior visits', String(e.prior_encounter_count)],
+    ['Days since last visit', e.days_since_last_encounter < 0 ? 'first visit' : Math.round(e.days_since_last_encounter) + ' days'],
+    ['Prior test events', String(e.n_prior_test_events)],
+    ['Active conditions', '<div class="tag-list">' + (e.prior_conditions.length ? e.prior_conditions.map(tag).join('') : '<span class="tag dim">none</span>') + '</div>'],
+    ['Active medications', '<div class="tag-list">' + (e.prior_medications.length ? e.prior_medications.slice(0, 6).map(tag).join('') : '<span class="tag dim">none</span>') + '</div>'],
+    ['Prior tests', '<div class="tag-list">' + (e.prior_tests.length ? e.prior_tests.map((t) => '<span class="tag">' + short(t) + '</span>').join('') : '<span class="tag dim">none on the chart</span>') + '</div>'],
+    ['Labels to predict', '<strong>38</strong> diagnostic tests &amp; exams']
+  ];
+  document.getElementById('record-grid').innerHTML = rows.map(([k, v]) =>
+    '<div class="record-item"><div class="record-key">' + k + '</div>' + v + '</div>').join('');
+})();
+
+/* ---------- encoding ---------- */
+document.getElementById('note-token-count').textContent = String(DATA.encoding.slm_prompt_tokens);
+document.getElementById('slm-token-count').textContent = String(DATA.encoding.slm_prompt_tokens);
+
+(function renderTokens() {
+  const box = document.getElementById('token-stream');
+  box.innerHTML = DATA.encoding.slm_prompt_token_sample.map((t) =>
+    '<span class="token">' + (t.replace(/&/g, '&amp;').replace(/</g, '&lt;') || '␣') + '</span>').join('') +
+    '<span class="token slot">… then 38 test lines</span>';
+})();
+
+(function renderBigrams() {
+  const words = DATA.example.clinical_text.split(/\s+/).filter(Boolean);
+  const grams = [];
+  for (let i = 0; i < words.length - 1 && grams.length < 10; i++) {
+    const a = words[i].replace(/[^A-Za-z0-9-]/g, ''), b = words[i + 1].replace(/[^A-Za-z0-9-]/g, '');
+    if (a.length > 2 && b.length > 2) grams.push(a + ' ' + b);
+  }
+  document.getElementById('bigrams').innerHTML = grams.map((g) =>
+    '<span class="label-chip" data-family="screen">' + g + '</span>').join('');
+})();
+
+(function renderSlots() {
+  const lines = DATA.encoding.slm_label_lines || [];
+  document.getElementById('slot-lines').innerHTML = lines.slice(0, 12).map((l) =>
+    '<span class="tag">' + l + '</span>').join('') +
+    '<span class="tag dim">… ' + Math.max(0, lines.length - 12) + ' more lines</span>';
+})();
+
+/* ---------- output ---------- */
+(function renderWall() {
+  document.getElementById('label-wall').innerHTML = DATA.labels.map((l) => chip(l)).join('');
+})();
+
+/* ---------- example tabs ---------- */
+function heatColor(f) {
+  if (f >= 0.90) return '#0e6b6b';
+  if (f >= 0.75) return '#4f9d97';
+  if (f >= 0.60) return '#a8c9b4';
+  if (f >= 0.40) return '#dcb98a';
+  return '#d9a3a0';
+}
+
+function scoreRow(label, value, threshold, max) {
+  const pct = Math.max(0, Math.min(100, (value / max) * 100));
+  const thrPct = Math.max(0, Math.min(100, (threshold / max) * 100));
+  const over = value >= threshold;
+  return '<div class="score-row">' +
+    '<div class="score-head"><span class="score-name">' + short(label) +
+    (TARGETS.has(label) ? ' <small>· in answer key</small>' : '') + '</span>' +
+    '<span class="score-nums">P(yes) <strong>' + fmt(value) + '</strong> vs threshold ' + fmt(threshold, 2) + '</span></div>' +
+    '<div class="score-track"><div class="score-fill ' + (over ? '' : 'slate') + '" style="width:' + pct + '%"></div>' +
+    '<div class="score-thr" style="left:' + thrPct + '%"></div></div></div>';
+}
+
+function heatGrid(metrics, splitLabel) {
+  const rows = metrics;
+  if (!rows) return '';
+  const cells = DATA.labels.map((l) => {
+    const m = rows[l];
+    if (!m) return '';
+    const f1 = m.f1, pr = m.pr_auc;
+    return '<div class="heat-cell' + (TARGETS.has(l) ? ' is-true' : '') + '" style="background:' + heatColor(f1) +
+      '" title="' + l + ' \u00b7 F1 ' + fmt(f1) + ' \u00b7 PR-AUC ' + fmt(pr) + ' \u00b7 predicted ' +
+      m.predicted_pos + ' for ' + m.support + ' true">' + short(l) + '<span>F1 ' + fmt(f1, 2) + '</span></div>';
+  }).join('');
+  return '<h4 style="margin-top:16px;">Per-label F1 on the held-out ' + splitLabel + '</h4>' +
+    '<p style="font-size:0.8rem;margin-bottom:0;">Each cell is that label\u2019s F1 across the whole test split; ' +
+    'outlined cells are the five tests this encounter actually needed.</p><div class="heat-grid">' + cells + '</div>';
+}
+
+function labelTable(metrics, splitName, supportKey) {
+  if (!metrics) return '';
+  const rows = DATA.example.target_labels.map((l) => {
+    const m = metrics[l];
+    if (!m) return '';
+    return '<tr><td>' + short(l) + '</td>' +
+      '<td class="num"><strong>' + fmt(m.f1) + '</strong></td>' +
+      '<td class="num">' + fmt(m.pr_auc) + '</td>' +
+      '<td class="num">' + m.predicted_pos + ' / ' + m.support + '</td></tr>';
+  }).join('');
+  return '<div class="table-wrap" style="margin-top:10px;"><table>' +
+    '<thead><tr><th>' + splitName + ' · label</th><th class="num">F1</th><th class="num">PR-AUC</th>' +
+    '<th class="num">predicted / true</th></tr></thead><tbody>' + rows + '</tbody></table></div>';
+}
+
+function panel(m) {
+  const ex = DATA.example_models[m.id];
+  const full = (DATA.per_label_metrics.full || {})[m.id];
+  const five = (DATA.per_label_metrics['5k'] || {})[m.id];
+  const head = '<div class="case-summary-strip"><ul class="comparison-card-list" style="flex:1 1 340px;">' +
+    '<li>' + m.desc + '</li></ul><div class="case-badges">' +
+    (m.kind === 'slm' ? '<span class="run-badge badge-rose">zero-shot</span>' : '') +
+    (m.kind === 'baseline' ? '<span class="run-badge badge-slate">no training</span>' : '') +
+    (m.id === 'tabular_lightgbm' ? '<span class="run-badge badge-teal">best model</span>' : '') +
+    '</div></div>';
+
+  if (m.kind === 'slm') {
+    const scores = ex.scores;
+    const rows = DATA.example.target_labels.map((l) =>
+      scoreRow(l, scores[DATA.labels.indexOf(l)], 0.25, 0.5)).join('');
+    const predicted = ex.predicted.map((p) => '<span class="label-chip" data-family="' + family(p) + '" style="border-color:#e6c2c3;background:#fdf6f4;color:#a63d40">' + short(p) + '</span>').join('');
+    return head +
+      '<div class="grid-2"><div class="card"><h4>What it actually answered for this encounter</h4>' +
+      '<p style="font-size:0.84rem;">At a 0.25 cut-off it turns on <strong>' + ex.predicted.length + '</strong> tests, ' +
+      'none of them the ones that were ordered:</p><div class="label-wall" style="margin-top:0;">' + predicted + '</div>' +
+      '<p style="font-size:0.8rem;margin-top:10px;">It scores the metabolic panel at <strong>0.2497</strong> — 0.0003 under the cut-off — ' +
+      'and answers yes to a fetal ultrasound and a TB skin test on a 57-year-old non-pregnant woman\u2019s chart, which is exactly the ' +
+      'failure mode of an untuned base model: no notion of which tests are plausible for the encounter in front of it. ' +
+      'Across the whole split it never predicts HbA1c, the hepatic or lipid panel at all.</p></div>' +
+      '<div class="card"><h4>Scores for the five tests that were ordered</h4>' + rows +
+      '<p style="font-size:0.78rem;margin:8px 0 0;">Bars are P(yes); the marker is the 0.25 threshold. All five are below it.</p></div></div>' +
+      heatGrid(DATA.per_label_metrics['5k']['slm_zeroshot_lfm25_230m'], '5,000-patient test split');
+  }
+
+  if (m.kind === 'baseline') {
+    const scores = ex.scores;
+    const top = DATA.labels.map((l, i) => [l, scores[i]]).sort((a, b) => b[1] - a[1]).slice(0, 5);
+    return head +
+      '<div class="grid-2"><div class="card"><h4>Output for this encounter</h4>' +
+      '<p style="font-size:0.84rem;">Every score comes from the training label rates, so nothing is encounter-specific. ' +
+      'At the tuned 0.10 cut-off it predicts <strong>' + ex.predicted.length + '</strong> tests for this visit.</p>' +
+      '<p style="font-size:0.82rem;">Highest scores in the vector:</p>' +
+      top.map(([l, v]) => scoreRow(l, v, 0.10, 0.30)).join('') + '</div>' +
+      '<div class="card"><h4>Why it cannot win</h4><ul class="comparison-card-list bad" style="font-size:0.83rem;">' +
+      '<li>BMP is the most common test and only reaches ' + fmt(scores[DATA.labels.indexOf('lab_bmp')]) + ' on this row.</li>' +
+      '<li>No encounter context is used beyond (optionally) the encounter class.</li>' +
+      '<li>It is still a useful floor: any model below its PR-AUC has learned nothing.</li></ul>' +
+      '<p style="font-size:0.8rem;margin-bottom:0;">' + (m.id === 'prevalence_global'
+        ? 'Identical scores for every encounter in the dataset.'
+        : 'The class table changes the scores per encounter class — this one is <code>' + DATA.example.encounter_class + '</code>.') +
+      '</p></div></div>';
+  }
+
+  return head +
+    '<div class="grid-2"><div class="card"><h4>On the five tests this encounter needed</h4>' +
+    '<p style="font-size:0.84rem;">Held-out per-label scores at full scale, where this model was trained on ' +
+    '14,664 patients instead of 5,000:</p>' + labelTable(full, 'Full data') +
+    '<p style="font-size:0.78rem;margin:8px 0 0;">At the 5,000-patient scale the same labels sit lower, e.g. ' +
+    'BMP F1 ' + fmt((five || {})['lab_bmp'] ? five['lab_bmp'].f1 : 0, 2) + ' and HbA1c ' +
+    fmt((five || {})['lab_hba1c'] ? five['lab_hba1c'].f1 : 0, 2) + '.</p></div>' +
+    '<div class="card"><h4>What this row looks like to the model</h4>' +
+    '<ul class="comparison-card-list" style="font-size:0.83rem;">' +
+    '<li>No prior tests on the chart, so all 38 <code>days_since_*</code> features are <code>-1</code> and every count is 0.</li>' +
+    '<li>The decision rests on age (57), the diabetes / hyperlipidaemia conditions and the visit reason.</li>' +
+    '<li>That is the honest hard case: the answer follows the guidelines for a diabetic with hyperlipidaemia.</li>' +
+    '</ul></div></div>' + heatGrid(full, 'full test split');
+}
+
+(function buildTabs() {
+  const bar = document.getElementById('model-tabs');
+  const host = document.getElementById('model-panels');
+  bar.innerHTML = MODELS.map((m, i) =>
+    '<button type="button" class="tab-btn" role="tab" id="tab-' + m.id + '" data-tone="' + m.tone +
+    '" aria-controls="panel-' + m.id + '" aria-selected="' + (i === 0) + '">' + m.name + '</button>').join('');
+  host.innerHTML = MODELS.map((m, i) =>
+    '<div class="card" role="tabpanel" id="panel-' + m.id + '" aria-labelledby="tab-' + m.id + '"' +
+    (i === 0 ? '' : ' hidden') + '>' + panel(m) + '</div>').join('');
+
+  const tabs = Array.from(bar.querySelectorAll('[role="tab"]'));
+  function activate(tab, focus) {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.setAttribute('tabindex', on ? '0' : '-1');
+      const p = document.getElementById(t.getAttribute('aria-controls'));
+      if (p) on ? p.removeAttribute('hidden') : p.setAttribute('hidden', '');
+    });
+    if (focus) tab.focus();
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => activate(t, false));
+    t.addEventListener('keydown', (ev) => {
+      if (ev.key === 'ArrowRight') { ev.preventDefault(); activate(tabs[(i + 1) % tabs.length], true); }
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); activate(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+    });
+  });
+})();
+
+(function header() {
+  document.getElementById('ex-id').textContent = DATA.example.encounter_id.slice(0, 13) + '…';
+  document.getElementById('ex-meta').textContent =
+    DATA.example.age_years + ' y · ' + DATA.example.gender + ' · ' + DATA.example.encounter_class +
+    ' · ' + DATA.example.encounter_desc + ' · reason: ' + DATA.example.reason_desc +
+    ' · ' + DATA.example.prior_encounter_count + ' prior visits · ' + DATA.example.prior_tests.length + ' prior tests';
+  document.getElementById('ex-answer').innerHTML = DATA.example.target_labels.map((l) => chip(l)).join('');
+})();
+
+/* ---------- nav ---------- */
+(function nav() {
+  const sections = Array.from(document.querySelectorAll('section.doc-section[id]'));
+  const links = Array.from(document.querySelectorAll('[data-nav]'));
+  function setActive(id) {
+    links.forEach((l) => l.getAttribute('data-nav') === id
+      ? l.setAttribute('aria-current', 'location') : l.removeAttribute('aria-current'));
+  }
+  if ('IntersectionObserver' in window && sections.length) {
+    const obs = new IntersectionObserver((entries) => {
+      const vis = entries.filter((e) => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+      if (vis.length) setActive(vis[0].target.id);
+    }, { rootMargin: '-22% 0px -52% 0px', threshold: [0.1, 0.25, 0.5] });
+    sections.forEach((s) => obs.observe(s));
+  }
+  links.forEach((l) => l.addEventListener('click', () => {
+    const id = l.getAttribute('data-nav');
+    if (id) setActive(id);
+  }));
+})();
+</script>
+</body>
+</html>

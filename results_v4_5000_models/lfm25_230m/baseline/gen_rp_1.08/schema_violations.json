@@ -1,0 +1,1085 @@
+[
+  {
+    "case_id": "validation:2791",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'patient_medical_history', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key Time",
+      "surgeries[0]: disallowed key Details",
+      "surgeries[1]: disallowed key Time",
+      "surgeries[1]: disallowed key Details",
+      "symptoms[0]: disallowed key Name",
+      "symptoms[0]: disallowed key Location",
+      "symptoms[0]: disallowed key Time",
+      "symptoms[0]: disallowed key Details",
+      "symptoms[1]: disallowed key Name",
+      "symptoms[1]: disallowed key Location",
+      "symptoms[1]: disallowed key Incision",
+      "treatments[0]: disallowed key Name",
+      "treatments[0]: disallowed key Dosage",
+      "treatments[0]: disallowed key Time",
+      "treatments[0]: disallowed key Reaction_to_treatment",
+      "treatments[1]: disallowed key Name",
+      "treatments[1]: disallowed key Dosage",
+      "treatments[1]: disallowed key Time",
+      "treatments[1]: disallowed key Reaction_to_treatment",
+      "discharge: disallowed key Summary"
+    ]
+  },
+  {
+    "case_id": "validation:474",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:106",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1180",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1048",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests', 'discharge']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations', 'discharge_summary']",
+      "surgeries[0]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "treatments[0]: disallowed key response"
+    ]
+  },
+  {
+    "case_id": "validation:951",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:593",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:436",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2964",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2363",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:368",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2571",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1812",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:137",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:128",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:398",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:928",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests', 'discharge']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations', 'diagnosis_tests', 'discharge_summary']",
+      "surgeries[0]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "treatments[0]: disallowed key reaction_to_treatment"
+    ]
+  },
+  {
+    "case_id": "validation:993",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key type",
+      "symptoms[0]: disallowed key name_of_symptom",
+      "treatments[0]: disallowed key response",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:2180",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2622",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key type",
+      "surgeries[1]: disallowed key type",
+      "surgeries[1]: disallowed key location",
+      "surgeries[1]: disallowed key image_intensifier",
+      "surgeries[1]: disallowed key result",
+      "symptoms[0]: disallowed key name",
+      "treatments[0]: disallowed key reaction_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:113",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests', 'discharge']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations', 'discharge_summary']",
+      "surgeries[0]: disallowed key type",
+      "surgeries[1]: disallowed key type",
+      "surgeries[2]: disallowed key type",
+      "surgeries[3]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "symptoms[1]: disallowed key name",
+      "symptoms[2]: disallowed key name",
+      "treatments[0]: disallowed key reaction_to_treatment"
+    ]
+  },
+  {
+    "case_id": "validation:2438",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:845",
+    "parse_valid": false,
+    "issues": [
+      "Expecting ',' delimiter: line 28 column 7 (char 1044)"
+    ]
+  },
+  {
+    "case_id": "validation:2836",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests', 'discharge']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'patient_history', 'medical_examinations', 'diagnosis_tests', 'discharge_summary']",
+      "surgeries[0]: disallowed key type",
+      "surgeries[1]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "treatments[0]: disallowed key reaction_to_treatment"
+    ]
+  },
+  {
+    "case_id": "validation:2362",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1801",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:937",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'patient_medical_history', 'medical_examinations', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key type",
+      "symptoms[0]: disallowed key name_of_symptom",
+      "treatments[0]: disallowed key reaction_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:1934",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "symptoms[1]: disallowed key name",
+      "symptoms[2]: disallowed key name",
+      "symptoms[2]: disallowed key result",
+      "symptoms[2]: disallowed key test",
+      "treatments[0]: disallowed key reaction_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:2565",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key Time",
+      "surgeries[0]: disallowed key Details",
+      "surgeries[1]: disallowed key Time",
+      "surgeries[1]: disallowed key Details",
+      "symptoms[0]: disallowed key name",
+      "treatments[0]: disallowed key Name",
+      "treatments[0]: disallowed key Dosage",
+      "treatments[0]: disallowed key Time",
+      "treatments[0]: disallowed key Reaction_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:1194",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:26",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key type",
+      "surgeries[1]: disallowed key type",
+      "surgeries[2]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "treatments[0]: disallowed key reaction_to_treatment",
+      "treatments[1]: disallowed key reaction_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:677",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1815",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key Time",
+      "surgeries[0]: disallowed key Details",
+      "symptoms[0]: disallowed key name",
+      "treatments[0]: disallowed key Name",
+      "treatments[0]: disallowed key Dosage",
+      "treatments[0]: disallowed key Time",
+      "treatments[0]: disallowed key Reaction_to_treatment",
+      "discharge: disallowed key Summary"
+    ]
+  },
+  {
+    "case_id": "validation:1460",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1193",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:660",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests', 'discharge']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_examinations', 'diagnosis_tests', 'discharge_summary']",
+      "surgeries[0]: disallowed key Time",
+      "surgeries[0]: disallowed key Details",
+      "symptoms[0]: disallowed key name",
+      "symptoms[0]: disallowed key Location",
+      "symptoms[0]: disallowed key Time",
+      "symptoms[0]: disallowed key Details",
+      "treatments[0]: disallowed key Name",
+      "treatments[0]: disallowed key Dosage",
+      "treatments[0]: disallowed key Time",
+      "treatments[0]: disallowed key Reaction_to_treatment"
+    ]
+  },
+  {
+    "case_id": "validation:912",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1445",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'patient_medical_history', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key type",
+      "surgeries[1]: disallowed key type",
+      "surgeries[1]: disallowed key examination",
+      "surgeries[2]: disallowed key type",
+      "surgeries[2]: disallowed key examination",
+      "symptoms[0]: disallowed key name",
+      "symptoms[1]: disallowed key name",
+      "symptoms[1]: disallowed key findings",
+      "symptoms[1]: disallowed key laboratory_findings",
+      "treatments[0]: disallowed key reaction_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:435",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:394",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests', 'discharge']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'diagnosis_tests', 'discharge_summary']",
+      "surgeries[0]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "treatments[0]: disallowed key reaction_to_treatment"
+    ]
+  },
+  {
+    "case_id": "validation:1630",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:412",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests', 'discharge']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_examinations', 'diagnosis_tests', 'discharge_summary']",
+      "surgeries[0]: disallowed key type",
+      "surgeries[1]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "treatments[0]: disallowed key reaction_to_treatment"
+    ]
+  },
+  {
+    "case_id": "validation:1539",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1475",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2629",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1133",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:186",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'patient_medical_history', 'medical_examinations', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key Time",
+      "surgeries[0]: disallowed key Details",
+      "surgeries[1]: disallowed key Time",
+      "surgeries[1]: disallowed key Details",
+      "surgeries[2]: disallowed key Time",
+      "surgeries[2]: disallowed key Details",
+      "symptoms[0]: disallowed key name",
+      "treatments[0]: disallowed key Name",
+      "treatments[0]: disallowed key Dosage",
+      "treatments[0]: disallowed key Time",
+      "treatments[0]: disallowed key Reaction_to_treatment",
+      "discharge: disallowed key Summary"
+    ]
+  },
+  {
+    "case_id": "validation:1978",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2319",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'patient_medical_history', 'medical_examinations', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key type",
+      "surgeries[1]: disallowed key type",
+      "symptoms[0]: disallowed key name_of_symptom",
+      "treatments[0]: disallowed key response_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:530",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key type",
+      "surgeries[1]: disallowed key type",
+      "surgeries[2]: disallowed key type",
+      "surgeries[3]: disallowed key type",
+      "surgeries[4]: disallowed key type",
+      "surgeries[5]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "symptoms[1]: disallowed key name",
+      "treatments[0]: disallowed key reaction_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:1623",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:332",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2394",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests', 'discharge']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations', 'diagnoses_tests', 'discharge_summary']",
+      "surgeries[0]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "treatments[0]: disallowed key reaction_to_treatment"
+    ]
+  },
+  {
+    "case_id": "validation:1256",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2743",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2698",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1551",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['visit_motivation']",
+      "admission[1]: disallowed key patient_information",
+      "admission[1].patient_information: non-scalar or null value",
+      "admission[2]: disallowed key medical_history",
+      "admission[2].medical_history: non-scalar or null value",
+      "admission[3]: disallowed key surgeries",
+      "admission[3].surgeries: non-scalar or null value",
+      "admission[4]: disallowed key symptoms",
+      "admission[4].symptoms: non-scalar or null value",
+      "admission[4]: disallowed key medical_examinations",
+      "admission[4].medical_examinations: non-scalar or null value",
+      "admission[4]: disallowed key diagnosis_tests",
+      "admission[4].diagnosis_tests: non-scalar or null value",
+      "admission[4]: disallowed key treatments",
+      "admission[4].treatments: non-scalar or null value",
+      "admission[4]: disallowed key discharge_summary",
+      "admission[4].discharge_summary: non-scalar or null value"
+    ]
+  },
+  {
+    "case_id": "validation:2510",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:816",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:294",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:196",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_examinations', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key type",
+      "surgeries[1]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "symptoms[1]: disallowed key name",
+      "symptoms[2]: disallowed key name",
+      "treatments[0]: disallowed key reaction_to_treatment",
+      "treatments[1]: disallowed key dose",
+      "treatments[1]: disallowed key reaction_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:2890",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:973",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1241",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:337",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:994",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'symptoms', 'medical examinations', 'diagnosis tests', 'discharge']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'diagnosis_tests', 'discharge_summary']",
+      "admission[1]: disallowed key time",
+      "admission[1]: disallowed key location",
+      "surgeries[0]: disallowed key type",
+      "surgeries[1]: disallowed key type",
+      "surgeries[1]: disallowed key result",
+      "treatments[0]: disallowed key reaction_to_treatment",
+      "treatments[1]: disallowed key dose",
+      "treatments[1]: disallowed key response_to_treatment"
+    ]
+  },
+  {
+    "case_id": "validation:430",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1953",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2775",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1567",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:690",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1589",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1522",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:889",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations']",
+      "surgeries[0]: disallowed key type",
+      "symptoms[0]: disallowed key name_of_symptom",
+      "treatments[0]: disallowed key response_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:2931",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1143",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2996",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_examinations', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key type",
+      "symptoms[0]: disallowed key name_of_symptom",
+      "symptoms[1]: disallowed key name_of_symptom",
+      "treatments[0]: disallowed key reaction_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:2829",
+    "parse_valid": false,
+    "issues": [
+      "Duplicate JSON key: Result"
+    ]
+  },
+  {
+    "case_id": "validation:302",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'symptoms', 'medical examinations', 'diagnosis tests', 'discharge']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'diagnosis_tests', 'discharge_summary']",
+      "admission[0]: disallowed key type",
+      "admission[0]: disallowed key time",
+      "admission[0]: disallowed key details",
+      "admission[1]: disallowed key type",
+      "admission[1]: disallowed key time",
+      "admission[1]: disallowed key details",
+      "surgeries[0]: disallowed key Time",
+      "surgeries[0]: disallowed key Details",
+      "surgeries[1]: disallowed key Details",
+      "surgeries[2]: disallowed key Details",
+      "surgeries[3]: disallowed key Details",
+      "surgeries[4]: disallowed key Details",
+      "surgeries[5]: disallowed key Details",
+      "surgeries[6]: disallowed key Details",
+      "treatments[0]: disallowed key Name",
+      "treatments[0]: disallowed key Dosage",
+      "treatments[0]: disallowed key Duration",
+      "treatments[1]: disallowed key Name",
+      "treatments[1]: disallowed key Dose",
+      "treatments[1]: disallowed key Duration",
+      "treatments[2]: disallowed key Name",
+      "treatments[2]: disallowed key Dose",
+      "treatments[2]: disallowed key Duration",
+      "treatments[3]: disallowed key Name",
+      "treatments[3]: disallowed key Dose",
+      "treatments[3]: disallowed key Duration"
+    ]
+  },
+  {
+    "case_id": "validation:2654",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2772",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:725",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_examinations', 'diagnosis_tests']",
+      "admission[1]: disallowed key time",
+      "admission[1]: disallowed key details",
+      "surgeries[0]: disallowed key Time",
+      "surgeries[0]: disallowed key Details",
+      "symptoms[0]: disallowed key name",
+      "symptoms[0]: disallowed key Location",
+      "symptoms[0]: disallowed key Time",
+      "symptoms[0]: disallowed key Details",
+      "symptoms[1]: disallowed key name",
+      "symptoms[1]: disallowed key Location",
+      "symptoms[1]: disallowed key Time",
+      "symptoms[1]: disallowed key Details",
+      "treatments[0]: disallowed key Name",
+      "treatments[0]: disallowed key Dosage",
+      "treatments[0]: disallowed key Time",
+      "treatments[0]: disallowed key Reaction",
+      "treatments[1]: disallowed key Name",
+      "treatments[1]: disallowed key Dosage",
+      "treatments[1]: disallowed key Time",
+      "treatments[1]: disallowed key Reaction",
+      "discharge: disallowed key Summary"
+    ]
+  },
+  {
+    "case_id": "validation:2308",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1046",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:693",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1990",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:1628",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations', 'diagnoses_tests']",
+      "admission[1]: disallowed key type",
+      "admission[1]: disallowed key time",
+      "admission[1]: disallowed key details",
+      "surgeries[0]: disallowed key Time",
+      "surgeries[0]: disallowed key Details",
+      "symptoms[0]: disallowed key Name",
+      "symptoms[0]: disallowed key Location",
+      "symptoms[0]: disallowed key Time",
+      "symptoms[0]: disallowed key Details",
+      "treatments[0]: disallowed key Name",
+      "treatments[0]: disallowed key Dosage",
+      "treatments[0]: disallowed key Time",
+      "treatments[0]: disallowed key Reaction_to_treatment",
+      "discharge: disallowed key Summary"
+    ]
+  },
+  {
+    "case_id": "validation:1155",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'patient_medical_history', 'medical_examinations', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key type",
+      "surgeries[1]: disallowed key type",
+      "surgeries[2]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "treatments[0]: disallowed key reaction_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:2793",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:2416",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:933",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations', 'diagnosis_tests']",
+      "surgeries[0]: disallowed key Time",
+      "surgeries[0]: disallowed key Details",
+      "symptoms[0]: disallowed key Name",
+      "symptoms[0]: disallowed key Location",
+      "symptoms[0]: disallowed key Time",
+      "symptoms[0]: disallowed key Details",
+      "treatments[0]: disallowed key Name",
+      "treatments[0]: disallowed key Dosage",
+      "treatments[0]: disallowed key Time",
+      "treatments[0]: disallowed key Reaction_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:1388",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:239",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:979",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:138",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'medical_examinations', 'diagnoses_tests']",
+      "surgeries[0]: disallowed key type",
+      "surgeries[1]: disallowed key type",
+      "symptoms[0]: disallowed key name",
+      "symptoms[1]: disallowed key name",
+      "treatments[0]: disallowed key reaction_to_treatment",
+      "treatments[1]: disallowed key reaction_to_treatment",
+      "discharge: disallowed key summary"
+    ]
+  },
+  {
+    "case_id": "validation:1351",
+    "parse_valid": false,
+    "issues": [
+      "Expecting ':' delimiter: line 50 column 9 (char 1886)"
+    ]
+  },
+  {
+    "case_id": "validation:1722",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'patient information', 'patient medical history', 'medical examinations', 'diagnosis tests', 'treatments']",
+      "disallowed top-level keys: ['visit_motivation', 'patient_information', 'medical_history', 'therapeutics']",
+      "surgeries[0]: disallowed key Time",
+      "surgeries[0]: disallowed key Details",
+      "surgeries[1]: disallowed key Time",
+      "surgeries[1]: disallowed key Details",
+      "surgeries[2]: disallowed key Time",
+      "surgeries[2]: disallowed key Details",
+      "surgeries[3]: disallowed key Time",
+      "surgeries[3]: disallowed key Details",
+      "symptoms[0]: disallowed key name",
+      "symptoms[1]: disallowed key name",
+      "symptoms[2]: disallowed key name",
+      "symptoms[3]: disallowed key name",
+      "symptoms[4]: disallowed key name",
+      "discharge: disallowed key Summary"
+    ]
+  },
+  {
+    "case_id": "validation:1146",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:281",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  },
+  {
+    "case_id": "validation:895",
+    "parse_valid": true,
+    "issues": [
+      "missing top-level keys: ['visit motivation', 'admission', 'patient information', 'patient medical history', 'surgeries', 'symptoms', 'medical examinations', 'diagnosis tests', 'treatments', 'discharge']",
+      "disallowed top-level keys: ['clinical_facts']"
+    ]
+  }
+]

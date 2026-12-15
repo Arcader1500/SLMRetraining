@@ -1,0 +1,14 @@
+{
+  "dataset_version": "0d520299c998a045",
+  "total_train_rows": 5000,
+  "dense_prompts_exported": 1500,
+  "dense_prompts_path": "prepared_clinical_dataset\\rpo_v4_5000\\dense_train_prompts_1500.jsonl",
+  "programmatic_pairs_total": 1300,
+  "programmatic_pairs_path": "prepared_clinical_dataset\\rpo_v4_5000\\programmatic_pairs_1300.jsonl",
+  "counts_by_type": {
+    "timeline_swap": 325,
+    "over_broadcast": 325,
+    "polarity_flip": 325,
+    "section_role_swap": 325
+  }
+}

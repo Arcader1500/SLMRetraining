@@ -1,0 +1,9 @@
+{
+  "job_name": "batches/dxydg1e25xxazuqhy5z9lm1mxbttshuo0v4e",
+  "model": "gemini-4-hydrogen",
+  "deepeval_version": "4.3.4",
+  "rubric_version": "diabetes_geval_v1",
+  "submitted_at_utc": "2026-12-15T07:12:30.892553+00:00",
+  "requests_count": 740,
+  "paired_sha256": "4832d8038c7cb546e06f02d8c2f91985e6ace271ea6ffd366ec7c337f9d8064a"
+}

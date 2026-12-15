@@ -1,0 +1,41 @@
+{
+  "dataset_version": "0d520299c998a045",
+  "comparison_contract_sha256": "c2b90a772ff84476e3bfb1dedaac3982365192a5c20902381f2eadaf01d86da7",
+  "train_sha256": "66850cd386ae0c30a4d757f74faec6229416582e538f0d46e525af5a6c6d39f0",
+  "train_examples": 5000,
+  "validation_examples": 100,
+  "model": "LiquidAI/LFM2.5-230M",
+  "base_model_revision": "40cb2ad3b3044d5a41eee083a6103c8b523afa45",
+  "seed": 42,
+  "num_train_epochs": 3,
+  "expected_optimizer_steps": 1875,
+  "batch_size": 1,
+  "gradient_accumulation_steps": 8,
+  "learning_rate": 0.0002,
+  "lr_scheduler_type": "cosine",
+  "warmup_ratio": 0.08,
+  "weight_decay": 0.01,
+  "max_grad_norm": 1.0,
+  "gradient_checkpointing": false,
+  "dtype": "float32",
+  "lora_rank": 16,
+  "lora_alpha": 32,
+  "lora_dropout": 0.05,
+  "lora_target_modules": [
+    "in_proj",
+    "k_proj",
+    "out_proj",
+    "q_proj",
+    "v_proj",
+    "w1",
+    "w2",
+    "w3"
+  ],
+  "versions": {
+    "torch": "2.14.1+cu130",
+    "transformers": "5.24.1",
+    "datasets": "5.2.0",
+    "peft": "0.22.0",
+    "accelerate": "1.16.0"
+  }
+}

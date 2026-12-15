@@ -3,6 +3,7 @@
 | Category | Documents |
 | --- | --- |
 | Current state | [Session handoff](SESSION_HANDOFF.md) |
+| Test prediction (Phase 1) | [Phase 1 spec](test_prediction/PHASE1_SPEC.md), [Synthea dataset visual](test_prediction/synthea_dataset_visual.html), [Baseline results](test_prediction/baseline_results_synthea_5000.json), [Inspection report](test_prediction/baseline_inspection_synthea_5000.json) |
 | Experiments | [Run catalog](experiments/RUN_CATALOG.md), [v4-1325 & v4-5000 report](experiments/V4_5000_RUN.md), [v2-5000 report](experiments/FULL_SCHEMA_V2_5000_RUN.md), [v3 protocol](experiments/REDUCED_SCHEMA_1325_RUN.md) |
 | Data and cleaning | [Dataset versions, cleaning and projection](data/README.md) |
 | Training-label audit | [Detailed continuation brief](data/TRAINING_LABEL_AUDIT_HANDOFF.md) |

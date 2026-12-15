@@ -1,0 +1,502 @@
+{
+  "validation:2791": {
+    "generated_tokens": 503,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:474": {
+    "generated_tokens": 551,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:106": {
+    "generated_tokens": 618,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1180": {
+    "generated_tokens": 563,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1048": {
+    "generated_tokens": 722,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:951": {
+    "generated_tokens": 704,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:593": {
+    "generated_tokens": 461,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:436": {
+    "generated_tokens": 700,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2964": {
+    "generated_tokens": 487,
+    "reached_budget": false,
+    "fallback_108": true
+  },
+  "validation:2363": {
+    "generated_tokens": 596,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:368": {
+    "generated_tokens": 619,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2571": {
+    "generated_tokens": 2048,
+    "reached_budget": true,
+    "fallback_108": true
+  },
+  "validation:1812": {
+    "generated_tokens": 454,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:137": {
+    "generated_tokens": 547,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:128": {
+    "generated_tokens": 669,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:398": {
+    "generated_tokens": 477,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:928": {
+    "generated_tokens": 689,
+    "reached_budget": false,
+    "fallback_108": true
+  },
+  "validation:993": {
+    "generated_tokens": 514,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2180": {
+    "generated_tokens": 932,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2622": {
+    "generated_tokens": 434,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:113": {
+    "generated_tokens": 652,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2438": {
+    "generated_tokens": 473,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:845": {
+    "generated_tokens": 436,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2836": {
+    "generated_tokens": 447,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2362": {
+    "generated_tokens": 476,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1801": {
+    "generated_tokens": 463,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:937": {
+    "generated_tokens": 439,
+    "reached_budget": false,
+    "fallback_108": true
+  },
+  "validation:1934": {
+    "generated_tokens": 513,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2565": {
+    "generated_tokens": 453,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1194": {
+    "generated_tokens": 657,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:26": {
+    "generated_tokens": 584,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:677": {
+    "generated_tokens": 387,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1815": {
+    "generated_tokens": 642,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1460": {
+    "generated_tokens": 482,
+    "reached_budget": false,
+    "fallback_108": true
+  },
+  "validation:1193": {
+    "generated_tokens": 694,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:660": {
+    "generated_tokens": 486,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:912": {
+    "generated_tokens": 641,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1445": {
+    "generated_tokens": 510,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:435": {
+    "generated_tokens": 347,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:394": {
+    "generated_tokens": 614,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1630": {
+    "generated_tokens": 636,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:412": {
+    "generated_tokens": 506,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1539": {
+    "generated_tokens": 690,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1475": {
+    "generated_tokens": 534,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2629": {
+    "generated_tokens": 582,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1133": {
+    "generated_tokens": 488,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:186": {
+    "generated_tokens": 665,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1978": {
+    "generated_tokens": 668,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2319": {
+    "generated_tokens": 597,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:530": {
+    "generated_tokens": 856,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1623": {
+    "generated_tokens": 514,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:332": {
+    "generated_tokens": 529,
+    "reached_budget": false,
+    "fallback_108": true
+  },
+  "validation:2394": {
+    "generated_tokens": 807,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1256": {
+    "generated_tokens": 649,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2743": {
+    "generated_tokens": 504,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2698": {
+    "generated_tokens": 565,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1551": {
+    "generated_tokens": 645,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2510": {
+    "generated_tokens": 565,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:816": {
+    "generated_tokens": 599,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:294": {
+    "generated_tokens": 297,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:196": {
+    "generated_tokens": 660,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2890": {
+    "generated_tokens": 765,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:973": {
+    "generated_tokens": 526,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1241": {
+    "generated_tokens": 665,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:337": {
+    "generated_tokens": 510,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:994": {
+    "generated_tokens": 655,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:430": {
+    "generated_tokens": 461,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1953": {
+    "generated_tokens": 493,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2775": {
+    "generated_tokens": 307,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1567": {
+    "generated_tokens": 643,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:690": {
+    "generated_tokens": 576,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1589": {
+    "generated_tokens": 412,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1522": {
+    "generated_tokens": 638,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:889": {
+    "generated_tokens": 633,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2931": {
+    "generated_tokens": 359,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1143": {
+    "generated_tokens": 670,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2996": {
+    "generated_tokens": 669,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2829": {
+    "generated_tokens": 582,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:302": {
+    "generated_tokens": 410,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2654": {
+    "generated_tokens": 560,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2772": {
+    "generated_tokens": 546,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:725": {
+    "generated_tokens": 529,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2308": {
+    "generated_tokens": 619,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1046": {
+    "generated_tokens": 534,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:693": {
+    "generated_tokens": 619,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1990": {
+    "generated_tokens": 604,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1628": {
+    "generated_tokens": 596,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1155": {
+    "generated_tokens": 554,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2793": {
+    "generated_tokens": 724,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:2416": {
+    "generated_tokens": 569,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:933": {
+    "generated_tokens": 599,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1388": {
+    "generated_tokens": 567,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:239": {
+    "generated_tokens": 585,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:979": {
+    "generated_tokens": 578,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:138": {
+    "generated_tokens": 518,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1351": {
+    "generated_tokens": 601,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1722": {
+    "generated_tokens": 535,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:1146": {
+    "generated_tokens": 420,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:281": {
+    "generated_tokens": 462,
+    "reached_budget": false,
+    "fallback_108": false
+  },
+  "validation:895": {
+    "generated_tokens": 646,
+    "reached_budget": false,
+    "fallback_108": false
+  }
+}

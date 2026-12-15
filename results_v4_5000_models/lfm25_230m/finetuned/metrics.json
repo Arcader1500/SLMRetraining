@@ -1,0 +1,19 @@
+{
+  "train": {
+    "train_runtime": 3079.2013,
+    "train_samples_per_second": 4.871,
+    "train_steps_per_second": 0.609,
+    "total_flos": 1.817419105674547e+16,
+    "train_loss": 0.23179247051874796,
+    "epoch": 3.0
+  },
+  "best_model_checkpoint": "/content/clinical_v4_5000/results_v4_5000_models/lfm25_230m/finetuned/checkpoints/checkpoint-1875",
+  "best_eval_loss": 0.2286493182182312,
+  "final_eval": {
+    "eval_loss": 0.2286493182182312,
+    "eval_runtime": 9.9496,
+    "eval_samples_per_second": 10.051,
+    "eval_steps_per_second": 10.051,
+    "epoch": 3.0
+  }
+}

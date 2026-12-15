@@ -1,0 +1,16 @@
+{
+  "complete": true,
+  "backend": "gemini_batch_200_baseline_only",
+  "model": "gemini-4-hydrogen",
+  "evaluated_model_slug": "lfm25_230m",
+  "target": "baseline",
+  "selected_cases": 100,
+  "measurements": 200,
+  "mean_scores": {
+    "Source fidelity": 0.36700000000000005,
+    "Source coverage": 0.332
+  },
+  "rubric_version": "source_grounded_v2",
+  "truth_source": "input clinical note",
+  "run_id": "8621ff3eb8a50d8b"
+}

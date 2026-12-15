@@ -1,0 +1,9 @@
+{
+  "selection_sha256": "57b3ca0feb16890108524e7a8dae7ba96aa82332cb7ed3f19f3911555ff468ce",
+  "pairs_sha256": "0cdaae442f367a6265774e1f3eade269fd5787a74cecfc429c6355d89f2d6387",
+  "backend": "gemini_batch_200_ft_only",
+  "model": "gemini-4-hydrogen",
+  "deepeval_version": "4.3.4",
+  "rubric_version": "source_grounded_v2",
+  "truth_source": "input clinical note"
+}

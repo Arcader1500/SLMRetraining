@@ -1,0 +1,122 @@
+{
+  "vs_own_base": {
+    "Source fidelity": {
+      "cases": 100,
+      "baseline_mean": 0.3669999999999999,
+      "finetuned_mean": 0.721,
+      "mean_paired_gain": 0.3539999999999999,
+      "ci95_bca": [
+        0.319,
+        0.38499999999999995
+      ],
+      "ci95_percentile": [
+        0.321,
+        0.386
+      ],
+      "ci95_paired_t": [
+        0.32081926679241546,
+        0.3871807332075844
+      ],
+      "ci975_bca_bonferroni_two_metrics": [
+        0.31399999999999995,
+        0.3889999999999999
+      ],
+      "method": "paired BCa bootstrap",
+      "median_paired_gain": 0.30000000000000004,
+      "wins": 98,
+      "ties": 1,
+      "losses": 1,
+      "win_fraction_all_cases": 0.98,
+      "positive_gain_interval": true
+    },
+    "Source coverage": {
+      "cases": 100,
+      "baseline_mean": 0.3319999999999999,
+      "finetuned_mean": 0.7159999999999997,
+      "mean_paired_gain": 0.3839999999999999,
+      "ci95_bca": [
+        0.359,
+        0.4079999999999999
+      ],
+      "ci95_percentile": [
+        0.35999999999999993,
+        0.408
+      ],
+      "ci95_paired_t": [
+        0.3594590224154728,
+        0.408540977584527
+      ],
+      "ci975_bca_bonferroni_two_metrics": [
+        0.3559999999999999,
+        0.4109999999999999
+      ],
+      "method": "paired BCa bootstrap",
+      "median_paired_gain": 0.39999999999999997,
+      "wins": 100,
+      "ties": 0,
+      "losses": 0,
+      "win_fraction_all_cases": 1.0,
+      "positive_gain_interval": true
+    }
+  },
+  "vs_gemma_270m_v4_5000": {
+    "Source fidelity": {
+      "cases": 100,
+      "baseline_mean": 0.619,
+      "finetuned_mean": 0.721,
+      "mean_paired_gain": 0.102,
+      "ci95_bca": [
+        0.07100000000000001,
+        0.131
+      ],
+      "ci95_percentile": [
+        0.07200000000000001,
+        0.13100000000000003
+      ],
+      "ci95_paired_t": [
+        0.07189068450095029,
+        0.1321093154990497
+      ],
+      "ci975_bca_bonferroni_two_metrics": [
+        0.067,
+        0.135
+      ],
+      "method": "paired BCa bootstrap",
+      "median_paired_gain": 0.09999999999999998,
+      "wins": 64,
+      "ties": 26,
+      "losses": 10,
+      "win_fraction_all_cases": 0.64,
+      "positive_gain_interval": true
+    },
+    "Source coverage": {
+      "cases": 100,
+      "baseline_mean": 0.625,
+      "finetuned_mean": 0.7159999999999997,
+      "mean_paired_gain": 0.091,
+      "ci95_bca": [
+        0.06800000000000002,
+        0.11300000000000003
+      ],
+      "ci95_percentile": [
+        0.06899999999999999,
+        0.11399999999999999
+      ],
+      "ci95_paired_t": [
+        0.0680717525798904,
+        0.1139282474201096
+      ],
+      "ci975_bca_bonferroni_two_metrics": [
+        0.065,
+        0.11699999999999999
+      ],
+      "method": "paired BCa bootstrap",
+      "median_paired_gain": 0.09999999999999998,
+      "wins": 61,
+      "ties": 30,
+      "losses": 9,
+      "win_fraction_all_cases": 0.61,
+      "positive_gain_interval": true
+    }
+  }
+}
