@@ -31,3 +31,15 @@ prepared_clinical_dataset/v3_regenerated_gemini_3_8_flash/
 prepared_clinical_dataset/0d520299c998a045/
 prepared_clinical_dataset/latest_v4_5000.json
 prepared_clinical_dataset/v4_5000_regenerated_gemini_3_8_flash/
+prepared_clinical_dataset/rpo_v4_5000/*.jsonl
+prepared_diabetes_dataset/
+prepared_test_prediction/
+
+# Model artifacts, adapters, checkpoints, and archives
+*.safetensors
+*.pt
+*.zip
+results_v4_5000/rpo_v4_5000/adapter/
+results_v4_5000/rpo_v4_5000_r2/adapter/
+results_v4_5000_models/**/adapter/
+results_v4_5000_models/**/checkpoints/
